@@ -1,0 +1,87 @@
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #fff;
+  width: 100%;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 去掉手机外框，直接全屏 */
+.phone {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: #fff;
+}
+
+/* 状态栏（移动端浏览器自带，这里留空但保留占位可选） */
+.statusbar {
+  display: none; /* 手机本身有状态栏，隐藏 */
+}
+
+/* ===== 底部Tab栏（公共） ===== */
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background:#fff;
+  height: 64px;
+  display:flex; align-items:center; justify-content:space-around;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.06);
+  z-index:50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar a { text-decoration:none; color:inherit; }
+.tab-item {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  cursor:pointer; color:#888; font-size:11px;
+  padding:6px 10px; border-radius:20px;
+  transition:.2s; position:relative;
+}
+.tab-item .ico { font-size:22px; }
+.tab-item.active { color:#2979ff; font-weight:600; }
+.tab-item .red-dot {
+  position:absolute; top:4px; right:8px;
+  width:8px; height:8px; background:#ff3b30; border-radius:50%;
+}
+.tab-center {
+  width:52px; height:52px; border-radius:50%;
+  background:conic-gradient(from 180deg, #ff6ec4, #7873f5, #4ade80, #ffd86f, #ff6ec4);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:22px; cursor:pointer; text-decoration:none;
+  box-shadow:0 4px 16px rgba(120,115,245,.4);
+  margin-top:-20px;
+}
+
+/* 通用页面容器 */
+.page-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  background: #f5f7fa;
+}
+
+/* 通用白色卡片 */
+.card {
+  background:#fff; border-radius:16px; margin:0 16px; padding:16px;
+}
+.section-label { font-size:14px; color:#999; padding:14px 20px 8px; }
+
+/* 通用列表行 */
+.list-card {
+  background:#fff; border-radius:16px; margin:0 16px 14px; overflow:hidden;
+}
+.list-row {
+  padding:16px; display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid #f5f5f5; font-size:15px; cursor:pointer;
+}
+.list-row:last-child { border-bottom:none; }
+.list-row .val { color:#999; font-size:14px; }
+.list-row .arrow { color:#ccc; }
+.list-row a { text-decoration:none; color:inherit; }
+
+/* 危险按钮 */
+.danger-btn {
+  margin:20px 16px; background:#fff; border-radius:16px;
+  padding:16px; text-align:center; color:#ff3b30; font-size:16px;
+  cursor:pointer;
+}

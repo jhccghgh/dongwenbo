@@ -1,0 +1,108 @@
+/* ===== 智家首页 ===== */
+* { -webkit-tap-highlight-color: transparent; }
+.page-home {
+  background: linear-gradient(180deg, #a8c8e4 0%, #8fb8d8 40%, #7ea8cc 100%);
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+}
+.home-header {
+  padding: 14px 16px 0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.home-title {
+  font-size: 19px; font-weight: 700; color:#1a1a1a;
+  display:flex; align-items:center; gap:4px;
+}
+.home-title .chev { font-size:12px; color:#555; }
+.home-actions { display:flex; gap:10px; align-items:center; }
+.icon-btn {
+  width:34px; height:34px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:#333; position:relative; text-decoration:none;
+}
+.icon-btn .new-badge {
+  position:absolute; top:-4px; right:-8px;
+  background:#ff8c00; color:#fff; font-size:9px;
+  padding:1px 5px; border-radius:8px; font-weight:700;
+}
+.space-tabs {
+  display:flex; gap:24px; padding:16px 20px 6px;
+  font-size:17px; color:rgba(0,0,0,.4);
+}
+.space-tabs .tab { cursor:pointer; transition:.2s; }
+.space-tabs .tab.active { color:#1a1a1a; font-weight:700; }
+.filter-icon { margin-left:auto; opacity:.6; font-size:16px; }
+
+.status-pills {
+  display:flex; gap:8px; padding:8px 16px; overflow-x:auto;
+  scrollbar-width:none;
+}
+.status-pills::-webkit-scrollbar { display:none; }
+.pill {
+  background:rgba(255,255,255,.9);
+  border-radius:20px; padding:8px 14px;
+  display:flex; align-items:center; gap:5px;
+  font-size:13px; font-weight:600; color:#333; white-space:nowrap;
+}
+.pill.wide { background:linear-gradient(135deg,#4a90d9,#357abd); color:#fff; }
+
+.device-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  padding:8px 16px;
+}
+.device-card {
+  background:rgba(255,255,255,.92);
+  border-radius:20px; padding:16px;
+  min-height:150px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  cursor:pointer; transition:transform .15s, box-shadow .2s;
+  position:relative;
+}
+.device-card:active { transform:scale(.97); }
+.device-card.on {
+  background:linear-gradient(160deg,#ffffff,#eaf2ff);
+  box-shadow:0 6px 18px rgba(41,121,255,.18);
+}
+.device-card .top-row { display:flex; justify-content:space-between; align-items:flex-start; }
+.device-img { font-size:28px; }
+.card-arrow {
+  position:absolute; top:12px; right:12px;
+  color:#c8d4e0; font-size:16px;
+}
+.device-card.on .card-arrow { color:#2979ff; }
+.card-edit {
+  position:absolute; bottom:8px; right:12px;
+  color:#c8d4e0; font-size:14px; cursor:pointer;
+  padding:4px; border-radius:50%;
+}
+.power-btn {
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(0,0,0,.06);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:#333; cursor:pointer;
+  transition:.2s; border:none;
+}
+.power-btn.on {
+  background:linear-gradient(135deg,#4a9eff,#2979ff);
+  color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.4);
+}
+.device-name { font-size:16px; font-weight:700; color:#1a1a1a; margin-top:6px; }
+.device-sub { font-size:12px; color:#999; margin-top:3px; }
+
+.add-device-card {
+  border:2px dashed #b8c8d8; background:transparent !important;
+  align-items:center; justify-content:center; min-height:150px;
+}
+.add-device-card .inner { text-align:center; color:#8899aa; }
+.add-device-card .plus { font-size:32px; }
+.add-device-card .label { margin-top:4px; font-size:13px; }
+
+.service-banner {
+  margin:12px 16px;
+  background:rgba(255,255,255,.92);
+  border-radius:20px; padding:18px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.service-banner .t { font-size:16px; font-weight:700; }
+.service-banner .s { font-size:12px; color:#999; margin-top:4px; }
+.service-banner .illus { font-size:36px; }
