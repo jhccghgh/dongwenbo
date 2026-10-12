@@ -1,0 +1,24 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "stats": [
+      { "label": "设备总数", "value": 12, "unit": "台" },
+      { "label": "在线设备", "value": 8, "unit": "台" },
+      { "label": "家庭用户", "value": 356, "unit": "户" },
+      { "label": "本月用电", "value": 239, "unit": "kWh" }
+    ],
+    "deviceList": [
+      { "name": "客厅空调", "room": "客厅", "status": "运行中", "power": "820W" },
+      { "name": "卧室空调", "room": "卧室", "status": "运行中", "power": "760W" },
+      { "name": "冰箱", "room": "厨房", "status": "待机", "power": "120W" },
+      { "name": "热水器", "room": "卫生间", "status": "加热", "power": "2100W" },
+      { "name": "电视", "room": "客厅", "status": "离线", "power": "0W" }
+    ],
+    "userList": [
+      { "name": "138****8821", "role": "家庭管理员", "home": "我的家" },
+      { "name": "159****3345", "role": "家庭成员", "home": "我的家" },
+      { "name": "186****7710", "role": "家庭成员", "home": "父母的家" }
+    ]
+  }
+}

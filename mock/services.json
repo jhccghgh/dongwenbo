@@ -1,0 +1,49 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "banner": {
+      "title": "一站式智慧服务",
+      "sub": "专业 · 快速 · 上门",
+      "icon": "🛠"
+    },
+    "order": {
+      "statusText": "空调清洗 · 师傅已接单",
+      "time": "预约时间：今天 14:00-16:00",
+      "progress": 60,
+      "actions": ["取消预约", "联系师傅"]
+    },
+    "warranty": {
+      "icon": "❄️",
+      "name": "空调",
+      "model": "KFR-35G/MCA81...",
+      "actions": ["去报修", "说明书"]
+    },
+    "repairGrid": [
+      { "icon": "🔧", "label": "家电维修", "color": "#7c6bd9" },
+      { "icon": "🔩", "label": "家电安装", "color": "#4a9ee8" },
+      { "icon": "🚚", "label": "物流服务", "color": "#2dcb9e" },
+      { "icon": "🔄", "label": "移机", "color": "#6c5ce7" },
+      { "icon": "✏️", "label": "微改", "color": "#00b894" },
+      { "icon": "📏", "label": "上门测量", "color": "#00b894" },
+      { "icon": "💧", "label": "保养换芯", "color": "#00b894" },
+      { "icon": "🧺", "label": "清洗保养", "color": "#ff9f43" }
+    ],
+    "queryGrid": [
+      { "icon": "📋", "label": "进度查询", "color": "#ff9f43" },
+      { "icon": "📄", "label": "电子说明书", "color": "#4a9ee8" },
+      { "icon": "¥", "label": "收费标准", "color": "#2ecc71" },
+      { "icon": "!", "label": "常见故障", "color": "#ff6b6b" },
+      { "icon": "▣", "label": "安装指导", "color": "#4a9ee8" },
+      { "icon": "★", "label": "包修政策", "color": "#6c5ce7" },
+      { "icon": "🛒", "label": "配件购买", "color": "#ff9f43" },
+      { "icon": "📖", "label": "家电百科", "color": "#2ecc71" }
+    ],
+    "valueGrid": [
+      { "icon": "🧺", "label": "清洗服务", "color": "#2dcb9e" },
+      { "icon": "🛡", "label": "家电延保", "color": "#4a9ee8" },
+      { "icon": "♦", "label": "卡萨帝权益", "color": "#a55eea" },
+      { "icon": "▤", "label": "服务卡激活", "color": "#ff9f43" }
+    ]
+  }
+}

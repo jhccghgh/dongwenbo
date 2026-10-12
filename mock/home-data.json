@@ -1,0 +1,21 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "weather": {
+      "outTemp": 26,
+      "humidity": 86,
+      "nightTip": "🌙 14℃ 86%"
+    },
+    "consumable": {
+      "icon": "⚠️",
+      "text": "耗材",
+      "tip": "空调滤网剩余30天"
+    },
+    "banner": {
+      "title": "报装报修",
+      "sub": "全流程可视化服务",
+      "icon": "🧰"
+    }
+  }
+}

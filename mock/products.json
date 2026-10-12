@@ -1,0 +1,73 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "banner": {
+      "title": "海尔商城周年庆",
+      "sub": "免费抽海尔周边",
+      "btn": "立即查看 ›"
+    },
+    "products": [
+      {
+        "id": 1,
+        "name": "海尔1.5匹变频空调挂机 一级能效冷暖壁挂式",
+        "price": 2399,
+        "sold": "已售 2.3万",
+        "tag": "国家补贴",
+        "img": "assets/ac.jpg",
+        "alt": "空调",
+        "bg": "linear-gradient(135deg,#e3f2fd,#bbdefb)"
+      },
+      {
+        "id": 2,
+        "name": "海尔501升十字对开门冰箱 风冷无霜家用大容量",
+        "price": 3999,
+        "sold": "已售 8600",
+        "tag": "国家补贴",
+        "img": "assets/fridge.jpg",
+        "alt": "冰箱",
+        "bg": "linear-gradient(135deg,#e8f5e9,#c8e6c9)"
+      },
+      {
+        "id": 3,
+        "name": "海尔10KG滚筒洗衣机 直驱变频全自动洗烘一体",
+        "price": 2799,
+        "sold": "已售 1.5万",
+        "tag": "",
+        "img": "assets/washer.jpg",
+        "alt": "洗衣机",
+        "bg": "linear-gradient(135deg,#fff3e0,#ffe0b2)"
+      },
+      {
+        "id": 4,
+        "name": "海尔65英寸4K超高清智慧屏 免遥控语音电视",
+        "price": 2599,
+        "sold": "已售 6700",
+        "tag": "",
+        "img": "assets/tv.jpg",
+        "alt": "电视",
+        "bg": "linear-gradient(135deg,#ede7f6,#d1c4e9)"
+      },
+      {
+        "id": 5,
+        "name": "海尔60升储水式电热水器 一级能效速热增容",
+        "price": 1299,
+        "sold": "已售 9800",
+        "tag": "国家补贴",
+        "img": "assets/heater.jpg",
+        "alt": "热水器",
+        "bg": "linear-gradient(135deg,#ffebee,#ffcdd2)"
+      },
+      {
+        "id": 6,
+        "name": "海尔扫地机器人扫拖一体 智能激光导航家用",
+        "price": 1899,
+        "sold": "已售 3200",
+        "tag": "",
+        "img": "assets/robot.jpg",
+        "alt": "扫地机",
+        "bg": "linear-gradient(135deg,#e0f2f1,#b2dfdb)"
+      }
+    ]
+  }
+}
