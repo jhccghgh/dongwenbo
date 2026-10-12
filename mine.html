@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/mine.css">
+<script src="js/auth.js"></script>
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-mine" id="dongwenbo-main">
+    <div class="page-title">我的 <span>⚙️</span></div>
+
+    <div class="mine-user" id="userBox">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="uname" id="uName">未登录</div>
+        <div class="ulevel" id="uLevel">点击登录/注册 ›</div>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+    <div class="list-card" id="menuBox" style="display:none">
+      <div class="list-row"><a href="family.html">家庭管理</a> <span class="arrow">›</span></div>
+      <div class="list-row"><a href="settings.html">设置</a> <span class="arrow">›</span></div>
+      <div class="list-row"><a href="admin.html">后台管理</a> <span class="arrow">›</span></div>
+    </div>
+    <div class="list-card" id="guestMenu" style="display:none">
+      <div class="list-row"><a href="guest.html">未登录态预览</a> <span class="arrow">›</span></div>
+      <div class="list-row"><a href="admin.html">后台管理</a> <span class="arrow">›</span></div>
+    </div>
+  </div>
+
+  <div class="tabbar" id="dongwenbo-tabbar">
+    <a class="tab-item" href="index.html"><div class="ico">🏠</div><div>智家</div></a>
+    <a class="tab-item" href="service.html"><div class="ico">♡</div><div>服务</div></a>
+    <a class="tab-center" href="ai.html">◉</a>
+    <a class="tab-item" href="mall.html"><div class="ico">🛍</div><div>商城</div></a>
+    <a class="tab-item active" href="mine.html"><div class="ico">😊<span class="red-dot"></span></div><div>我的</div></a>
+  </div>
+</div>
+
+<script>
+(function() {
+  const user = Auth.getUser();
+  const box = document.getElementById('userBox');
+  if (user) {
+    document.getElementById('uName').textContent = Auth.maskPhone(user.phone);
+    document.getElementById('uLevel').textContent = '普通会员 ›';
+    document.getElementById('menuBox').style.display = 'block';
+  } else {
+    document.getElementById('uName').textContent = '未登录';
+    document.getElementById('uLevel').innerHTML = '<a href="login.html" style="color:#2979ff;text-decoration:none">点击登录/注册 ›</a>';
+    document.getElementById('guestMenu').style.display = 'block';
+    box.style.cursor = 'pointer';
+    box.onclick = () => location.href = 'login.html';
+  }
+})();
+</script>
+</body>
+</html>

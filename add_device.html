@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>添加/编辑设备 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<script src="js/device-data.js"></script>
+<style>
+.page-add { background:#f5f7fa; min-height:100vh; padding-bottom:30px; }
+.add-top {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px;
+}
+.add-top a { color:#1a1a1a; text-decoration:none; font-size:22px; }
+.add-top .title { font-size:18px; font-weight:600; }
+.add-top .save { color:#2979ff; font-size:15px; cursor:pointer; }
+.type-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:16px; }
+.type-card {
+  background:#fff; border-radius:14px; padding:16px 8px; text-align:center;
+  cursor:pointer; border:2px solid transparent;
+}
+.type-card.sel { border-color:#2979ff; background:#eef4ff; }
+.type-card .ticon { font-size:32px; }
+.type-card .tname { font-size:13px; color:#333; margin-top:6px; }
+.field {
+  background:#fff; margin:12px 16px; border-radius:14px; padding:4px 16px;
+}
+.field-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 0; border-bottom:1px solid #f5f5f5; font-size:15px;
+}
+.field-row:last-child { border-bottom:none; }
+.field-row input, .field-row select {
+  border:none; outline:none; font-size:15px; text-align:right;
+  background:transparent; color:#333;
+}
+.danger-btn {
+  margin:24px 16px; background:#fff; border-radius:14px;
+  padding:15px; text-align:center; color:#ff3b30; cursor:pointer;
+  font-size:15px; display:none;
+}
+.danger-btn.show { display:block; }
+</style>
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-add" id="dongwenbo-main"> style="padding-bottom:30px">
+    <div class="add-top">
+      <a href="javascript:history.back()">‹</a>
+      <div class="title" id="pageTitle">添加设备</div>
+      <div class="save" onclick="save()">保存</div>
+    </div>
+
+    <div style="padding:0 16px;font-size:14px;color:#666">选择设备类型</div>
+    <div class="type-grid" id="typeGrid">
+      <div class="type-card" data-type="ac" onclick="selType(this)"><div class="ticon">❄️</div><div class="tname">空调</div></div>
+      <div class="type-card" data-type="tv" onclick="selType(this)"><div class="ticon">📺</div><div class="tname">电视</div></div>
+      <div class="type-card" data-type="fridge" onclick="selType(this)"><div class="ticon">🧊</div><div class="tname">冰箱</div></div>
+      <div class="type-card" data-type="washer" onclick="selType(this)"><div class="ticon">🌀</div><div class="tname">洗衣机</div></div>
+      <div class="type-card" data-type="water" onclick="selType(this)"><div class="ticon">🚿</div><div class="tname">热水器</div></div>
+      <div class="type-card" data-type="remote" onclick="selType(this)"><div class="ticon">🎛</div><div class="tname">遥控器</div></div>
+    </div>
+
+    <div class="field">
+      <div class="field-row">设备名称 <input id="fName" placeholder="如：客厅空调" value=""></div>
+      <div class="field-row">
+        所在房间
+        <select id="fRoom">
+          <option value="living">客厅</option>
+          <option value="bedroom">卧室</option>
+          <option value="kitchen">厨房</option>
+          <option value="bath">卫生间</option>
+          <option value="other">其他</option>
+        </select>
+      </div>
+      <div class="field-row">初始温度 <input type="number" id="fTemp" value="24" min="16" max="30" step="0.5"></div>
+      <div class="field-row">默认开机 <select id="fPower"><option value="0">关</option><option value="1">开</option></select></div>
+    </div>
+
+    <div class="danger-btn" id="delBtn" onclick="del()">删除此设备</div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const editId = params.get('id');
+let sel = 'ac';
+let dev = editId ? DeviceDB.get(editId) : null;
+
+if (dev) {
+  document.getElementById('pageTitle').textContent = '编辑设备';
+  document.getElementById('fName').value = dev.name || '';
+  document.getElementById('fRoom').value = dev.room || 'living';
+  document.getElementById('fTemp').value = dev.temp || 24;
+  document.getElementById('fPower').value = dev.power ? '1' : '0';
+  sel = dev.type;
+  document.getElementById('delBtn').classList.add('show');
+}
+// 高亮类型卡片
+document.querySelectorAll('.type-card').forEach(c => {
+  if (c.dataset.type === sel) c.classList.add('sel');
+});
+
+function selType(el) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  sel = el.dataset.type;
+}
+
+function save() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { alert('请填写设备名称'); return; }
+  const data = {
+    name,
+    type: sel,
+    room: document.getElementById('fRoom').value,
+    temp: parseFloat(document.getElementById('fTemp').value) || 24,
+    power: document.getElementById('fPower').value === '1',
+  };
+  if (dev) {
+    DeviceDB.update(dev.id, data);
+    alert('已保存');
+    location.href = 'device.html?id=' + dev.id;
+  } else {
+    const id = DeviceDB.add(data);
+    alert('设备添加成功');
+    location.href = 'device.html?id=' + id;
+  }
+}
+function del() {
+  if (!confirm('确定删除此设备？')) return;
+  DeviceDB.remove(dev.id);
+  location.href = 'index.html';
+}
+</script>
+</body>
+</html>

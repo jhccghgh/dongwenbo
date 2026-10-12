@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/service.css">
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-service" id="dongwenbo-main">
+    <div class="page-title">服务中心 <span style="cursor:pointer">🎧</span></div>
+
+    <!-- 服务banner -->
+    <div class="svc-banner" id="svcBanner">
+      <div>
+        <div class="bt">一站式智慧服务</div>
+        <div class="bs">专业 · 快速 · 上门</div>
+      </div>
+      <div style="font-size:44px">🛠</div>
+    </div>
+
+    <!-- 我的工单（由 fetch 接口渲染） -->
+    <div class="section-label">我的工单 <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">全部 ›</span></div>
+    <div class="order-card" id="orderCard"></div>
+
+    <div class="section-label">家电包修卡 <span style="color:#ccc">?</span> <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">去添加</span></div>
+    <div id="warrantyBox"></div>
+
+    <div class="section-label">家电服务</div>
+    <div class="card">
+      <div class="grid-4" id="repairGrid"></div>
+    </div>
+
+    <div class="section-label">自助查询</div>
+    <div class="card">
+      <div class="grid-4" id="queryGrid"></div>
+    </div>
+
+    <div class="section-label">增值服务</div>
+    <div class="card">
+      <div class="grid-4" id="valueGrid"></div>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
+  <div class="tabbar" id="dongwenbo-tabbar">
+    <a class="tab-item" href="index.html"><div class="ico">🏠</div><div>智家</div></a>
+    <a class="tab-item active" href="service.html"><div class="ico">♡</div><div>服务</div></a>
+    <a class="tab-center" href="ai.html">◉</a>
+    <a class="tab-item" href="mall.html"><div class="ico">🛍</div><div>商城</div></a>
+    <a class="tab-item" href="mine.html"><div class="ico">😊<span class="red-dot"></span></div><div>我的</div></a>
+  </div>
+</div>
+
+<script>
+// 董文博 24002120307：通过 fetch 访问本地 mock 接口渲染服务中心数据
+function dongwenboGrid(list) {
+  return list.map(function (g) {
+    return '<div class="grid-item"><div class="g-ico" style="background:' + g.color + '">' + g.icon + '</div><div class="g-label">' + g.label + '</div></div>';
+  }).join('');
+}
+
+function dongwenboRenderService(d) {
+  var banner = document.getElementById('svcBanner');
+  banner.querySelector('.bt').textContent = d.banner.title;
+  banner.querySelector('.bs').textContent = d.banner.sub;
+  banner.querySelector('div[style*="font-size"]').textContent = d.banner.icon;
+
+  document.getElementById('orderCard').innerHTML =
+    '<div class="order-status"><span class="dot doing"></span><span>' + d.order.statusText + '</span></div>' +
+    '<div class="order-meta">' + d.order.time + '</div>' +
+    '<div class="order-bar"><div style="width:' + d.order.progress + '%"></div></div>' +
+    '<div class="order-actions"><span>' + d.order.actions[0] + '</span><span style="color:#2979ff">' + d.order.actions[1] + '</span></div>';
+
+  document.getElementById('warrantyBox').innerHTML =
+    '<div class="warranty-card"><div class="ac-ico">' + d.warranty.icon + '</div>' +
+    '<div class="info"><div class="name">' + d.warranty.name + '</div>' +
+    '<div class="model">' + d.warranty.model + '</div></div></div>' +
+    '<div class="warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';
+
+  document.getElementById('repairGrid').innerHTML = dongwenboGrid(d.repairGrid);
+  document.getElementById('queryGrid').innerHTML = dongwenboGrid(d.queryGrid);
+  document.getElementById('valueGrid').innerHTML = dongwenboGrid(d.valueGrid);
+}
+
+fetch('mock/services.json')
+  .then(function (r) { return r.json(); })
+  .then(function (res) { dongwenboRenderService(res.data); })
+  .catch(function (e) {
+    document.getElementById('orderCard').innerHTML =
+      '<div style="padding:20px;color:#ff6b6b;font-size:13px;text-align:center">服务数据加载失败，请通过本地服务器访问</div>';
+  });
+</script>
+</body>
+</html>

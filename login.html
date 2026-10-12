@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<script src="js/auth.js"></script>
+<style>
+.page-login { background:#fff; min-height:100vh; }
+.login-back { padding:12px 20px; font-size:24px; color:#333; }
+.login-back a { color:#333; text-decoration:none; }
+.login-logo { text-align:center; padding:30px 0 10px; }
+.login-logo .logo-circle {
+  width:72px; height:72px; border-radius:20px;
+  background:linear-gradient(135deg,#4a9ee8,#2a7fd4);
+  display:inline-flex; align-items:center; justify-content:center;
+  color:#fff; font-size:32px;
+}
+.login-title { text-align:center; font-size:24px; font-weight:700; margin-top:16px; }
+.login-sub { text-align:center; font-size:14px; color:#999; margin-top:8px; }
+.login-tabs {
+  display:flex; justify-content:center; gap:32px;
+  margin:28px 0 20px; font-size:16px; color:#999;
+}
+.login-tabs .lt { cursor:pointer; padding-bottom:8px; }
+.login-tabs .lt.active {
+  color:#1a1a1a; font-weight:700;
+  border-bottom:2px solid #2979ff;
+}
+.login-form { padding:0 28px; }
+.input-row {
+  display:flex; align-items:center;
+  border-bottom:1px solid #eee; padding:14px 0; gap:10px;
+}
+.input-row .prefix {
+  color:#666; font-size:16px; padding-right:10px;
+  border-right:1px solid #eee;
+}
+.input-row input {
+  flex:1; border:none; outline:none; font-size:16px; background:transparent;
+}
+.input-row .code-btn {
+  color:#2979ff; font-size:13px; cursor:pointer; white-space:nowrap;
+}
+.pwd-toggle { color:#bbb; cursor:pointer; font-size:18px; }
+.login-btn {
+  width:100%; margin-top:28px;
+  background:linear-gradient(135deg,#4a9ee8,#2979ff);
+  color:#fff; border:none; border-radius:28px;
+  padding:15px; font-size:17px; font-weight:600; cursor:pointer;
+  box-shadow:0 6px 16px rgba(41,121,255,.3);
+}
+.agreement {
+  display:flex; align-items:flex-start; gap:6px;
+  margin-top:16px; font-size:12px; color:#999;
+}
+.agreement .checkbox {
+  width:16px; height:16px; border-radius:50%;
+  background:#2979ff; color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; flex-shrink:0; cursor:pointer;
+}
+.agreement a { color:#2979ff; text-decoration:none; }
+.other-login {
+  margin-top:48px; text-align:center; color:#bbb; font-size:13px; position:relative;
+}
+.other-login::before, .other-login::after {
+  content:''; position:absolute; top:50%; width:60px; height:1px; background:#eee;
+}
+.other-login::before { left:40px; }
+.other-login::after { right:40px; }
+.other-icons { display:flex; justify-content:center; gap:32px; margin-top:20px; }
+.other-icons .oi {
+  width:48px; height:48px; border-radius:50%;
+  background:#f5f7fa; display:flex; align-items:center; justify-content:center;
+  font-size:24px; cursor:pointer;
+}
+.login-register { text-align:center; margin-top:28px; font-size:14px; color:#666; padding-bottom:40px; }
+.login-register a { color:#2979ff; text-decoration:none; }
+.err-tip { color:#ff3b30; font-size:12px; margin-top:8px; display:none; }
+</style>
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-login" id="dongwenbo-main">>
+    <div class="login-back"><a href="javascript:history.back()">‹</a></div>
+    <div class="login-logo"><div class="logo-circle">🏠</div></div>
+    <div class="login-title">欢迎登录</div>
+    <div class="login-sub">登录海尔智家，开启智慧生活</div>
+
+    <div class="login-tabs">
+      <div class="lt active" onclick="switchTab(this,'code')">验证码登录</div>
+      <div class="lt" onclick="switchTab(this,'pwd')">密码登录</div>
+    </div>
+
+    <div class="login-form">
+      <div class="input-row">
+        <span class="prefix">+86</span>
+        <input type="tel" id="phoneInput" placeholder="请输入手机号" maxlength="11">
+      </div>
+      <div class="input-row" id="codeRow">
+        <input type="text" id="codeInput" placeholder="请输入6位验证码" maxlength="6">
+        <span class="code-btn" id="codeBtn" onclick="sendCode(this)">获取验证码</span>
+      </div>
+      <div class="input-row" id="pwdRow" style="display:none">
+        <input type="password" id="pwdInput" placeholder="请输入密码">
+        <span class="pwd-toggle">👁</span>
+      </div>
+      <div class="err-tip" id="errTip"></div>
+
+      <button class="login-btn" onclick="doLogin()">登 录</button>
+
+      <div class="agreement">
+        <div class="checkbox" id="agreeChk" onclick="this.classList.toggle('checked')">✓</div>
+        <span>我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a></span>
+      </div>
+
+      <div class="other-login">其他登录方式</div>
+      <div class="other-icons">
+        <div class="oi">💬</div>
+        <div class="oi"></div>
+        <div class="oi">🌐</div>
+      </div>
+
+      <div class="login-register">还没有账号？<a href="register.html">立即注册</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(el, type) {
+  document.querySelectorAll('.login-tabs .lt').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('codeRow').style.display = type === 'code' ? 'flex' : 'none';
+  document.getElementById('pwdRow').style.display = type === 'pwd' ? 'flex' : 'none';
+}
+function sendCode(btn) {
+  const phone = document.getElementById('phoneInput').value.trim();
+  if (!/^1\d{10}$/.test(phone)) {
+    showErr('请输入正确的11位手机号');
+    return;
+  }
+  showErr('');
+  let s = 60; btn.style.color = '#999'; btn.style.pointerEvents = 'none';
+  const timer = setInterval(() => {
+    s--; btn.textContent = s + 's后重发';
+    if (s <= 0) { clearInterval(timer); btn.textContent = '获取验证码'; btn.style.color = '#2979ff'; btn.style.pointerEvents = 'auto'; }
+  }, 1000);
+}
+function showErr(msg) {
+  const e = document.getElementById('errTip');
+  e.textContent = msg; e.style.display = msg ? 'block' : 'none';
+}
+function doLogin() {
+  const phone = document.getElementById('phoneInput').value.trim();
+  if (!/^1\d{10}$/.test(phone)) { showErr('请输入正确的11位手机号'); return; }
+  if (!document.getElementById('agreeChk').classList.contains('checked')) {
+    showErr('请先阅读并同意用户协议'); return;
+  }
+  // 登录：存手机号到localStorage
+  Auth.login(phone);
+  alert('登录成功，欢迎回来！');
+  location.href = 'index.html';
+}
+</script>
+</body>
+</html>
