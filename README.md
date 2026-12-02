@@ -1,138 +1,166 @@
-# 海尔智家 App 模仿网站
+# 海尔智家 App 模仿网站 · LLM 应用设计
 
-> 高级网页设计 I · 期末项目
+> 高级网页设计 I · 综合设计性实验
 > 学号：24002120307　姓名：董文博
-> 选题：海尔智家（智慧家庭手机 App）移动端网页模仿
+> 选题：海尔智家（智慧家庭手机 App）+ 知识库问答（RAG）
 
 ---
 
 ## 一、项目介绍
 
-本项目模仿「海尔智家」手机 App，使用 **原生 HTML + CSS + JavaScript** 从零编写，还原智慧家庭 App 的主要界面与交互，包括：全屋设备控制、AI 语音助手、商城、服务中心、登录/注册、家庭管理、设置以及后台管理等模块。
+本项目模仿「海尔智家」手机 App，使用 **原生 HTML + CSS + JavaScript** 编写前端，并用 **Node.js + Express** 搭建中间层调用真实大模型 API。AI 小优支持多轮对话、历史压缩、流式输出、会话管理与 RAG 知识库问答。
 
-- 页面数量：**13 个**（首页 / 栏目首页 / 内容详情 / 个人设置 / 后台管理 等层级齐全）
-- 适配移动端，采用 Flex + Grid 布局，无任何第三方 UI 框架
-- 所有图片、CSS、JS、字体均为本地资源，不引用任何网络 CDN
-- 不使用表格布局、Bootstrap、jQuery、Vue、React、tailwind 等未经审核的技术
+- 前端页面：**14 个**（首页 / 栏目页 / 商品详情 / 设备详情 / 登录注册 / 个人中心 / 后台管理等）
+- 不引入任何第三方框架、UI 库与 CDN，图片、CSS、JS、字体均为本地资源（ECharts 本地文件用于后台仪表盘）
+- API Key 只保存在 `backend/.env`，前端与提交内容中不出现密钥
+- 后端端口按指导书固定为 **8307**（学号 24002120307 后三位为 307），同时兼容监听 **3000/8325**
+- 业务数据接口：用户注册/登录（密码加盐哈希）、商品列表/详情/搜索、服务列表、后台三实体增删改查（token 鉴权）、仪表盘统计
 
 ## 二、技术架构
 
 | 层次 | 技术 | 说明 |
 | --- | --- | --- |
-| 结构 | 原生 HTML5 | 语义化标签，每个页面 head 含学号姓名注释 |
-| 样式 | 原生 CSS3 | Flex / Grid / 渐变 / 动画，公共样式抽离到 `css/common.css` |
-| 交互 | 原生 JavaScript（ES5/ES6） | 无框架，DOM 操作、事件、localStorage |
-| 数据 | 本地 mock JSON + fetch | 主要数据通过 `fetch()` 访问 `mock/` 目录接口 |
-| 存储 | localStorage | 登录态 `Auth`、设备数据 `DeviceDB` 的本地持久化 |
+| 表现层 | 原生 HTML5 / CSS3 / JavaScript | 页面渲染、气泡与 Markdown、fetch/SSE 调用后端 |
+| 中间层 | Node.js 24 + Express + dotenv | Key 保管、跨域、统一响应、日志、转发大模型 |
+| 模型服务 | 硅基流动 SiliconFlow（OpenAI 兼容） | 对话 `Qwen/Qwen2.5-7B-Instruct`，向量 `BAAI/bge-m3` |
+| 数据层 | MySQL 8.0（当前启用）/ JSON 文件（自动回退） | 会话、消息、知识库文档与向量持久化 |
 
 ## 三、目录结构
 
 ```
 haier_app/
-├── index.html          # 网站首页（一级页面·智家）
-├── service.html        # 栏目首页（二级·服务中心）
-├── mall.html           # 栏目首页（二级·商城）
-├── ai.html             # 栏目页（二级·AI 小优助手）
-├── device.html         # 内容页面（三级·设备控制详情）
-├── add_device.html     # 内容页面（三级·添加/编辑设备）
-├── mine.html           # 个人中心（我的）
-├── settings.html       # 个人设置
-├── family.html         # 家庭管理
-├── login.html          # 登录
-├── register.html       # 注册
-├── guest.html          # 未登录态预览
-├── admin.html          # 后台管理页面
-├── css/                # 样式文件（本地）
-│   ├── common.css      # 公共样式（底部导航、卡片、列表）
-│   ├── home.css / mall.css / service.css / ai.css / mine.css
-├── js/                 # 脚本文件（本地）
-│   ├── auth.js         # 登录状态管理
-│   └── device-data.js # 设备数据管理（localStorage）
-├── assets/             # 图片资源（本地，独立目录，纯英文命名）
-│   ├── ac.jpg fridge.jpg washer.jpg tv.jpg heater.jpg robot.jpg
-├── mock/               # 本地数据接口（fetch 访问）
-│   ├── home-data.json  # 首页运营/天气/耗材数据
-│   ├── products.json    # 商城商品列表
-│   ├── services.json    # 服务中心工单/服务分类
-│   ├── ai-replies.json # AI 助手回复语料
-│   └── admin-stats.json# 后台统计/设备/用户数据
-└── README.md           # 项目说明（本文件）
+├── frontend/                  # 前端（原生 HTML/CSS/JS）
+│   ├── index.html             # 首页（智家）
+│   ├── ai.html                # AI 小优（对话 + 会话 + 知识库）
+│   ├── service.html / mall.html / mine.html / ...
+│   ├── css/                   # 公共与页面样式（ai.css 含对话/Markdown/抽屉样式）
+│   ├── js/ai-chat.js          # 小优前端逻辑（SSE、Markdown、会话、上传进度）
+│   ├── assets/ mock/ font_... # 本地资源与 mock 数据
+├── backend/                   # 后端中间层
+│   ├── server.js              # 入口：跨域、日志、统一响应、静态托管
+│   ├── routes/
+│   │   ├── ai.js              # /api/ai/chat、/api/ai/chat/stream
+│   │   ├── sessions.js        # /api/ai/sessions 会话与历史
+│   │   └── kb.js              # /api/ai/kb 知识库上传/列表/删除
+│   ├── lib/
+│   │   ├── config.js          # 读取 .env
+│   │   ├── llm.js             # 提示词、历史压缩、普通/流式调用
+│   │   ├── rag.js             # 解析、切分、向量 + TF-IDF 混合检索
+│   │   ├── embeddings.js      # /embeddings 向量化
+│   │   ├── store.js           # JSON 兜底存储（kb.json / sessions.json）
+│   │   ├── db.js              # MySQL 8.0 适配（可选）
+│   │   └── repo.js            # 数据层选择（MySQL → JSON 自动回退）
+│   ├── data/                  # 运行时数据（已 gitignore）
+│   ├── yuan_interface.md      # 接口清单
+│   ├── yuan_database.md       # 建表 SQL 与测试数据
+│   ├── .env.example           # 环境变量模板
+│   └── package.json
+├── AGENTS.md                  # 工程约定（目录、密钥、接口、日志）
+├── yuanlei_prompt.md          # 提示词与开发指令记录
+└── README.md
 ```
 
-## 四、安装与运行指南
+## 四、运行步骤
 
-> 注意：项目使用 `fetch()` 加载本地 JSON，**不能直接双击用 `file://` 打开**，需要通过本地 HTTP 服务器运行。
-
-### 方式一：VS Code Live Server（推荐）
-
-1. 安装 VS Code 插件 `Live Server`
-2. 用 VS Code 打开 `haier_app` 文件夹
-3. 右键 `index.html` → `Open with Live Server`
-4. 浏览器访问 `http://127.0.0.1:5500/index.html`
-
-### 方式二：Python 本地服务器
+### 1. 启动后端
 
 ```bash
-# 进入项目目录
-cd haier_app
-# 启动（Python 3）
-python -m http.server 8080
-# 浏览器访问
-# http://127.0.0.1:8080/index.html
+cd backend
+npm install
+# 首次运行：复制 .env.example 为 .env，填写 LLM_API_KEY
+npm start
 ```
 
-### 方式三：Node.js
+启动成功后：
+
+- AI 页面：`http://localhost:8307/ai.html`
+- 健康检查：`http://localhost:8307/api/health`
+- 兼容地址：`http://localhost:3000/ai.html`（LEGACY_PORTS 可配置）
+
+### 2. 前端调试（可选）
+
+若用 VS Code Live Server（如 5500 端口）打开页面，`js/ai-chat.js` 会自动探测 `8307` / `8325` / `3000` 后端并跨域请求。不要直接双击 `file://` 打开。
+
+### 3. MySQL 数据层（当前已启用）
+
+项目当前连接本机 MySQL 8.0 的 `haier_ai` 库，会话、消息、知识库文档与向量均已入库；连接失败时服务会自动回退 JSON 文件存储，不影响演示。
 
 ```bash
-npx serve haier_app
+cd backend
+# 将 data/*.json 中的历史数据导入 MySQL（可重复执行，会先清空四张表）
+node scripts/import-json.js
 ```
 
-无需安装任何依赖、无需构建步骤，打开即可运行。
+数据库配置在 `backend/.env` 的 `DB_ENABLED` 与 `DB_*` 变量中，表结构与测试数据见 [yuan_database.md](backend/yuan_database.md)。
 
-## 五、数据接口说明（fetch，共 5 处）
+## 五、接口清单
 
-| 接口文件 | 访问页面 | 用途 |
+统一响应：`{ "code": 0, "msg": "ok", "data": { } }`，`code` 非 0 表示失败。
+
+| 接口 | 方法 | 用途 |
 | --- | --- | --- |
-| `mock/home-data.json` | index.html | 首页耗材提醒、天气、服务 banner |
-| `mock/products.json` | mall.html | 商城商品列表与 banner |
-| `mock/services.json` | service.html | 我的工单、包修卡、服务/查询/增值分类 |
-| `mock/ai-replies.json` | ai.html | AI 助手关键词回复语料 |
-| `mock/admin-stats.json` | admin.html | 后台统计、设备状态、用户列表 |
+| `/api/health` | GET | 健康检查：模型、Key 是否配置、存储模式、知识库统计 |
+| `/api/ai/chat` | POST | 普通对话（`sessionId` + `message`，或直接传 `messages`） |
+| `/api/ai/chat/stream` | POST | SSE 流式对话：`meta` / `delta` / `done` / `error` |
+| `/api/ai/sessions` | GET / POST | 会话列表 / 新建会话 |
+| `/api/ai/sessions/:id` | PATCH / DELETE | 重命名 / 删除会话 |
+| `/api/ai/sessions/:id/messages` | GET | 历史消息回放 |
+| `/api/ai/kb/documents` | GET | 知识库文档列表 |
+| `/api/ai/kb/upload` | POST | 上传 PDF / TXT / MD（≤10MB），解析、切分、向量化入库 |
+| `/api/ai/kb/documents/:id` | DELETE | 删除文档 |
 
-统一返回结构：`{ "code": 0, "message": "success", "data": { ... } }`。
-设备的开关机、调温等可写操作仍通过 `localStorage` 持久化（`js/device-data.js`），属于本地数据库方案。
+完整请求/响应示例见 [yuan_interface.md](backend/yuan_interface.md)。
 
-## 六、JavaScript 效果清单（≥6 个）
+## 六、环境变量（`backend/.env`）
 
-1. 首页设备卡片渲染与「全屋/客厅/卧室」空间筛选切换
-2. 设备卡片电源快速开关、添加设备
-3. 设备详情页温度 / 风速滑块拖拽（Pointer 事件）
-4. 模式循环切换、常用功能开关、温度加减
-5. AI 助手打字机逐字输出 + 快捷回复气泡
-6. 登录 / 注册表单校验、验证码 60s 倒计时
-7. 登录状态读写（localStorage）与手机号打码显示
+| 变量 | 必填 | 说明 |
+| --- | --- | --- |
+| `LLM_API_KEY` | 是 | 大模型 API Key，只在后端读取 |
+| `LLM_BASE_URL` | 否 | OpenAI 兼容地址，默认 `https://api.siliconflow.cn/v1` |
+| `LLM_MODEL` | 否 | 对话模型，默认 `Qwen/Qwen2.5-7B-Instruct` |
+| `LLM_TEMPERATURE` / `LLM_MAX_TOKENS` | 否 | 生成参数 |
+| `LLM_TIMEOUT_MS` | 否 | 大模型请求超时，默认 90000 |
+| `PORT` | 否 | 主端口，默认 8307（指导书要求，学号后三位 307） |
+| `LEGACY_PORTS` | 否 | 兼容端口，默认 3000 |
+| `EMBEDDING_ENABLED` / `EMBEDDING_MODEL` | 否 | 向量化开关与模型，默认 `BAAI/bge-m3` |
+| `DB_ENABLED` 等 | 否 | MySQL 连接配置，当前 `DB_ENABLED=1`，数据库 `haier_ai` |
 
-## 七、命名规范
+## 七、功能清单
 
-- 页面主布局选择器统一以姓名拼音开头：`#dongwenbo-app`（应用容器）、`#dongwenbo-main`（页面主体）、`#dongwenbo-tabbar`（底部导航）
-- 自定义渲染函数以 `dongwenbo` 前缀命名，如 `dongwenboRenderProducts`、`dongwenboRenderService`
-- 目录、文件名均使用英文，图片独立存放于 `assets/`
+1. 设备卡片渲染、空间筛选、电源开关、添加设备、详情页温度/风速控制
+2. AI 小优真实大模型对话：多轮上下文、超过 10 条自动摘要压缩、Token 预算提示
+3. 流式输出（SSE）：逐字显示，支持「停止生成」
+4. Markdown 渲染：标题、列表、引用、行内代码、代码块与复制按钮
+5. 会话管理：列表、新建、重命名、删除、历史加载
+6. 知识库（RAG）：上传进度、解析状态、文档列表与删除；Top-K 检索并显示「参考来源」
+7. 输入体验：Enter 发送、Shift+Enter 换行、空输入/超长输入提示
+8. 全链路日志：浏览器控制台打印请求/响应，后端终端打印提示词与模型返回
 
-## 八、Git 托管说明
+## 八、测试要点
 
-本项目已初始化 Git 仓库并保留多次规范提交记录，体现真实开发过程：
+| 场景 | 预期 |
+| --- | --- |
+| 空输入发送 | 提示「请输入内容后再发送」，不发请求 |
+| 超长输入（>4000 字） | 前端提示，后端返回 `code=4003` |
+| 特殊字符 / 表情 | 正常显示，不破坏 HTML |
+| 快速连发 | 发送中禁用发送，需等待或点击停止 |
+| 网络中断 / 超时 | 统一错误提示；大模型超时返回 `code=5002` |
+| 未配置 Key | `/api/health` 显示 `hasApiKey=false`，对话返回 `code=4010` |
+| 密钥安全 | 前端源码与 Git 提交中无 Key，`.env` 被忽略 |
+
+## 九、控制台取证
+
+每次问答后端终端会打印：
+
+- `================ 发送给 LLM 的提示词（主对话） ================`：system prompt、知识库资料、多轮消息；
+- `================ LLM 返回内容（主对话） ================`：模型回复、模型名与 token 用量。
+
+浏览器控制台会打印 `[小优][请求]`、`[小优][响应]`、`[流式响应]`，可作为报告截图依据。
+
+## 十、Git 说明
 
 ```bash
-git log --oneline   # 查看提交历史
+git log --oneline   # 查看开发记录
 ```
 
-上传到 Gitee / GitHub 步骤：
-
-```bash
-# 1. 在 Gitee/GitHub 新建空仓库（不要初始化 README）
-# 2. 关联远程仓库并推送
-git remote add origin https://gitee.com/<用户名>/haier_app.git
-git branch -M main
-git push -u origin main
-# 3. 仓库设置为 Public，或开启评审访问权限
-```
+提交前确认 `backend/.env` 与 `backend/data/` 未被跟踪，源码压缩包以「学号-姓名」命名。
