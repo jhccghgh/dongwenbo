@@ -15,26 +15,62 @@
 <body>
 <div class="phone" id="dongwenbo-app">
   <div class="page-body page-mine" id="dongwenbo-main">
-    <div class="page-title">我的 <span>⚙️</span></div>
-
-    <div class="mine-user" id="userBox">
-      <div class="avatar">👤</div>
-      <div>
-        <div class="uname" id="uName">未登录</div>
-        <div class="ulevel" id="uLevel">点击登录/注册 ›</div>
+    <!-- 头部：渐变浅蓝背景 + 头像 + 会员标签（对齐原版） -->
+    <div class="mine-hero">
+      <div class="mine-top">
+        <a class="sv-ico" href="service.html" title="客服">🎧</a>
+        <a class="sv-ico" href="settings.html" title="设置">⚙️</a>
+      </div>
+      <div class="mine-user" id="userBox">
+        <div class="avatar" id="avatarBox">👤</div>
+        <div class="mine-uinfo">
+          <div class="uname" id="uName">未登录</div>
+          <div class="ulevel" id="uLevel"><a href="login.html">点击登录/注册 ›</a></div>
+          <div class="uchips" id="uChips" style="display:none">
+            <span class="chip">智家会员Lv1</span>
+            <span class="chip chip-lite">会员俱乐部</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div style="height:14px"></div>
-    <div class="list-card" id="menuBox" style="display:none">
-      <div class="list-row"><a href="family.html">家庭管理</a> <span class="arrow">›</span></div>
-      <div class="list-row"><a href="settings.html">设置</a> <span class="arrow">›</span></div>
-      <div class="list-row"><a href="admin.html">后台管理</a> <span class="arrow">›</span></div>
+    <!-- 家庭卡：登录态显示家庭信息，未登录提示登录 -->
+    <div class="family-card" id="familyCard">
+      <div>
+        <div class="fname" id="familyName">未绑定家庭</div>
+        <div class="fmeta" id="familyMeta">登录后管理我的家</div>
+      </div>
+      <div class="fusers">👥</div>
     </div>
-    <div class="list-card" id="guestMenu" style="display:none">
-      <div class="list-row"><a href="guest.html">未登录态预览</a> <span class="arrow">›</span></div>
-      <div class="list-row"><a href="admin.html">后台管理</a> <span class="arrow">›</span></div>
+
+    <!-- 卡1：权益与商城 -->
+    <div class="menu-card">
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#a18cd1,#6c5ce7)">🌟</span><span class="m-label">许愿池</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🎁</span><span class="m-label">活动中心</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#f783ac,#e64980)">💳</span><span class="m-label">我的权益</span><span class="m-sub">积分·卡券·红包 ›</span></div>
+      <div class="m-row" data-href="mall.html"><span class="m-ico" style="background:linear-gradient(135deg,#4facfe,#2979ff)">🛍️</span><span class="m-label">商城中心</span><span class="m-sub">订单·购物车·收藏等 ›</span></div>
     </div>
+
+    <!-- 卡2：我的家电与场景 -->
+    <div class="menu-card">
+      <div class="m-row" data-href="service.html"><span class="m-ico" style="background:linear-gradient(135deg,#4a9ee8,#2a7fd4)">🛠️</span><span class="m-label">我的服务</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#38d9a9,#0ca678)">🏠</span><span class="m-label">我的场景</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href="ai.html"><span class="m-ico" style="background:linear-gradient(135deg,#a55eea,#8854d0)">🎙️</span><span class="m-label">语音控制</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#4ade80,#22c55e)">🧽</span><span class="m-label">耗材与清洁</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">⚡</span><span class="m-label">全屋能耗</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🍱</span><span class="m-label">健康饮食</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#74c0fc,#228be6)">🤝</span><span class="m-label">设备共享</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#67d1ff,#3aa0e8)">🔗</span><span class="m-label">第三方平台设备</span><span class="m-sub"></span><span class="arrow">›</span></div>
+    </div>
+
+    <!-- 卡3：客服 / 反馈 / 关于 / 后台管理 -->
+    <div class="menu-card">
+      <div class="m-row" data-href="ai.html"><span class="m-ico" style="background:linear-gradient(135deg,#4facfe,#8b5cf6)">☎️</span><span class="m-label">联系客服</span><span class="m-sub">AI 小优在线 ›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">📝</span><span class="m-label">建议与反馈</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#94a3b8,#64748b)">ℹ️</span><span class="m-label">关于海尔智家<span class="new-badge-inline">NEW</span></span><span class="m-sub">V11.1.0 ›</span></div>
+      <div class="m-row" data-href="admin.html"><span class="m-ico" style="background:linear-gradient(135deg,#334155,#1e293b)">🖥️</span><span class="m-label">后台管理</span><span class="m-sub"></span><span class="arrow">›</span></div>
+    </div>
+    <div style="height:20px"></div>
   </div>
 
   <div class="tabbar" id="dongwenbo-tabbar">
@@ -47,26 +83,42 @@
 </div>
 
 <script>
-// 董文博 24002120307：登录后展示用户信息，并通过 /api/user/profile 校验登录态
+// 董文博 24002120307：登录后展示用户信息与家庭卡，并通过 /api/user/profile 校验登录态
 (async function() {
   const user = Auth.getUser();
-  const box = document.getElementById('userBox');
-  if (user && Auth.isLoggedIn()) {
-    let profile = user;
-    try {
-      const d = await dwbApi.get('/api/user/profile');
-      profile = d.user;
-    } catch (err) { /* token 失效时展示本地缓存信息 */ }
-    document.getElementById('uName').textContent = profile.name || Auth.maskPhone(profile.phone);
-    document.getElementById('uLevel').textContent = '普通会员 ›';
-    document.getElementById('menuBox').style.display = 'block';
-  } else {
-    document.getElementById('uName').textContent = '未登录';
-    document.getElementById('uLevel').innerHTML = '<a href="login.html" style="color:#2979ff;text-decoration:none">点击登录/注册 ›</a>';
-    document.getElementById('guestMenu').style.display = 'block';
-    box.style.cursor = 'pointer';
-    box.onclick = () => location.href = 'login.html';
+  const logged = user && Auth.isLoggedIn();
+  let profile = user;
+  if (logged) {
+    try { profile = (await dwbApi.get('/api/user/profile')).user; }
+    catch (err) { /* token 失效时展示本地缓存信息 */ }
   }
+
+  const uName = document.getElementById('uName');
+  const uLevel = document.getElementById('uLevel');
+  const userBox = document.getElementById('userBox');
+  const familyCard = document.getElementById('familyCard');
+
+  if (logged) {
+    // 登录态：手机号 + 会员标签 + 家庭卡
+    uName.innerHTML = Auth.maskPhone(profile.phone) + ' <span class="chev">›</span>';
+    uLevel.style.display = 'none';
+    document.getElementById('uChips').style.display = 'flex';
+    document.getElementById('familyName').textContent = Auth.maskPhone(profile.phone) + '的家';
+    document.getElementById('familyMeta').textContent = '2个成员　3个设备';
+    familyCard.onclick = () => location.href = 'family.html';
+  } else {
+    // 未登录：点击头部或家庭卡去登录
+    uLevel.style.display = 'block';
+    familyCard.onclick = () => location.href = 'login.html';
+    userBox.onclick = () => location.href = 'login.html';
+    userBox.style.cursor = 'pointer';
+  }
+
+  // 菜单行：data-href 有值则跳转（评分项：后台管理入口）
+  document.querySelectorAll('.m-row').forEach(function (row) {
+    const href = row.dataset.href;
+    if (href) row.onclick = function () { location.href = href; };
+  });
 })();
 </script>
 </body>

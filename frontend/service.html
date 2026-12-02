@@ -17,35 +17,30 @@
   <div class="page-body page-service" id="dongwenbo-main">
     <div class="page-title">服务中心 <span style="cursor:pointer">🎧</span></div>
 
-    <!-- 服务banner -->
-    <div class="svc-banner" id="svcBanner">
-      <div>
-        <div class="bt">一站式智慧服务</div>
-        <div class="bs">专业 · 快速 · 上门</div>
-      </div>
-      <div style="font-size:44px">🛠</div>
-    </div>
+    <div class="section-label">家电保修卡 <span style="color:#ccc">?</span> <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">☰ 去添加</span></div>
+    <div id="warrantyBox"></div>
 
     <!-- 我的工单（由 fetch 接口渲染） -->
     <div class="section-label">我的工单 <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">全部 ›</span></div>
     <div class="order-card" id="orderCard"></div>
 
-    <div class="section-label">家电包修卡 <span style="color:#ccc">?</span> <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">去添加</span></div>
-    <div id="warrantyBox"></div>
-
     <div class="section-label">家电服务</div>
     <div class="card">
+      <div class="svc-big-row" id="repairBig"></div>
       <div class="grid-4" id="repairGrid"></div>
+      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
     </div>
 
     <div class="section-label">自助查询</div>
     <div class="card">
       <div class="grid-4" id="queryGrid"></div>
+      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
     </div>
 
     <div class="section-label">增值服务</div>
     <div class="card">
       <div class="grid-4" id="valueGrid"></div>
+      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
     </div>
     <div style="height:20px"></div>
   </div>
@@ -68,11 +63,6 @@ function dongwenboGrid(list) {
 }
 
 function dongwenboRenderService(d) {
-  var banner = document.getElementById('svcBanner');
-  banner.querySelector('.bt').textContent = d.banner.title;
-  banner.querySelector('.bs').textContent = d.banner.sub;
-  banner.querySelector('div[style*="font-size"]').textContent = d.banner.icon;
-
   document.getElementById('orderCard').innerHTML =
     '<div class="order-status"><span class="dot doing"></span><span>' + d.order.statusText + '</span></div>' +
     '<div class="order-meta">' + d.order.time + '</div>' +
@@ -80,14 +70,21 @@ function dongwenboRenderService(d) {
     '<div class="order-actions"><span>' + d.order.actions[0] + '</span><span style="color:#2979ff">' + d.order.actions[1] + '</span></div>';
 
   document.getElementById('warrantyBox').innerHTML =
-    '<div class="warranty-card"><div class="ac-ico">' + d.warranty.icon + '</div>' +
+    '<div class="warranty-card"><img class="ac-img" src="assets/ac.jpg" alt="空调挂机">' +
     '<div class="info"><div class="name">' + d.warranty.name + '</div>' +
     '<div class="model">' + d.warranty.model + '</div></div></div>' +
     '<div class="warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';
 
-  // 服务卡片由后端 /api/services/list 返回，按 grp 字段分三组渲染
+  // 服务卡片由后端 /api/services/list 返回，按 grp 字段分组渲染
   var list = d.list || [];
-  document.getElementById('repairGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'repair'; }));
+  var repair = list.filter(function (s) { return s.grp === 'repair'; });
+  // 前 3 项为大项（图标 + 名称 + 双词说明，对齐原版），其余 4 项为小项
+  var bigSubs = { '家电维修': '专业 极速', '家电安装': '便捷 高效', '物流服务': '准时 可靠' };
+  document.getElementById('repairBig').innerHTML = repair.slice(0, 3).map(function (g) {
+    return '<div class="grid-item svc-big"><div class="g-ico big" style="background:' + g.color + '">' + g.icon + '</div>' +
+      '<div class="svc-big-txt"><div class="g-label">' + g.label + '</div><div class="g-desc">' + (bigSubs[g.label] || g.desc || '') + '</div></div></div>';
+  }).join('');
+  document.getElementById('repairGrid').innerHTML = dongwenboGrid(repair.slice(3, 7));
   document.getElementById('queryGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'query'; }));
   document.getElementById('valueGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'value'; }));
 }

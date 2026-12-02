@@ -1,19 +1,32 @@
 /* ===== 服务中心 ===== */
-.page-service { background:#f5f7fa; }
+/* 顶部浅蓝渐变背景带（标题 + 保修卡区，对齐原版），约 260px 后过渡为灰底 */
+.page-service {
+  background:linear-gradient(180deg,#d3e5fa 0,#e8f1fd 250px,#f5f7fa 251px);
+  padding-bottom:20px;
+}
 .page-title {
   font-size:24px; font-weight:700; padding:16px 20px 8px;
   display:flex; justify-content:space-between; align-items:center;
 }
+/* 保修卡：半宽白色小卡 + 下方两个操作，对齐原版 */
+#warrantyBox { margin:0 16px; background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0)); border-radius:20px; }
 .warranty-card {
-  background:#fff; border-radius:20px 20px 0 0; margin:0 16px; padding:16px;
-  display:flex; gap:12px; align-items:center;
+  background:#fff; border-radius:20px 20px 0 0; margin:0; padding:14px 12px;
+  width:62%; box-sizing:border-box;
+  display:flex; flex-direction:column; gap:8px; align-items:center;
+  box-shadow:0 4px 14px rgba(30,60,120,.08);
 }
-.warranty-card .ac-ico { font-size:36px; }
-.warranty-card .info .name { font-weight:700; font-size:16px; }
-.warranty-card .info .model { font-size:12px; color:#999; margin-top:2px; }
+.warranty-card .ac-img {
+  width:64px; height:44px; object-fit:contain; display:block;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.12));
+}
+.warranty-card .info { text-align:center; }
+.warranty-card .info .name { font-weight:700; font-size:15px; }
+.warranty-card .info .model { font-size:11px; color:#999; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; }
 .warranty-actions {
-  display:flex; margin:0 16px; background:#fff;
-  border-radius:0 0 20px 20px; overflow:hidden;
+  width:62%; box-sizing:border-box; display:flex;
+  background:#fff; border-radius:0 0 20px 20px; overflow:hidden;
+  box-shadow:0 4px 14px rgba(30,60,120,.06);
 }
 .warranty-actions div {
   flex:1; text-align:center; padding:12px; font-size:14px; color:#666;
@@ -30,15 +43,28 @@
 }
 .grid-item .g-label { font-size:12px; color:#333; }
 
-/* 服务banner */
-.svc-banner {
-  margin:8px 16px 4px; border-radius:16px; padding:18px;
-  background:linear-gradient(135deg,#4a9ee8,#2a7fd4);
-  color:#fff; display:flex; justify-content:space-between; align-items:center;
+/* 家电服务：前 3 个大项（对齐原版布局） */
+.svc-big-row {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  padding-bottom:12px; margin-bottom:4px;
+  border-bottom:1px solid #f0f3f8;
 }
-.svc-banner .bt { font-size:18px; font-weight:700; }
-.svc-banner .bs { font-size:13px; opacity:.9; margin-top:4px; }
+.svc-big { display:flex; align-items:center; gap:8px; text-align:left; }
+.g-ico.big { width:38px; height:38px; margin:0; font-size:18px; flex-shrink:0; }
+.svc-big-txt .g-label { font-size:12px; font-weight:600; }
+.svc-big-txt .g-desc {
+  font-size:10px; color:#9aa4b2; margin-top:2px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:72px;
+}
 
+/* 每组底部翻页指示点（对齐原版） */
+.grid-dots {
+  display:flex; justify-content:center; gap:5px; padding-top:12px;
+}
+.grid-dots span { width:5px; height:5px; border-radius:3px; background:#dfe6ef; transition:.2s; }
+.grid-dots span.active { width:14px; background:#2979ff; }
+
+/* 服务banner */
 /* 我的工单 */
 .order-card {
   background:#fff; border-radius:16px; margin:0 16px; padding:16px;
