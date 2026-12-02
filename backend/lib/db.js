@@ -302,7 +302,7 @@ async function init() {
     async allChunks() {
       const [rows] = await pool.query(
         `SELECT c.doc_id, c.chunk_index, c.content, c.vector, d.name
-         FROM dwb_kb_chunks c JOIN kb_documents d ON d.id = c.doc_id
+         FROM dwb_kb_chunks c JOIN dwb_kb_documents d ON d.id = c.doc_id
          ORDER BY d.created_at ASC, c.chunk_index ASC`
       );
       return rows.map((row) => ({
