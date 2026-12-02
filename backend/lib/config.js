@@ -29,7 +29,7 @@ module.exports = {
   port,
   legacyPorts,
   frontendDir: path.resolve(__dirname, '..', '..', 'frontend'),
-  dataDir: path.resolve(__dirname, '..', 'data'),
+  dataDir: path.resolve(process.env.DATA_DIR || path.join(__dirname, '..', 'data')),
   llm: {
     apiKey: (process.env.LLM_API_KEY || '').trim(),
     baseUrl: (process.env.LLM_BASE_URL || 'https://api.siliconflow.cn/v1')
