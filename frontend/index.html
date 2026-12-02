@@ -13,7 +13,12 @@
 <script src="js/device-data.js"></script>
 <script src="js/icons.js"></script>
 <style>
-/* 董文博 24002120307：返回顶部样式 */
+/* 董文博 24002120307：返回顶部与 Canvas 粒子背景样式 */
+.page-home { position:relative; }
+#dwbCanvas {
+  position:absolute; top:0; left:0; width:100%; height:320px;
+  pointer-events:none; opacity:.45;
+}
 .dwb-backtop {
   position: fixed; right: 18px; bottom: 88px; z-index: 50;
   width: 40px; height: 40px; border-radius: 50%; border: none;
@@ -27,6 +32,7 @@
 <body>
 <div class="phone" id="dongwenbo-app">
   <div class="page-body page-home" id="dongwenbo-main">
+    <canvas id="dwbCanvas"></canvas>
     <div class="home-header">
       <div class="home-title" id="homeTitle">未登录 <span class="chev">›</span></div>
       <div class="home-actions">
@@ -163,6 +169,50 @@ function switchSpace(space, el) {
 }
 
 renderGrid();
+
+// 董文博 24002120307：Canvas 粒子背景（JS效果6：canvas 动画，requestAnimationFrame 驱动）
+(function() {
+  const canvas = document.getElementById('dwbCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dots = [];
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    dots = Array.from({ length: 36 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+      r: 1.5 + Math.random() * 2
+    }));
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  (function step() {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.6)';
+      ctx.fill();
+    }
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i], b = dots[j];
+        const dx = a.x - b.x, dy = a.y - b.y, dist = dx * dx + dy * dy;
+        if (dist < 10000) {
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.3 * (1 - dist / 10000)).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(step);
+  })();
+})();
 
 // 董文博 24002120307：滚动监听 —— scroll 事件控制返回顶部按钮显隐（JS效果：滚动监听）
 (function() {

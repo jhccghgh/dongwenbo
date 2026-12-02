@@ -164,3 +164,8 @@ git log --oneline   # 查看开发记录
 ```
 
 提交前确认 `backend/.env` 与 `backend/data/` 未被跟踪，源码压缩包以「学号-姓名」命名。
+
+## 十一、发布链接
+
+- Git 仓库（Gitee 公开）：https://gitee.com/neusoft_wangyao_jsj/dwb00211 （main 分支）
+- 在线访问（网络平台发布，前端+后端+数据均在线）：https://37n8yrav2cemrdnvqnc.traesite.cn

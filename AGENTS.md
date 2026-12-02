@@ -41,18 +41,21 @@ backend/    Node.js + Express 中间层与数据访问
 
 ## 4. 前端交互规范
 
+- JavaScript 效果不少于 6 个（轮播图、tab 选项卡、滚动监听、本地存储、表单校验、搜索过滤等，至少覆盖其中 3 种），每个效果需在报告中说明用途与触发方式。
+- 动画不少于 3 处（canvas、transition、animation 至少覆盖 2 种），报告标注触发条件、时长、缓动方式。
 - 聊天气泡区分用户与模型；输入框 Enter 发送、Shift+Enter 换行。
 - 发送中显示加载状态并可中断；模型回复支持 Markdown 与代码块渲染。
 - 所有请求与响应必须输出到浏览器控制台（`console.log` / `console.error`）。
 - 知识库页需展示文件列表、上传进度、解析状态与删除操作。
 - 禁止直接操作 `innerHTML` 插入未转义的用户输入；Markdown 渲染前必须做 HTML 转义。
+- 页面文字一律由 HTML/CSS 实现，不得用带文字的截图充当页面图片；详情页必须通过 URL 传参（`detail.html?id=3`）加载数据。
 
 ## 5. 提示词与工程记录
 
-- 每次向 AI 发出开发指令后，在 `yuanlei_prompt.md` 追加：`时间 | 提示词全文 | 大模型名称`。
+- 每次向 AI 发出开发指令后，在 `yuanlei_prompt.md` 追加：`时间 | 提示词全文 | 大模型名称 | 产出与修改`。
 - 接口变更同步更新 `backend/yuan_interface.md`。
 - 数据库变更同步更新 `backend/yuan_database.md`（建表 SQL、字段说明、测试数据）。
-- 提示词需包含：角色、任务、约束、输出格式、少样本示例。
+- 提示词需包含：角色、任务、约束、输出格式、少样本示例；记录不少于 10 条。
 
 ## 6. 测试与提交
 
@@ -60,3 +63,12 @@ backend/    Node.js + Express 中间层与数据访问
 - 在 Chrome / Edge 与多个视口宽度下检查页面。
 - 提交前执行安全检查：确认 `backend/.env`、`backend/data/`、`node_modules/` 未被跟踪，前端无密钥。
 - 未经项目负责人明确要求，不得执行 `git commit` / `git push`。
+
+## 7. 发布与提交物
+
+- 发布二选一：① Git 发布（GitHub/Gitee 公开，提交 ≥3 次且按功能分批、message 规范）；② 网络平台发布（前后端与数据均可在线访问）。本项目两者均已具备：
+  - Git：`https://gitee.com/neusoft_wangyao_jsj/dwb00211`（main 分支）
+  - 在线：`https://37n8yrav2cemrdnvqnc.traesite.cn`
+- 发布链接必须写入 README.md 与项目报告。
+- 提交物命名：`24002120307-董文博.zip / -prompt.md / -interface.md / -database.md / -database.sql / -.mp4 / -.pdf 与 .docx`；源码包不含 node_modules 与 .env。
+- 演示视频：MP4、1–3 分钟、本人出镜或语音，含项目介绍、功能演示、技术亮点、AI 使用说明。
