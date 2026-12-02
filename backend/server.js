@@ -100,6 +100,9 @@ app.use('/api', (req, res) => {
   sendError(res, new ApiError(CODES.NOT_FOUND, `接口不存在：${req.method} ${req.originalUrl}`, 404));
 });
 
+// 根路径进入登录页（已登录用户由 login.html 前端脚本自动跳转首页）
+app.get('/', (req, res) => res.redirect('/login.html'));
+
 // 前端静态托管：frontend/index.html、frontend/ai.html 等
 app.use(
   express.static(config.frontendDir, {

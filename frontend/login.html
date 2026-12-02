@@ -156,6 +156,8 @@ function showErr(msg) {
   const e = document.getElementById('errTip');
   e.textContent = msg; e.style.display = msg ? 'block' : 'none';
 }
+// 已登录用户访问登录页时自动跳转首页（根路径 / 统一先进入登录页）
+if (Auth.isLoggedIn()) { location.replace('index.html'); }
 async function doLogin() {
   const phone = document.getElementById('phoneInput').value.trim();
   const pwdMode = document.getElementById('pwdRow').style.display !== 'none';
