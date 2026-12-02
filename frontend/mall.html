@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>商城 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/mall.css">
+<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/icons.js"></script>
+<style>
+.search-bar input {
+  width: 100%; border: none; outline: none; background: transparent;
+  font-size: 13px; color: #666; padding-left: 4px;
+}
+</style>
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-mall" id="dongwenbo-main">
+    <div class="mall-header">
+      <div class="mall-top">
+        <span>🏷</span>
+        <div class="mall-tabs">
+          <span class="active">首页</span><span>附近门店</span>
+        </div>
+        <span>🛒 ☰</span>
+      </div>
+      <div class="search-bar">
+        <input id="mallSearchInput" type="search" placeholder="搜索商品，回车确认" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="banner" id="mallBanner">
+      <div class="bt">海尔商城周年庆</div>
+      <div class="bs">免费抽海尔周边</div>
+      <div class="btn-red">立即查看 ›</div>
+    </div>
+
+    <div class="trust-row">
+      <span>✓ 官方正品</span><span>◎ 原厂服务</span><span>◇ 30天价保</span><span>♡ 售后无忧</span>
+    </div>
+
+    <div class="red-grid">
+      <div><div class="red-circle">十年</div><div class="red-label">冰箱</div></div>
+      <div><div class="red-circle">家电</div><div class="red-label">洗衣机</div></div>
+      <div><div class="red-circle">包修</div><div class="red-label">空调</div></div>
+      <div><div class="red-circle">免费</div><div class="red-label">热水器</div></div>
+      <div><div class="red-circle">上门</div><div class="red-label">厨房电器</div></div>
+      <div><div class="red-circle">检测</div><div class="red-label">电视</div></div>
+      <div><div class="red-circle">滤芯</div><div class="red-label">滤芯耗材</div></div>
+      <div><div class="red-circle">清洁</div><div class="red-label">清洁</div></div>
+      <div><div class="red-circle">机器人</div><div class="red-label">机器人</div></div>
+      <div><div class="red-circle">净水机</div><div class="red-label">净水机</div></div>
+    </div>
+
+    <div class="brand-row">
+      <div class="brand-card"><div class="bn" style="color:#2a7fd4">Haier</div><div>套购送积分</div></div>
+      <div class="brand-card"><div class="bn">Casarte</div><div>套购送咖啡机</div></div>
+      <div class="brand-card"><div class="bn" style="color:#e74c3c">Leader</div><div>立减1500元</div></div>
+    </div>
+
+    <div class="subsidy-banner">
+      <div>
+        <div class="st">国家补贴 家电焕新</div>
+        <div style="margin-top:8px;background:#2d8a2d;color:#fff;display:inline-block;padding:4px 12px;border-radius:12px;font-size:13px">爆款立享8.5折 ›</div>
+      </div>
+      <div style="font-size:40px">🧺</div>
+    </div>
+
+    <!-- 横向分类（点击筛选商品列表） -->
+    <div class="cat-scroll" id="mallCatScroll">
+      <span class="active" data-cat="all">推荐</span><span data-cat="空调">空调</span><span data-cat="冰箱">冰箱</span><span data-cat="洗衣机">洗衣机</span><span data-cat="电视">电视</span><span data-cat="热水器">热水器</span><span data-cat="厨房">厨房</span><span data-cat="配件">配件</span>
+    </div>
+
+    <!-- 商品列表（由后端接口分页渲染） -->
+    <div class="sec-title">为你推荐 <span class="more">查看更多 ›</span></div>
+    <div class="goods-grid" id="goodsGrid">
+      <div style="grid-column:1/-1;padding:30px;color:#bbb;text-align:center">商品加载中…</div>
+    </div>
+    <div style="text-align:center;padding:14px">
+      <button id="mallMoreBtn" style="border:1px solid #ddd;background:#fff;color:#666;border-radius:16px;padding:8px 28px;font-size:13px">加载更多</button>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+
+  <div class="tabbar" id="dongwenbo-tabbar">
+    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item active" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
+  </div>
+</div>
+
+<script>
+// 董文博 24002120307：商品列表由后端 /api/products/list 分页渲染，支持分类筛选与关键词搜索
+const dongwenboMall = {
+  page: 1,
+  size: 6,
+  category: 'all',
+  kw: '',
+  total: 0,
+  bannerSet: false
+};
+
+function dongwenboRenderProducts(list, append) {
+  const grid = document.getElementById('goodsGrid');
+  if (!append) grid.innerHTML = '';
+  if (!list.length && !append) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:30px;color:#bbb;text-align:center">没有找到相关商品</div>';
+    return;
+  }
+  grid.insertAdjacentHTML('beforeend', list.map(function (p) {
+    // 商品卡片点击进入详情页：URL 传参 ?id=xxx
+    return '<a class="goods-card" href="goods-detail.html?id=' + p.id + '" style="text-decoration:none;color:inherit">' +
+      '<div class="goods-img" style="background:' + p.bg + '"><img src="' + p.img + '" alt="' + p.alt + '"></div>' +
+      '<div class="goods-info">' +
+        '<div class="goods-name">' + p.name + '</div>' +
+        '<div class="goods-price"><span class="sym">¥</span>' + p.price + '</div>' +
+        '<div class="goods-sold">' + p.sold + '</div>' +
+        (p.tag ? '<div class="goods-tag">' + p.tag + '</div>' : '') +
+      '</div>' +
+    '</a>';
+  }).join(''));
+}
+
+async function dongwenboLoadProducts(append) {
+  const query = dongwenboMall.kw
+    ? '/api/products/search?kw=' + encodeURIComponent(dongwenboMall.kw) + '&page=' + dongwenboMall.page + '&size=' + dongwenboMall.size
+    : '/api/products/list?category=' + encodeURIComponent(dongwenboMall.category) + '&page=' + dongwenboMall.page + '&size=' + dongwenboMall.size;
+  const d = await dwbApi.get(query);
+  dongwenboMall.total = d.total;
+  dongwenboRenderProducts(d.list, append);
+  const btn = document.getElementById('mallMoreBtn');
+  const loaded = dongwenboMall.page * dongwenboMall.size;
+  btn.style.display = loaded < d.total ? 'inline-block' : 'none';
+  btn.textContent = loaded < d.total ? '加载更多（' + d.total + '件）' : '加载更多';
+}
+
+// 分类 tab：点击切换后重新从接口加载第一页
+document.getElementById('mallCatScroll').addEventListener('click', function (e) {
+  if (e.target.tagName !== 'SPAN') return;
+  this.querySelectorAll('span').forEach(function (s) { s.classList.remove('active'); });
+  e.target.classList.add('active');
+  dongwenboMall.category = e.target.dataset.cat || 'all';
+  dongwenboMall.kw = '';
+  dongwenboMall.page = 1;
+  dongwenboLoadProducts(false);
+});
+
+// 搜索过滤：输入框回车后调用搜索接口
+document.getElementById('mallSearchInput').addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  dongwenboMall.kw = this.value.trim();
+  dongwenboMall.page = 1;
+  dongwenboLoadProducts(false);
+});
+
+// 分页加载更多
+document.getElementById('mallMoreBtn').addEventListener('click', function () {
+  dongwenboMall.page += 1;
+  dongwenboLoadProducts(true);
+});
+
+dongwenboLoadProducts(false);
+</script>
+</body>
+</html>

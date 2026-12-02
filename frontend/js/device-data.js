@@ -1,14 +1,14 @@
 // 设备数据管理（localStorage）
 const DeviceDB = {
-  KEY: 'haier_devices',
+  KEY: 'haier_devices_v2',
 
   _default() {
     return [
-      { id: 'd1', name: '空调',       type: 'ac', room: 'living', power: false, temp: 24, wind: 'auto',
+      { id: 'd1', name: '空调',       type: 'ac', room: 'living', power: false, temp: 24, wind: 'auto', roomTemp: 17.5,
         updown: true, leftright: false, antiDirect: false, light: true, sleep: false, turbo: false, mute: false, heat: false },
-      { id: 'd2', name: '挂式空调',   type: 'ac', room: 'living', power: false, temp: 24, wind: 'low',
+      { id: 'd2', name: '挂式空调',   type: 'ac', room: 'living', power: false, temp: 24, wind: 'low', roomTemp: 16,
         updown: false, leftright: false, antiDirect: true, light: true, sleep: false, turbo: false, mute: false, heat: false },
-      { id: 'd3', name: '挂式空调2', type: 'ac', room: 'bedroom', power: true,  temp: 28.5, wind: 'high',
+      { id: 'd3', name: '挂式空调2', type: 'ac', room: 'bedroom', power: true,  temp: 28.5, wind: 'high', roomTemp: 12,
         updown: true, leftright: true, antiDirect: false, light: true, sleep: false, turbo: false, mute: false, heat: false },
       { id: 'd4', name: '万能遥控器', type: 'remote', room: 'living', power: false }
     ];

@@ -4,6 +4,7 @@
   background: linear-gradient(180deg, #a8c8e4 0%, #8fb8d8 40%, #7ea8cc 100%);
   min-height: 100dvh;
   padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 .home-header {
   padding: 14px 16px 0;
@@ -64,7 +65,11 @@
   box-shadow:0 6px 18px rgba(41,121,255,.18);
 }
 .device-card .top-row { display:flex; justify-content:space-between; align-items:flex-start; }
-.device-img { font-size:28px; }
+.device-img img { width:64px; height:44px; object-fit:contain; display:block; }
+.repair-card { justify-content:flex-start; background:linear-gradient(160deg,#ffffff,#eef4ff); }
+.repair-card .t { font-size:15px; font-weight:600; color:#23272e; }
+.repair-card .s { font-size:12px; color:#8a94a6; margin-top:4px; }
+.repair-card .illus { font-size:42px; margin-top:auto; align-self:center; filter:drop-shadow(0 2px 4px rgba(41,121,255,.18)); }
 .card-arrow {
   position:absolute; top:12px; right:12px;
   color:#c8d4e0; font-size:16px;

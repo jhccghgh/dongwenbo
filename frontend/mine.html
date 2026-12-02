@@ -3,11 +3,14 @@
 <!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>我的 - 海尔智家</title>
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/mine.css">
+<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/icons.js"></script>
 </head>
 <body>
 <div class="phone" id="dongwenbo-app">
@@ -35,20 +38,26 @@
   </div>
 
   <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item" href="index.html"><div class="ico">🏠</div><div>智家</div></a>
-    <a class="tab-item" href="service.html"><div class="ico">♡</div><div>服务</div></a>
-    <a class="tab-center" href="ai.html">◉</a>
-    <a class="tab-item" href="mall.html"><div class="ico">🛍</div><div>商城</div></a>
-    <a class="tab-item active" href="mine.html"><div class="ico">😊<span class="red-dot"></span></div><div>我的</div></a>
+    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item active" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
 <script>
-(function() {
+// 董文博 24002120307：登录后展示用户信息，并通过 /api/user/profile 校验登录态
+(async function() {
   const user = Auth.getUser();
   const box = document.getElementById('userBox');
-  if (user) {
-    document.getElementById('uName').textContent = Auth.maskPhone(user.phone);
+  if (user && Auth.isLoggedIn()) {
+    let profile = user;
+    try {
+      const d = await dwbApi.get('/api/user/profile');
+      profile = d.user;
+    } catch (err) { /* token 失效时展示本地缓存信息 */ }
+    document.getElementById('uName').textContent = profile.name || Auth.maskPhone(profile.phone);
     document.getElementById('uLevel').textContent = '普通会员 ›';
     document.getElementById('menuBox').style.display = 'block';
   } else {

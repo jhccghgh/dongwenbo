@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App（后台管理页） -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台管理 - 海尔智家</title>
+<link rel="stylesheet" href="css/common.css">
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/echarts.min.js"></script>
+<style>
+.page-admin { background:#f5f7fa; min-height:100vh; padding-bottom:30px; }
+.sub-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px; font-size:20px; font-weight:700;
+}
+.sub-header a { color:#1a1a1a; text-decoration:none; font-size:22px; }
+.admin-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:8px 16px; }
+.stat-card { background:#fff; border-radius:16px; padding:16px; }
+.stat-card .sv { font-size:26px; font-weight:700; color:#2979ff; }
+.stat-card .sv .su { font-size:13px; color:#999; font-weight:400; margin-left:2px; }
+.stat-card .sl { font-size:13px; color:#999; margin-top:6px; }
+.entity-tabs { display:flex; gap:8px; padding:6px 16px; }
+.entity-tabs button {
+  flex:1; border:none; border-radius:14px; padding:10px 0; font-size:14px;
+  background:#fff; color:#666; transition: all .2s ease; cursor:pointer;
+}
+.entity-tabs button.active { background:#2979ff; color:#fff; font-weight:600; }
+.admin-tools { display:flex; gap:8px; padding:10px 16px 0; }
+.admin-tools input {
+  flex:1; border:1px solid #e3e8ef; border-radius:12px; padding:9px 12px; font-size:13px; outline:none;
+}
+.admin-tools .btn-add {
+  border:none; border-radius:12px; background:#2ecc71; color:#fff; padding:0 16px; font-size:13px; cursor:pointer;
+}
+.admin-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; border-bottom:1px solid #f5f5f5; font-size:14px;
+}
+.admin-row:last-child { border-bottom:none; }
+.admin-row .ar-name { font-weight:600; }
+.admin-row .ar-sub { font-size:12px; color:#999; margin-top:2px; }
+.admin-row .ar-ops { display:flex; gap:6px; }
+.admin-row .ar-ops button {
+  border:none; border-radius:10px; padding:5px 10px; font-size:12px; cursor:pointer; transition: opacity .2s ease;
+}
+.admin-row .ar-ops button:hover { opacity:.8; }
+.op-edit { background:#e8f1ff; color:#2979ff; }
+.op-del { background:#ffecec; color:#ff6b6b; }
+.tag { font-size:12px; padding:3px 10px; border-radius:12px; }
+.tag.on { background:#e8f5e9; color:#2ecc71; }
+.tag.off { background:#f5f5f5; color:#999; }
+.chart-card { background:#fff; border-radius:16px; margin:12px 16px; padding:14px; }
+.chart-card .chart-title { font-size:14px; font-weight:700; margin-bottom:6px; }
+.chart-box { width:100%; height:220px; }
+.pager { display:flex; align-items:center; justify-content:center; gap:14px; padding:14px; font-size:13px; color:#666; }
+.pager button {
+  border:1px solid #e3e8ef; background:#fff; border-radius:10px; padding:6px 14px; font-size:13px; cursor:pointer;
+}
+.pager button:disabled { color:#ccc; border-color:#f0f0f0; cursor:not-allowed; }
+/* 编辑弹窗 */
+.mask { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:99; }
+.mask.show { display:flex; }
+.modal {
+  width:86%; max-width:360px; background:#fff; border-radius:16px; padding:18px;
+  animation: dwbPopIn .25s ease;
+}
+@keyframes dwbPopIn { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
+.modal h3 { font-size:16px; margin:0 0 12px; }
+.modal .form-row { margin-bottom:10px; }
+.modal label { display:block; font-size:12px; color:#999; margin-bottom:4px; }
+.modal input, .modal select, .modal textarea {
+  width:100%; border:1px solid #e3e8ef; border-radius:10px; padding:9px 10px; font-size:13px; outline:none; box-sizing:border-box;
+}
+.modal .modal-ops { display:flex; gap:10px; margin-top:14px; }
+.modal .modal-ops button { flex:1; border:none; border-radius:12px; padding:10px 0; font-size:14px; cursor:pointer; }
+.btn-cancel { background:#f0f2f5; color:#666; }
+.btn-ok { background:#2979ff; color:#fff; }
+</style>
+</head>
+<body>
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-admin" id="dongwenbo-main">
+    <div class="sub-header">
+      <a href="mine.html">‹</a>
+      <span>后台管理</span>
+      <span id="adminUser" style="font-size:12px;color:#999;font-weight:400"></span>
+    </div>
+
+    <!-- 统计概览（由 /api/admin/stat/overview 接口渲染） -->
+    <div class="admin-stats" id="statsRow">
+      <div style="grid-column:1/-1;text-align:center;color:#bbb;padding:20px">数据加载中…</div>
+    </div>
+
+    <!-- 图表由 ECharts 绘制，数据来自统计接口，不写死 -->
+    <div class="chart-card">
+      <div class="chart-title">各分类商品数量</div>
+      <div class="chart-box" id="chartCategory"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">近 7 天注册用户</div>
+      <div class="chart-box" id="chartUserTrend"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">设备状态分布</div>
+      <div class="chart-box" id="chartDeviceStatus"></div>
+    </div>
+
+    <!-- 实体管理：商品 / 设备 / 用户 -->
+    <div class="entity-tabs" id="entityTabs">
+      <button class="active" data-entity="products">商品</button>
+      <button data-entity="devices">设备</button>
+      <button data-entity="users">用户</button>
+    </div>
+    <div class="admin-tools">
+      <input id="kwInput" type="search" placeholder="搜索当前实体，回车确认">
+      <button class="btn-add" onclick="dwbOpenModal()">＋ 新增</button>
+    </div>
+    <div class="list-card" id="entityList" style="margin:10px 16px; min-height:120px"></div>
+    <div class="pager">
+      <button id="prevBtn">上一页</button>
+      <span id="pageInfo">-</span>
+      <button id="nextBtn">下一页</button>
+    </div>
+    <div style="height:20px"></div>
+  </div>
+</div>
+
+<!-- 新增/编辑弹窗 -->
+<div class="mask" id="modalMask">
+  <div class="modal">
+    <h3 id="modalTitle">新增</h3>
+    <div id="modalForm"></div>
+    <div class="modal-ops">
+      <button class="btn-cancel" onclick="dwbCloseModal()">取消</button>
+      <button class="btn-ok" id="modalSaveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 董文博 24002120307：后台管理页 —— 未登录跳转登录页；三实体增删改查；图表由接口数据驱动
+if (!Auth.isLoggedIn()) {
+  alert('请先登录后再访问后台管理');
+  location.href = 'login.html';
+}
+
+const dongwenboAdmin = {
+  entity: 'products',
+  page: 1,
+  size: 6,
+  kw: '',
+  total: 0,
+  // 各实体的表单字段与列表展示列
+  schemas: {
+    products: {
+      title: '商品',
+      fields: [
+        { key: 'name', label: '商品名称', type: 'text' },
+        { key: 'category', label: '分类', type: 'select', options: ['空调', '冰箱', '洗衣机', '电视', '热水器', '厨房', '配件', '其他'] },
+        { key: 'price', label: '价格（元）', type: 'number' },
+        { key: 'sold', label: '销量文案', type: 'text' },
+        { key: 'tag', label: '标签', type: 'text' },
+        { key: 'desc', label: '商品介绍', type: 'textarea' },
+        { key: 'params', label: '规格参数', type: 'text' }
+      ],
+      renderRow: (it) =>
+        '<div><div class="ar-name">' + it.name + '</div>' +
+        '<div class="ar-sub">' + it.category + ' · ¥' + it.price + ' · ' + (it.sold || '') + '</div></div>' +
+        (it.tag ? '<span class="tag on">' + it.tag + '</span>' : '<span></span>')
+    },
+    devices: {
+      title: '设备',
+      fields: [
+        { key: 'name', label: '设备名称', type: 'text' },
+        { key: 'type', label: '类型', type: 'select', options: ['ac', 'tv', 'fridge', 'washer', 'water', 'remote'] },
+        { key: 'room', label: '所在房间', type: 'select', options: ['客厅', '卧室', '厨房', '卫生间', '其他'] },
+        { key: 'status', label: '状态', type: 'select', options: ['运行中', '待机', '加热', '离线'] },
+        { key: 'power', label: '功率（W）', type: 'number' },
+        { key: 'temp', label: '温度（℃）', type: 'number' }
+      ],
+      renderRow: (it) => {
+        const isOn = it.status === '运行中' || it.status === '加热';
+        return '<div><div class="ar-name">' + it.name + '</div>' +
+          '<div class="ar-sub">' + it.room + ' · ' + (Number(it.power) || 0) + 'W</div></div>' +
+          '<span class="tag ' + (isOn ? 'on' : 'off') + '">' + it.status + '</span>';
+      }
+    },
+    users: {
+      title: '用户',
+      fields: [{ key: 'name', label: '用户昵称', type: 'text' }],
+      renderRow: (it) =>
+        '<div><div class="ar-name">' + it.name + '</div>' +
+        '<div class="ar-sub">' + Auth.maskPhone(it.phone) + ' · ' + String(it.createdAt || '').slice(0, 10) + '</div></div>' +
+        '<span class="tag off">普通会员</span>'
+    }
+  }
+};
+
+/* ---------- 仪表盘：统计卡片 + ECharts 图表（数据全部来自统计接口） ---------- */
+const dongwenboCharts = {};
+
+async function dongwenboLoadStats() {
+  const d = await dwbApi.get('/api/admin/stat/overview');
+  const me = Auth.getUser() || {};
+  document.getElementById('adminUser').textContent = me.name ? '管理员：' + me.name : '';
+  document.getElementById('statsRow').innerHTML = d.cards.map(function (s) {
+    return '<div class="stat-card"><div class="sv">' + s.value + '<span class="su">' + s.unit + '</span></div>' +
+           '<div class="sl">' + s.label + '</div></div>';
+  }).join('');
+
+  dongwenboCharts.category = echarts.init(document.getElementById('chartCategory'));
+  dongwenboCharts.category.setOption({
+    tooltip: {},
+    grid: { left: 40, right: 16, top: 24, bottom: 30 },
+    xAxis: { type: 'category', data: d.productCategory.names },
+    yAxis: { type: 'value', minInterval: 1 },
+    series: [{ type: 'bar', data: d.productCategory.values, barWidth: 18,
+      itemStyle: { color: '#2979ff', borderRadius: [6, 6, 0, 0] } }]
+  });
+
+  dongwenboCharts.trend = echarts.init(document.getElementById('chartUserTrend'));
+  dongwenboCharts.trend.setOption({
+    tooltip: { trigger: 'axis' },
+    grid: { left: 40, right: 16, top: 24, bottom: 30 },
+    xAxis: { type: 'category', data: d.userTrend.map(function (t) { return t.day.slice(5); }) },
+    yAxis: { type: 'value', minInterval: 1 },
+    series: [{ type: 'line', data: d.userTrend.map(function (t) { return t.count; }),
+      smooth: true, areaStyle: { opacity: .15 }, itemStyle: { color: '#2ecc71' } }]
+  });
+
+  dongwenboCharts.status = echarts.init(document.getElementById('chartDeviceStatus'));
+  dongwenboCharts.status.setOption({
+    tooltip: {},
+    series: [{ type: 'pie', radius: ['40%', '66%'], center: ['50%', '50%'],
+      data: d.deviceStatus.names.map(function (n, i) {
+        return { name: n, value: d.deviceStatus.values[i] };
+      }),
+      label: { fontSize: 11 }, itemStyle: { borderRadius: 6 } }]
+  });
+}
+
+/* ---------- 实体列表：搜索 + 分页 + 增删改查 ---------- */
+async function dongwenboLoadList() {
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
+  const query = '/api/admin/' + dongwenboAdmin.entity +
+    '?page=' + dongwenboAdmin.page + '&size=' + dongwenboAdmin.size +
+    (dongwenboAdmin.kw ? '&kw=' + encodeURIComponent(dongwenboAdmin.kw) : '');
+  try {
+    const d = await dwbApi.get(query);
+    dongwenboAdmin.total = d.total;
+    const box = document.getElementById('entityList');
+    box.innerHTML = d.list.length
+      ? d.list.map(function (it) {
+          return '<div class="admin-row">' + schema.renderRow(it) +
+            '<div class="ar-ops">' +
+              '<button class="op-edit" onclick="dwbOpenModal(' + it.id + ')">编辑</button>' +
+              '<button class="op-del" onclick="dwbRemove(' + it.id + ')">删除</button>' +
+            '</div></div>';
+        }).join('')
+      : '<div style="text-align:center;color:#bbb;padding:24px">暂无数据</div>';
+    const pages = Math.max(1, Math.ceil(d.total / dongwenboAdmin.size));
+    document.getElementById('pageInfo').textContent = '第 ' + dongwenboAdmin.page + ' / ' + pages + ' 页 · 共 ' + d.total + ' 条';
+    document.getElementById('prevBtn').disabled = dongwenboAdmin.page <= 1;
+    document.getElementById('nextBtn').disabled = dongwenboAdmin.page >= pages;
+  } catch (err) {
+    document.getElementById('entityList').innerHTML =
+      '<div style="text-align:center;color:#ff6b6b;padding:24px;font-size:13px">' + err.message + '</div>';
+  }
+}
+
+document.getElementById('entityTabs').addEventListener('click', function (e) {
+  if (e.target.tagName !== 'BUTTON') return;
+  this.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+  e.target.classList.add('active');
+  dongwenboAdmin.entity = e.target.dataset.entity;
+  dongwenboAdmin.page = 1;
+  dongwenboAdmin.kw = '';
+  document.getElementById('kwInput').value = '';
+  dongwenboLoadList();
+});
+
+document.getElementById('kwInput').addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  dongwenboAdmin.kw = this.value.trim();
+  dongwenboAdmin.page = 1;
+  dongwenboLoadList();
+});
+
+document.getElementById('prevBtn').addEventListener('click', function () {
+  if (dongwenboAdmin.page > 1) { dongwenboAdmin.page -= 1; dongwenboLoadList(); }
+});
+document.getElementById('nextBtn').addEventListener('click', function () {
+  dongwenboAdmin.page += 1; dongwenboLoadList();
+});
+
+/* ---------- 新增 / 编辑弹窗 ---------- */
+function dwbOpenModal(id) {
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
+  document.getElementById('modalTitle').textContent = (id ? '编辑' : '新增') + schema.title;
+  const form = document.getElementById('modalForm');
+  form.innerHTML = schema.fields.map(function (f) {
+    if (f.type === 'select') {
+      return '<div class="form-row"><label>' + f.label + '</label><select id="mf-' + f.key + '">' +
+        f.options.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select></div>';
+    }
+    if (f.type === 'textarea') {
+      return '<div class="form-row"><label>' + f.label + '</label><textarea id="mf-' + f.key + '" rows="3"></textarea></div>';
+    }
+    return '<div class="form-row"><label>' + f.label + '</label><input id="mf-' + f.key + '" type="' + f.type + '"></div>';
+  }).join('');
+  document.getElementById('modalSaveBtn').onclick = function () { dwbSave(id); };
+  document.getElementById('modalMask').classList.add('show');
+  if (id) dongwenboFillForm(id);
+}
+
+function dwbCloseModal() {
+  document.getElementById('modalMask').classList.remove('show');
+}
+
+// 编辑时先按 id 取当前行数据回填表单（从已加载列表的接口数据回填）
+let dongwenboRowCache = {};
+async function dongwenboFillForm(id) {
+  const d = await dwbApi.get('/api/admin/' + dongwenboAdmin.entity + '?page=1&size=50');
+  const row = d.list.find(function (it) { return String(it.id) === String(id); });
+  if (!row) return;
+  dongwenboRowCache[id] = row;
+  dongwenboAdmin.schemas[dongwenboAdmin.entity].fields.forEach(function (f) {
+    const el = document.getElementById('mf-' + f.key);
+    if (!el) return;
+    const value = f.key === 'desc' ? (row.desc || row.desc_text || '') : row[f.key];
+    el.value = value === undefined || value === null ? '' : value;
+  });
+}
+
+async function dwbSave(id) {
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
+  const body = {};
+  schema.fields.forEach(function (f) {
+    const el = document.getElementById('mf-' + f.key);
+    if (el && el.value !== '') body[f.key] = f.type === 'number' ? Number(el.value) : el.value;
+  });
+  try {
+    if (id) await dwbApi.put('/api/admin/' + dongwenboAdmin.entity + '/' + id, body);
+    else await dwbApi.post('/api/admin/' + dongwenboAdmin.entity, body);
+    dwbCloseModal();
+    dongwenboLoadList();
+    dongwenboLoadStats(); // 增删改后刷新仪表盘统计
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function dwbRemove(id) {
+  if (!confirm('确认删除该条数据？')) return;
+  try {
+    await dwbApi.delete('/api/admin/' + dongwenboAdmin.entity + '/' + id);
+    dongwenboLoadList();
+    dongwenboLoadStats();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+/* ---------- 初始化 ---------- */
+dongwenboLoadStats().catch(function (err) {
+  document.getElementById('statsRow').innerHTML =
+    '<div style="grid-column:1/-1;text-align:center;color:#ff6b6b;padding:20px">统计加载失败：' + err.message + '</div>';
+});
+dongwenboLoadList();
+</script>
+</body>
+</html>

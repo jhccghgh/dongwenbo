@@ -3,10 +3,14 @@
 <!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>服务 - 海尔智家</title>
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/service.css">
+<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/icons.js"></script>
 </head>
 <body>
 <div class="phone" id="dongwenbo-app">
@@ -47,11 +51,11 @@
   </div>
 
   <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item" href="index.html"><div class="ico">🏠</div><div>智家</div></a>
-    <a class="tab-item active" href="service.html"><div class="ico">♡</div><div>服务</div></a>
-    <a class="tab-center" href="ai.html">◉</a>
-    <a class="tab-item" href="mall.html"><div class="ico">🛍</div><div>商城</div></a>
-    <a class="tab-item" href="mine.html"><div class="ico">😊<span class="red-dot"></span></div><div>我的</div></a>
+    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item active" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
@@ -81,17 +85,18 @@ function dongwenboRenderService(d) {
     '<div class="model">' + d.warranty.model + '</div></div></div>' +
     '<div class="warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';
 
-  document.getElementById('repairGrid').innerHTML = dongwenboGrid(d.repairGrid);
-  document.getElementById('queryGrid').innerHTML = dongwenboGrid(d.queryGrid);
-  document.getElementById('valueGrid').innerHTML = dongwenboGrid(d.valueGrid);
+  // 服务卡片由后端 /api/services/list 返回，按 grp 字段分三组渲染
+  var list = d.list || [];
+  document.getElementById('repairGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'repair'; }));
+  document.getElementById('queryGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'query'; }));
+  document.getElementById('valueGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'value'; }));
 }
 
-fetch('mock/services.json')
-  .then(function (r) { return r.json(); })
-  .then(function (res) { dongwenboRenderService(res.data); })
+dwbApi.get('/api/services/list?size=50')
+  .then(function (d) { dongwenboRenderService(d); })
   .catch(function (e) {
     document.getElementById('orderCard').innerHTML =
-      '<div style="padding:20px;color:#ff6b6b;font-size:13px;text-align:center">服务数据加载失败，请通过本地服务器访问</div>';
+      '<div style="padding:20px;color:#ff6b6b;font-size:13px;text-align:center">服务数据加载失败：' + e.message + '</div>';
   });
 </script>
 </body>

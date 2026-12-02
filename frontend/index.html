@@ -7,8 +7,22 @@
 <title>智家 - 海尔智家</title>
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
 <script src="js/auth.js"></script>
+<script src="js/api.js"></script>
 <script src="js/device-data.js"></script>
+<script src="js/icons.js"></script>
+<style>
+/* 董文博 24002120307：返回顶部样式 */
+.dwb-backtop {
+  position: fixed; right: 18px; bottom: 88px; z-index: 50;
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: #fff; color: #2979ff; font-size: 18px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15); cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.dwb-backtop.show { opacity: 1; pointer-events: auto; }
+</style>
 </head>
 <body>
 <div class="phone" id="dongwenbo-app">
@@ -38,19 +52,18 @@
 
     <div class="device-grid" id="deviceGrid"><!-- JS渲染 --></div>
 
-    <div class="service-banner" id="homeBanner" onclick="location.href='service.html'">
-      <div class="t">报装报修</div>
-      <div class="s">全流程可视化服务</div>
-      <div class="illus">🧰</div>
-    </div>
+    <div style="height:20px"></div>
   </div>
 
+  <!-- 返回顶部：滚动监听显示/隐藏（JS效果2） -->
+  <button class="dwb-backtop" id="dwbBacktop" title="返回顶部">↑</button>
+
   <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item active" href="index.html"><div class="ico">🏠</div><div>智家</div></a>
-    <a class="tab-item" href="service.html"><div class="ico">♡</div><div>服务</div></a>
-    <a class="tab-center" href="ai.html">◉</a>
-    <a class="tab-item" href="mall.html"><div class="ico">🛍</div><div>商城</div></a>
-    <a class="tab-item" href="mine.html"><div class="ico">😊<span class="red-dot"></span></div><div>我的</div></a>
+    <a class="tab-item active" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
@@ -68,7 +81,8 @@
   }
 })();
 
-const TYPE_ICON = { ac:'❄️', tv:'📺', fridge:'🧊', washer:'🌀', water:'🚿', remote:'🎛️' };
+// 设备图片（本地 assets，对应原版 App 的产品图）
+const TYPE_IMG = { ac:'assets/ac.jpg', tv:'assets/tv.jpg', fridge:'assets/fridge.jpg', washer:'assets/washer.jpg', water:'assets/heater.jpg', remote:'assets/remote.svg' };
 
 function renderGrid() {
   const list = DeviceDB.getAll();
@@ -78,14 +92,14 @@ function renderGrid() {
     const isAc = dev.type === 'ac';
     const on = !!dev.power;
     const sub = isAc
-      ? DeviceDB.roomName(dev.room) + '｜室温' + (on ? dev.temp.toFixed(1) : '--') + '℃'
+      ? DeviceDB.roomName(dev.room) + '｜室温' + (dev.roomTemp != null ? dev.roomTemp : dev.temp) + '℃'
       : (dev.type === 'remote' ? '1个遥控器' : DeviceDB.typeName(dev.type) + (on ? ' · 运行中' : ''));
     const card = document.createElement('div');
     card.className = 'device-card' + (on ? ' on' : '');
     card.dataset.space = dev.room + ' all';
     card.innerHTML = `
       <div class="top-row">
-        <div class="device-img">${TYPE_ICON[dev.type] || '📦'}</div>
+        <div class="device-img"><img src="${TYPE_IMG[dev.type] || 'assets/ac.jpg'}" alt="${dev.name}"></div>
         ${isAc ? `<button class="power-btn ${on ? 'on' : ''}" data-id="${dev.id}">⏻</button>` : ''}
       </div>
       <span class="card-arrow">›</span>
@@ -113,6 +127,17 @@ function renderGrid() {
     grid.appendChild(card);
   });
 
+  // 报装报修入口卡（对应原版 App 设备网格内的服务卡）
+  const repair = document.createElement('div');
+  repair.className = 'device-card repair-card';
+  repair.dataset.space = 'all living bedroom';
+  repair.innerHTML = `
+    <div class="t">报装报修</div>
+    <div class="s">全流程可视化服务</div>
+    <div class="illus">🧰</div>`;
+  repair.onclick = () => location.href = 'service.html';
+  grid.appendChild(repair);
+
   const add = document.createElement('div');
   add.className = 'device-card add-device-card';
   add.innerHTML = `<div class="inner">
@@ -139,17 +164,26 @@ function switchSpace(space, el) {
 
 renderGrid();
 
-// 董文博 24002120307：首页运营数据（耗材提醒、天气、服务banner）由 fetch 接口渲染
-fetch('mock/home-data.json')
-  .then(r => r.json())
-  .then(res => {
-    const d = res.data;
+// 董文博 24002120307：滚动监听 —— scroll 事件控制返回顶部按钮显隐（JS效果：滚动监听）
+(function() {
+  const btn = document.getElementById('dwbBacktop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 200);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+// 董文博 24002120307：首页运营数据（耗材提醒、天气、服务banner、推荐商品）由后端接口渲染
+dwbApi.get('/api/home')
+  .then(d => {
     document.getElementById('pillConsumable').textContent = d.consumable.icon + ' ' + d.consumable.tip;
     document.getElementById('pillWeather').textContent = d.weather.nightTip;
-    const banner = document.getElementById('homeBanner');
-    banner.querySelector('.t').textContent = d.banner.title;
-    banner.querySelector('.s').textContent = d.banner.sub;
-    banner.querySelector('.illus').textContent = d.banner.icon;
+    const banner = document.querySelector('.repair-card');
+    if (banner) {
+      banner.querySelector('.t').textContent = d.banner.title;
+      banner.querySelector('.s').textContent = d.banner.sub;
+      banner.querySelector('.illus').textContent = d.banner.icon;
+    }
   })
   .catch(e => { /* 离线时保留静态默认文案 */ });
 </script>

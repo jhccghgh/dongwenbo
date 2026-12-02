@@ -1,0 +1,37 @@
+{
+  "id": "5245504",
+  "name": "hrr",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "4449448",
+      "name": "商城",
+      "font_class": "shangcheng",
+      "unicode": "e65a",
+      "unicode_decimal": 58970
+    },
+    {
+      "icon_id": "9851590",
+      "name": "服务",
+      "font_class": "fuwu",
+      "unicode": "e611",
+      "unicode_decimal": 58897
+    },
+    {
+      "icon_id": "43747126",
+      "name": "智家-copy",
+      "font_class": "zhijia",
+      "unicode": "e644",
+      "unicode_decimal": 58948
+    },
+    {
+      "icon_id": "44024448",
+      "name": "我的-copy",
+      "font_class": "wode",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    }
+  ]
+}

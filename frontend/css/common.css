@@ -21,35 +21,52 @@ html, body {
 }
 
 /* ===== 底部Tab栏（公共） ===== */
+/* 24002120307 董文博：底部导航改为悬浮圆角胶囊条（对齐原版 App） */
 .tabbar {
-  position: fixed; bottom: 0; left: 0; right: 0;
+  position: fixed;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 12px; right: 12px;
   background:#fff;
-  height: 64px;
+  height: 62px;
+  border-radius: 31px;
   display:flex; align-items:center; justify-content:space-around;
-  box-shadow: 0 -2px 12px rgba(0,0,0,.06);
+  box-shadow: 0 6px 24px rgba(0,0,0,.12);
   z-index:50;
-  padding-bottom: env(safe-area-inset-bottom);
 }
 .tabbar a { text-decoration:none; color:inherit; }
 .tab-item {
   display:flex; flex-direction:column; align-items:center; gap:2px;
   cursor:pointer; color:#888; font-size:11px;
-  padding:6px 10px; border-radius:20px;
+  padding:4px 10px; border-radius:20px;
   transition:.2s; position:relative;
 }
-.tab-item .ico { font-size:22px; }
+.tab-item .ico { font-size:22px; line-height:1; }
+.tab-item svg.ico, .tab-center svg.ico { width:24px; height:24px; display:block; }
+/* 24002120307 dwb：iconfont 字体图标（Project id 5245503） */
+.tab-item .iconfont { font-size:24px; line-height:1; }
 .tab-item.active { color:#2979ff; font-weight:600; }
+.tab-item.active .iconfont,
+.tab-item.active svg.ico { background:#e8f1ff; border-radius:12px; padding:3px 10px; }
 .tab-item .red-dot {
-  position:absolute; top:4px; right:8px;
+  position:absolute; top:2px; right:6px;
   width:8px; height:8px; background:#ff3b30; border-radius:50%;
 }
 .tab-center {
-  width:52px; height:52px; border-radius:50%;
-  background:conic-gradient(from 180deg, #ff6ec4, #7873f5, #4ade80, #ffd86f, #ff6ec4);
+  width:48px; height:48px; border-radius:50%;
+  background:conic-gradient(from 0deg, #ff6ec4, #7873f5, #4facfe, #4ade80, #ffd86f, #ff6ec4);
+  position:relative;
   display:flex; align-items:center; justify-content:center;
-  color:#fff; font-size:22px; cursor:pointer; text-decoration:none;
-  box-shadow:0 4px 16px rgba(120,115,245,.4);
-  margin-top:-20px;
+  cursor:pointer; text-decoration:none;
+  box-shadow:0 4px 14px rgba(120,115,245,.35);
+}
+.tab-center::before {
+  content:''; position:absolute; inset:10px;
+  background:#fff; border-radius:50%;
+}
+.tab-center svg.ico {
+  position:relative; z-index:1;
+  width:20px; height:20px;
+  color:#8b5cf6;
 }
 
 /* 通用页面容器 */
