@@ -1,4 +1,4 @@
--- 学号：24002120307 姓名：董文博
+﻿-- 学号：24002120307 姓名：董文博
 -- 时间：2026-11-26
 -- 数据库设计说明：AI 小优（RAG）· MySQL 8.0
 -- 说明：后端默认 DB_ENABLED=0 使用 JSON 文件；设为 1 并配置 DB_* 后启用本库。
@@ -235,3 +235,42 @@ CREATE TABLE IF NOT EXISTS dwb_services (
 - dwb_users：由注册接口产生，如 `15912348835 / haier123`（密码加盐哈希存储）
 
 > 注：原 sessions / messages / kb_documents / kb_chunks 四张表已统一重命名为 dwb_ 前缀（dwb_sessions、dwb_messages、dwb_kb_documents、dwb_kb_chunks），外键约束同步更名为 fk_dwb_message_session、fk_dwb_chunk_doc，符合"表名以姓名拼音开头"的命名规范。
+
+-- ===== 2026-12-04 测试数据补足（规则：每表至少 8 条） =====
+-- 追加人：董文博 24002120307
+
+-- 用户表：2 -> 8（测试用户统一密码 dwb123456，sha256(salt:password) 加盐哈希）
+INSERT INTO dwb_users (phone, name, salt, password_hash) VALUES
+('15888880001', '董文博家人', 'a1b2c3d4e5f60789', '91e37d8afbb5d0edefe153e861dbe8c7c72cba45fd21175ca0e1a42ea07bae23'),
+('15888880002', '张海燕', 'b2c3d4e5f6078901', '51be56fbc8d3e11f3768ee0510f2fa58395e34a6f6fc5639566ced7ebf019de3'),
+('15888880003', '王志强', 'c3d4e5f6078901a2', '69857a23da8b3515f89543a1e95f652faa0d0bafd7d2a0f960c474278a9b82cf'),
+('15888880004', '李慧敏', 'd4e5f6078901a2b3', 'c0d4eb409193d697e3c09fb833f8f10ab79d52489c6da7bd616e830d69d5504c'),
+('15888880005', '刘伟杰', 'e5f6078901a2b3c4', 'dace32058a08835a27884fcf270e3ae24bd9348eb5ae02d0ae50e0aa4dbbf3cb'),
+('15888880006', '赵晓萌', 'f6078901a2b3c4d5', 'd6a985baa37169ce8069a321110efb470e698a8ac382f04b497261bf8e743571');
+
+-- 会话表：1 -> 8
+INSERT INTO dwb_sessions (id, title) VALUES
+('sess_test01', '冰箱冷藏室结冰怎么办'),
+('sess_test02', '空调一晚耗电多少'),
+('sess_test03', '洗衣机 E1 故障排查'),
+('sess_test04', '热水器水忽冷忽热'),
+('sess_test05', '油烟机吸力变小'),
+('sess_test06', '空调制热多少度合适'),
+('sess_test07', '滚筒洗衣机童锁设置');
+
+-- 设备表：4 -> 8
+INSERT INTO dwb_devices (name, type, room, status, power, temp) VALUES
+('海尔智家空调（卧室）', 'ac', '卧室', '制冷', 860, 26.0),
+('海尔冰箱（厨房）', 'fridge', '厨房', '运行', 120, 5.0),
+('海尔滚筒洗衣机（阳台）', 'washer', '阳台', '洗涤中', 500, NULL),
+('海尔燃气热水器（浴室）', 'heater', '浴室', '待机', 0, 45.0);
+
+-- 商品表：6 -> 8
+INSERT INTO dwb_products (name, category, price, sold, tag, img, alt, bg, desc_text, params) VALUES
+('海尔 520 升全空间保鲜十字对开门冰箱', '冰箱', 5499, '已售 1.2 万', '一级能效', 'images/fridge.jpg', '海尔冰箱', '#eaf4fd', '全空间保鲜科技，干湿分储，T.ABT 除菌净味 99.99%，支持智家APP远程调温。', '总容积 520L｜风冷无霜｜变频一级能效｜十字对开门'),
+('卡萨帝零嵌平嵌 500 升冰箱', '冰箱', 8999, '已售 3 千', '零嵌入', 'images/fridge.jpg', '卡萨帝冰箱', '#f3eefa', '60cm 超薄零嵌设计与橱柜齐平融合，深速导热制冷，母婴专属空间。', '总容积 500L｜零嵌平嵌｜双循环风路｜LED 触控屏');
+
+-- 知识库第 7、8 篇文档（07-电视与影音知识.txt、08-智能门锁与小家电知识.md）
+-- 经 POST /api/ai/kb/upload 入库，由后端自动生成 dwb_kb_documents/dwb_kb_chunks 记录
+-- （含 bge-m3 向量），数据由接口落库，不手工 INSERT。最终 kb_documents=8、kb_chunks=19。
+-- 2026-12-04 目录规范：frontend/assets 更名为 frontend/images，同步 UPDATE dwb_products SET img=REPLACE(img,'assets/','images/'); 上方 INSERT 中 img 路径已按新目录记录。
