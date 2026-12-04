@@ -13,72 +13,72 @@
 <script src="js/icons.js"></script>
 </head>
 <body>
-<div class="dwb_phone" id="dongwenbo-app">
-  <div class="dwb_page-body dwb_page-mine" id="dongwenbo-main">
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-mine" id="dongwenbo-main">
     <!-- 头部：渐变浅蓝背景 + 头像 + 会员标签（对齐原版） -->
-    <div class="dwb_mine-hero">
-      <div class="dwb_mine-top">
-        <a class="dwb_sv-ico" href="service.html" title="客服">🎧</a>
-        <a class="dwb_sv-ico" href="settings.html" title="设置">⚙️</a>
+    <div class="mine-hero">
+      <div class="mine-top">
+        <a class="sv-ico" href="service.html" title="客服">🎧</a>
+        <a class="sv-ico" href="settings.html" title="设置">⚙️</a>
       </div>
-      <div class="dwb_mine-user" id="userBox">
-        <div class="dwb_avatar" id="avatarBox">👤</div>
-        <div class="dwb_mine-uinfo">
-          <div class="dwb_uname" id="uName">未登录</div>
-          <div class="dwb_ulevel" id="uLevel"><a href="login.html">点击登录/注册 ›</a></div>
-          <div class="dwb_uchips" id="uChips" style="display:none">
-            <span class="dwb_chip">智家会员Lv1</span>
-            <span class="dwb_chip dwb_chip-lite">会员俱乐部</span>
+      <div class="mine-user" id="userBox">
+        <div class="avatar" id="avatarBox">👤</div>
+        <div class="mine-uinfo">
+          <div class="uname" id="uName">未登录</div>
+          <div class="ulevel" id="uLevel"><a href="login.html">点击登录/注册 ›</a></div>
+          <div class="uchips" id="uChips" style="display:none">
+            <span class="chip">智家会员Lv1</span>
+            <span class="chip chip-lite">会员俱乐部</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 家庭卡：登录态显示家庭信息，未登录提示登录 -->
-    <div class="dwb_family-card" id="familyCard">
+    <div class="family-card" id="familyCard">
       <div>
-        <div class="dwb_fname" id="familyName">未绑定家庭</div>
-        <div class="dwb_fmeta" id="familyMeta">登录后管理我的家</div>
+        <div class="fname" id="familyName">未绑定家庭</div>
+        <div class="fmeta" id="familyMeta">登录后管理我的家</div>
       </div>
-      <div class="dwb_fusers">👥</div>
+      <div class="fusers">👥</div>
     </div>
 
     <!-- 卡1：权益与商城 -->
-    <div class="dwb_menu-card">
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#a18cd1,#6c5ce7)">🌟</span><span class="dwb_m-label">许愿池</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🎁</span><span class="dwb_m-label">活动中心</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#f783ac,#e64980)">💳</span><span class="dwb_m-label">我的权益</span><span class="dwb_m-sub">积分·卡券·红包 ›</span></div>
-      <div class="dwb_m-row" data-href="mall.html"><span class="dwb_m-ico" style="background:linear-gradient(135deg,#4facfe,#2979ff)">🛍️</span><span class="dwb_m-label">商城中心</span><span class="dwb_m-sub">订单·购物车·收藏等 ›</span></div>
+    <div class="menu-card">
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#a18cd1,#6c5ce7)">🌟</span><span class="m-label">许愿池</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🎁</span><span class="m-label">活动中心</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#f783ac,#e64980)">💳</span><span class="m-label">我的权益</span><span class="m-sub">积分·卡券·红包 ›</span></div>
+      <div class="m-row" data-href="mall.html"><span class="m-ico" style="background:linear-gradient(135deg,#4facfe,#2979ff)">🛍️</span><span class="m-label">商城中心</span><span class="m-sub">订单·购物车·收藏等 ›</span></div>
     </div>
 
     <!-- 卡2：我的家电与场景 -->
-    <div class="dwb_menu-card">
-      <div class="dwb_m-row" data-href="service.html"><span class="dwb_m-ico" style="background:linear-gradient(135deg,#4a9ee8,#2a7fd4)">🛠️</span><span class="dwb_m-label">我的服务</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#38d9a9,#0ca678)">🏠</span><span class="dwb_m-label">我的场景</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href="ai.html"><span class="dwb_m-ico" style="background:linear-gradient(135deg,#a55eea,#8854d0)">🎙️</span><span class="dwb_m-label">语音控制</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#4ade80,#22c55e)">🧽</span><span class="dwb_m-label">耗材与清洁</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">⚡</span><span class="dwb_m-label">全屋能耗</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🍱</span><span class="dwb_m-label">健康饮食</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#74c0fc,#228be6)">🤝</span><span class="dwb_m-label">设备共享</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#67d1ff,#3aa0e8)">🔗</span><span class="dwb_m-label">第三方平台设备</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
+    <div class="menu-card">
+      <div class="m-row" data-href="service.html"><span class="m-ico" style="background:linear-gradient(135deg,#4a9ee8,#2a7fd4)">🛠️</span><span class="m-label">我的服务</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#38d9a9,#0ca678)">🏠</span><span class="m-label">我的场景</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href="ai.html"><span class="m-ico" style="background:linear-gradient(135deg,#a55eea,#8854d0)">🎙️</span><span class="m-label">语音控制</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#4ade80,#22c55e)">🧽</span><span class="m-label">耗材与清洁</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">⚡</span><span class="m-label">全屋能耗</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">🍱</span><span class="m-label">健康饮食</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#74c0fc,#228be6)">🤝</span><span class="m-label">设备共享</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#67d1ff,#3aa0e8)">🔗</span><span class="m-label">第三方平台设备</span><span class="m-sub"></span><span class="arrow">›</span></div>
     </div>
 
     <!-- 卡3：客服 / 反馈 / 关于 / 后台管理 -->
-    <div class="dwb_menu-card">
-      <div class="dwb_m-row" data-href="ai.html"><span class="dwb_m-ico" style="background:linear-gradient(135deg,#4facfe,#8b5cf6)">☎️</span><span class="dwb_m-label">联系客服</span><span class="dwb_m-sub">AI 小优在线 ›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">📝</span><span class="dwb_m-label">建议与反馈</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
-      <div class="dwb_m-row" data-href=""><span class="dwb_m-ico" style="background:linear-gradient(135deg,#94a3b8,#64748b)">ℹ️</span><span class="dwb_m-label">关于海尔智家<span class="dwb_new-badge-inline">NEW</span></span><span class="dwb_m-sub">V11.1.0 ›</span></div>
-      <div class="dwb_m-row" data-href="admin.html"><span class="dwb_m-ico" style="background:linear-gradient(135deg,#334155,#1e293b)">🖥️</span><span class="dwb_m-label">后台管理</span><span class="dwb_m-sub"></span><span class="dwb_arrow">›</span></div>
+    <div class="menu-card">
+      <div class="m-row" data-href="ai.html"><span class="m-ico" style="background:linear-gradient(135deg,#4facfe,#8b5cf6)">☎️</span><span class="m-label">联系客服</span><span class="m-sub">AI 小优在线 ›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">📝</span><span class="m-label">建议与反馈</span><span class="m-sub"></span><span class="arrow">›</span></div>
+      <div class="m-row" data-href=""><span class="m-ico" style="background:linear-gradient(135deg,#94a3b8,#64748b)">ℹ️</span><span class="m-label">关于海尔智家<span class="new-badge-inline">NEW</span></span><span class="m-sub">V11.1.0 ›</span></div>
+      <div class="m-row" data-href="admin.html"><span class="m-ico" style="background:linear-gradient(135deg,#334155,#1e293b)">🖥️</span><span class="m-label">后台管理</span><span class="m-sub"></span><span class="arrow">›</span></div>
     </div>
     <div style="height:20px"></div>
   </div>
 
-  <div class="dwb_tabbar" id="dongwenbo-tabbar">
-    <a class="dwb_tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
-    <a class="dwb_tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
-    <a class="dwb_tab-center" href="ai.html"><svg class="dwb_ico"><use href="#i-ai"/></svg></a>
-    <a class="dwb_tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
-    <a class="dwb_tab-item dwb_active" href="mine.html"><span class="iconfont icon-wode"></span><span class="dwb_red-dot"></span><div>我的</div></a>
+  <div class="tabbar" id="dongwenbo-tabbar">
+    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item active" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
@@ -100,7 +100,7 @@
 
   if (logged) {
     // 登录态：手机号 + 会员标签 + 家庭卡
-    uName.innerHTML = Auth.maskPhone(profile.phone) + ' <span class="dwb_chev">›</span>';
+    uName.innerHTML = Auth.maskPhone(profile.phone) + ' <span class="chev">›</span>';
     uLevel.style.display = 'none';
     document.getElementById('uChips').style.display = 'flex';
     document.getElementById('familyName').textContent = Auth.maskPhone(profile.phone) + '的家';
@@ -115,7 +115,7 @@
   }
 
   // 菜单行：data-href 有值则跳转（评分项：后台管理入口）
-  document.querySelectorAll('.dwb_m-row').forEach(function (row) {
+  document.querySelectorAll('.m-row').forEach(function (row) {
     const href = row.dataset.href;
     if (href) row.onclick = function () { location.href = href; };
   });

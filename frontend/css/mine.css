@@ -1,73 +1,73 @@
 /* ===== 我的（对齐原版：渐变浅蓝头部 + 家庭卡 + 三组菜单卡） ===== */
 /* 董文博 24002120307 */
-.dwb_page-mine { background:#f5f7fa; padding-bottom:96px; }
+.page-mine { background:#f5f7fa; padding-bottom:96px; }
 
 /* 头部渐变浅蓝背景区 */
-.dwb_mine-hero {
+.mine-hero {
   background:linear-gradient(180deg,#d8e9fc 0%,#c9ddfb 62%,#f5f7fa 100%);
   padding:18px 20px 30px;
 }
-.dwb_mine-top { display:flex; justify-content:flex-end; gap:14px; }
-.dwb_sv-ico {
+.mine-top { display:flex; justify-content:flex-end; gap:14px; }
+.sv-ico {
   width:36px; height:36px; border-radius:50%;
   background:rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center;
   font-size:17px; text-decoration:none; box-shadow:0 2px 6px rgba(41,121,255,.10);
 }
-.dwb_mine-user { display:flex; align-items:center; gap:14px; margin-top:14px; cursor:default; }
-.dwb_avatar {
+.mine-user { display:flex; align-items:center; gap:14px; margin-top:14px; cursor:default; }
+.avatar {
   width:66px; height:66px; border-radius:50%; flex-shrink:0;
   background:linear-gradient(160deg,#f2f8ff,#cfe0ff);
   border:3px solid #fff;
   display:flex; align-items:center; justify-content:center; font-size:32px;
   box-shadow:0 4px 14px rgba(41,121,255,.18);
 }
-.dwb_mine-uinfo { flex:1; }
-.dwb_uname { font-weight:700; font-size:20px; color:#1f2b3a; }
-.dwb_uname .dwb_chev { color:#7f9bc4; font-weight:400; }
-.dwb_ulevel { color:#2979ff; font-size:13px; margin-top:5px; }
-.dwb_ulevel a { color:#2979ff; text-decoration:none; }
-.dwb_uchips { display:flex; gap:8px; margin-top:9px; }
-.dwb_chip {
+.mine-uinfo { flex:1; }
+.uname { font-weight:700; font-size:20px; color:#1f2b3a; }
+.uname .chev { color:#7f9bc4; font-weight:400; }
+.ulevel { color:#2979ff; font-size:13px; margin-top:5px; }
+.ulevel a { color:#2979ff; text-decoration:none; }
+.uchips { display:flex; gap:8px; margin-top:9px; }
+.chip {
   font-size:11px; color:#2979ff; background:rgba(41,121,255,.12);
   border-radius:10px; padding:3px 10px; font-weight:500;
 }
-.dwb_chip-lite { color:#e6a23c; background:rgba(230,162,60,.14); }
+.chip-lite { color:#e6a23c; background:rgba(230,162,60,.14); }
 
 /* 家庭卡 */
-.dwb_family-card {
+.family-card {
   background:#fff; border-radius:16px; margin:14px 16px 0; padding:15px 16px;
   display:flex; justify-content:space-between; align-items:center;
   cursor:pointer; box-shadow:0 2px 10px rgba(30,60,120,.06);
   transition:transform .18s ease, box-shadow .18s ease;
 }
-.dwb_family-card:active { transform:scale(.985); }
-.dwb_fname { font-weight:700; font-size:15px; color:#1f2b3a; }
-.dwb_fmeta { font-size:12px; color:#9aa4b2; margin-top:5px; }
-.dwb_fusers {
+.family-card:active { transform:scale(.985); }
+.fname { font-weight:700; font-size:15px; color:#1f2b3a; }
+.fmeta { font-size:12px; color:#9aa4b2; margin-top:5px; }
+.fusers {
   width:46px; height:46px; border-radius:14px; background:#e8f1ff;
   display:flex; align-items:center; justify-content:center; font-size:24px;
 }
 
 /* 菜单卡（三组） */
-.dwb_menu-card {
+.menu-card {
   background:#fff; border-radius:16px; margin:14px 16px 0; padding:4px 16px;
   box-shadow:0 2px 10px rgba(30,60,120,.06);
 }
-.dwb_m-row {
+.m-row {
   display:flex; align-items:center; gap:12px; padding:13px 0;
   border-bottom:1px solid #f2f5fa; cursor:pointer;
 }
-.dwb_m-row:last-child { border-bottom:none; }
-.dwb_m-row:active { opacity:.75; }
-.dwb_m-ico {
+.m-row:last-child { border-bottom:none; }
+.m-row:active { opacity:.75; }
+.m-ico {
   width:34px; height:34px; border-radius:50%; flex-shrink:0;
   display:flex; align-items:center; justify-content:center;
   font-size:16px; color:#fff;
 }
-.dwb_m-label { font-size:14px; color:#23272e; font-weight:500; }
-.dwb_new-badge-inline {
+.m-label { font-size:14px; color:#23272e; font-weight:500; }
+.new-badge-inline {
   background:#ff5b41; color:#fff; font-size:10px; font-weight:600;
   border-radius:8px; padding:1px 6px; margin-left:6px; vertical-align:2px;
 }
-.dwb_m-sub { margin-left:auto; font-size:12px; color:#b0b8c4; }
-.dwb_m-row .dwb_arrow { color:#c8d0da; font-size:14px; }
+.m-sub { margin-left:auto; font-size:12px; color:#b0b8c4; }
+.m-row .arrow { color:#c8d0da; font-size:14px; }

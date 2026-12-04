@@ -1,57 +1,57 @@
 /* ===== 智家首页 ===== */
 * { -webkit-tap-highlight-color: transparent; }
-.dwb_page-home {
+.page-home {
   background: linear-gradient(180deg, #a8c8e4 0%, #8fb8d8 40%, #7ea8cc 100%);
   min-height: 100dvh;
   padding-top: env(safe-area-inset-top);
   padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
-.dwb_home-header {
+.home-header {
   padding: 14px 16px 0;
   display: flex; justify-content: space-between; align-items: center;
 }
-.dwb_home-title {
+.home-title {
   font-size: 19px; font-weight: 700; color:#1a1a1a;
   display:flex; align-items:center; gap:4px;
 }
-.dwb_home-title .dwb_chev { font-size:12px; color:#555; }
-.dwb_home-actions { display:flex; gap:10px; align-items:center; }
+.home-title .chev { font-size:12px; color:#555; }
+.home-actions { display:flex; gap:10px; align-items:center; }
 .icon-btn {
   width:34px; height:34px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
   font-size:18px; color:#333; position:relative; text-decoration:none;
 }
-.icon-btn .dwb_new-badge {
+.icon-btn .new-badge {
   position:absolute; top:-4px; right:-8px;
   background:#ff8c00; color:#fff; font-size:9px;
   padding:1px 5px; border-radius:8px; font-weight:700;
 }
-.dwb_space-tabs {
+.space-tabs {
   display:flex; gap:24px; padding:16px 20px 6px;
   font-size:17px; color:rgba(0,0,0,.4);
 }
-.dwb_space-tabs .dwb_tab { cursor:pointer; transition:.2s; }
-.dwb_space-tabs .dwb_tab.dwb_active { color:#1a1a1a; font-weight:700; }
-.dwb_filter-icon { margin-left:auto; opacity:.6; font-size:16px; }
+.space-tabs .tab { cursor:pointer; transition:.2s; }
+.space-tabs .tab.active { color:#1a1a1a; font-weight:700; }
+.filter-icon { margin-left:auto; opacity:.6; font-size:16px; }
 
-.dwb_status-pills {
+.status-pills {
   display:flex; gap:8px; padding:8px 16px; overflow-x:auto;
   scrollbar-width:none;
 }
-.dwb_status-pills::-webkit-scrollbar { display:none; }
-.dwb_pill {
+.status-pills::-webkit-scrollbar { display:none; }
+.pill {
   background:rgba(255,255,255,.9);
   border-radius:20px; padding:8px 14px;
   display:flex; align-items:center; gap:5px;
   font-size:13px; font-weight:600; color:#333; white-space:nowrap;
 }
-.dwb_pill.dwb_wide { background:linear-gradient(135deg,#4a90d9,#357abd); color:#fff; }
+.pill.wide { background:linear-gradient(135deg,#4a90d9,#357abd); color:#fff; }
 
-.dwb_device-grid {
+.device-grid {
   display:grid; grid-template-columns:1fr 1fr; gap:12px;
   padding:8px 16px;
 }
-.dwb_device-card {
+.device-card {
   background:rgba(255,255,255,.92);
   border-radius:20px; padding:16px;
   min-height:150px;
@@ -59,55 +59,55 @@
   cursor:pointer; transition:transform .15s, box-shadow .2s;
   position:relative;
 }
-.dwb_device-card:active { transform:scale(.97); }
-.dwb_device-card.on {
+.device-card:active { transform:scale(.97); }
+.device-card.on {
   background:linear-gradient(160deg,#ffffff,#eaf2ff);
   box-shadow:0 6px 18px rgba(41,121,255,.18);
 }
-.dwb_device-card .dwb_top-row { display:flex; justify-content:space-between; align-items:flex-start; }
-.dwb_device-img img { width:64px; height:44px; object-fit:contain; display:block; }
-.dwb_repair-card { justify-content:flex-start; background:linear-gradient(160deg,#ffffff,#eef4ff); }
-.dwb_repair-card .dwb_t { font-size:15px; font-weight:600; color:#23272e; }
-.dwb_repair-card .dwb_s { font-size:12px; color:#8a94a6; margin-top:4px; }
-.dwb_repair-card .dwb_illus { font-size:42px; margin-top:auto; align-self:center; filter:drop-shadow(0 2px 4px rgba(41,121,255,.18)); }
-.dwb_card-arrow {
+.device-card .top-row { display:flex; justify-content:space-between; align-items:flex-start; }
+.device-img img { width:64px; height:44px; object-fit:contain; display:block; }
+.repair-card { justify-content:flex-start; background:linear-gradient(160deg,#ffffff,#eef4ff); }
+.repair-card .t { font-size:15px; font-weight:600; color:#23272e; }
+.repair-card .s { font-size:12px; color:#8a94a6; margin-top:4px; }
+.repair-card .illus { font-size:42px; margin-top:auto; align-self:center; filter:drop-shadow(0 2px 4px rgba(41,121,255,.18)); }
+.card-arrow {
   position:absolute; top:12px; right:12px;
   color:#c8d4e0; font-size:16px;
 }
-.dwb_device-card.on .dwb_card-arrow { color:#2979ff; }
-.dwb_card-edit {
+.device-card.on .card-arrow { color:#2979ff; }
+.card-edit {
   position:absolute; bottom:8px; right:12px;
   color:#c8d4e0; font-size:14px; cursor:pointer;
   padding:4px; border-radius:50%;
 }
-.dwb_power-btn {
+.power-btn {
   width:36px; height:36px; border-radius:50%;
   background:rgba(0,0,0,.06);
   display:flex; align-items:center; justify-content:center;
   font-size:16px; color:#333; cursor:pointer;
   transition:.2s; border:none;
 }
-.dwb_power-btn.on {
+.power-btn.on {
   background:linear-gradient(135deg,#4a9eff,#2979ff);
   color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.4);
 }
-.dwb_device-name { font-size:16px; font-weight:700; color:#1a1a1a; margin-top:6px; }
-.dwb_device-sub { font-size:12px; color:#999; margin-top:3px; }
+.device-name { font-size:16px; font-weight:700; color:#1a1a1a; margin-top:6px; }
+.device-sub { font-size:12px; color:#999; margin-top:3px; }
 
-.dwb_add-device-card {
+.add-device-card {
   border:2px dashed #b8c8d8; background:transparent !important;
   align-items:center; justify-content:center; min-height:150px;
 }
-.dwb_add-device-card .dwb_inner { text-align:center; color:#8899aa; }
-.dwb_add-device-card .dwb_plus { font-size:32px; }
-.dwb_add-device-card .dwb_label { margin-top:4px; font-size:13px; }
+.add-device-card .inner { text-align:center; color:#8899aa; }
+.add-device-card .plus { font-size:32px; }
+.add-device-card .label { margin-top:4px; font-size:13px; }
 
-.dwb_service-banner {
+.service-banner {
   margin:12px 16px;
   background:rgba(255,255,255,.92);
   border-radius:20px; padding:18px;
   display:flex; justify-content:space-between; align-items:center;
 }
-.dwb_service-banner .dwb_t { font-size:16px; font-weight:700; }
-.dwb_service-banner .dwb_s { font-size:12px; color:#999; margin-top:4px; }
-.dwb_service-banner .dwb_illus { font-size:36px; }
+.service-banner .t { font-size:16px; font-weight:700; }
+.service-banner .s { font-size:12px; color:#999; margin-top:4px; }
+.service-banner .illus { font-size:36px; }

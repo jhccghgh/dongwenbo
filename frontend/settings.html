@@ -8,73 +8,73 @@
 <link rel="stylesheet" href="css/common.css">
 <script src="js/auth.js"></script>
 <style>
-.dwb_page-settings { background:#f5f7fa; }
-.dwb_sub-header {
+.page-settings { background:#f5f7fa; }
+.sub-header {
   display:flex; align-items:center; justify-content:space-between;
   padding:12px 20px; font-size:20px; font-weight:700;
 }
-.dwb_sub-header a { color:#1a1a1a; text-decoration:none; }
-.dwb_switch {
+.sub-header a { color:#1a1a1a; text-decoration:none; }
+.switch {
   width:46px; height:28px; background:#2979ff; border-radius:14px;
   position:relative; cursor:pointer;
 }
-.dwb_switch::after {
+.switch::after {
   content:''; position:absolute; right:2px; top:2px;
   width:24px; height:24px; background:#fff; border-radius:50%;
 }
 </style>
 </head>
 <body>
-<div class="dwb_phone" id="dongwenbo-app">
-  <div class="dwb_statusbar">
+<div class="phone" id="dongwenbo-app">
+  <div class="statusbar">
     <span>19:37</span>
-    <span class="dwb_battery">54%</span>
+    <span class="battery">54%</span>
     <span>📶 📡 🔋</span>
   </div>
 
-  <div class="dwb_page-body dwb_page-settings" id="dongwenbo-main">>
-    <div class="dwb_sub-header">
+  <div class="page-body page-settings" id="dongwenbo-main">>
+    <div class="sub-header">
       <a href="mine.html">‹</a>
       <span>设置</span>
       <span></span>
     </div>
 
-    <div class="dwb_section-label">账号</div>
-    <div class="dwb_list-card">
-      <div class="dwb_list-row">账号与安全 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">系统权限管理 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">内容账号 <span class="dwb_arrow">›</span></div>
+    <div class="section-label">账号</div>
+    <div class="list-card">
+      <div class="list-row">账号与安全 <span class="arrow">›</span></div>
+      <div class="list-row">系统权限管理 <span class="arrow">›</span></div>
+      <div class="list-row">内容账号 <span class="arrow">›</span></div>
     </div>
 
-    <div class="dwb_section-label">设备</div>
-    <div class="dwb_list-card">
-      <div class="dwb_list-row">邀请家人一起使用 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">首页发现设备 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">实验室功能 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">评价邀请 <div class="dwb_switch"></div></div>
-      <div class="dwb_list-row">开关触感反馈 <div class="dwb_switch"></div></div>
+    <div class="section-label">设备</div>
+    <div class="list-card">
+      <div class="list-row">邀请家人一起使用 <span class="arrow">›</span></div>
+      <div class="list-row">首页发现设备 <span class="arrow">›</span></div>
+      <div class="list-row">实验室功能 <span class="arrow">›</span></div>
+      <div class="list-row">评价邀请 <div class="switch"></div></div>
+      <div class="list-row">开关触感反馈 <div class="switch"></div></div>
     </div>
 
-    <div class="dwb_section-label">个性化推荐</div>
-    <div class="dwb_list-card">
-      <div class="dwb_list-row">个性化推荐 <span style="color:#ccc">?</span> <div class="dwb_switch"></div></div>
+    <div class="section-label">个性化推荐</div>
+    <div class="list-card">
+      <div class="list-row">个性化推荐 <span style="color:#ccc">?</span> <div class="switch"></div></div>
     </div>
 
-    <div class="dwb_section-label">其它</div>
-    <div class="dwb_list-card">
-      <div class="dwb_list-row">商城指南 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">消息设置 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">深色模式 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">首页入口管理 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">免密支付/自动续费 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">设备升级 <span class="dwb_arrow">›</span></div>
-      <div class="dwb_list-row">清除缓存 <span class="dwb_val">602.2M ›</span></div>
+    <div class="section-label">其它</div>
+    <div class="list-card">
+      <div class="list-row">商城指南 <span class="arrow">›</span></div>
+      <div class="list-row">消息设置 <span class="arrow">›</span></div>
+      <div class="list-row">深色模式 <span class="arrow">›</span></div>
+      <div class="list-row">首页入口管理 <span class="arrow">›</span></div>
+      <div class="list-row">免密支付/自动续费 <span class="arrow">›</span></div>
+      <div class="list-row">设备升级 <span class="arrow">›</span></div>
+      <div class="list-row">清除缓存 <span class="val">602.2M ›</span></div>
     </div>
-    <div class="dwb_danger-btn" onclick="dwb_doLogout()">退出登录</div>
+    <div class="danger-btn" onclick="doLogout()">退出登录</div>
   </div>
 </div>
 <script>
-function dwb_doLogout() {
+function doLogout() {
   if (confirm('确定退出登录吗？')) {
     Auth.logout();
     location.href = 'login.html';

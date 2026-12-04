@@ -10,115 +10,115 @@
 <script src="js/api.js"></script>
 <script src="js/echarts.min.js"></script>
 <style>
-.dwb_page-admin { background:#f5f7fa; min-height:100vh; padding-bottom:30px; }
-.dwb_sub-header {
+.page-admin { background:#f5f7fa; min-height:100vh; padding-bottom:30px; }
+.sub-header {
   display:flex; align-items:center; justify-content:space-between;
   padding:12px 20px; font-size:20px; font-weight:700;
 }
-.dwb_sub-header a { color:#1a1a1a; text-decoration:none; font-size:22px; }
-.dwb_admin-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:8px 16px; }
-.dwb_stat-card { background:#fff; border-radius:16px; padding:16px; }
-.dwb_stat-card .dwb_sv { font-size:26px; font-weight:700; color:#2979ff; }
-.dwb_stat-card .dwb_sv .dwb_su { font-size:13px; color:#999; font-weight:400; margin-left:2px; }
-.dwb_stat-card .dwb_sl { font-size:13px; color:#999; margin-top:6px; }
-.dwb_entity-tabs { display:flex; gap:8px; padding:6px 16px; }
-.dwb_entity-tabs button {
+.sub-header a { color:#1a1a1a; text-decoration:none; font-size:22px; }
+.admin-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:8px 16px; }
+.stat-card { background:#fff; border-radius:16px; padding:16px; }
+.stat-card .sv { font-size:26px; font-weight:700; color:#2979ff; }
+.stat-card .sv .su { font-size:13px; color:#999; font-weight:400; margin-left:2px; }
+.stat-card .sl { font-size:13px; color:#999; margin-top:6px; }
+.entity-tabs { display:flex; gap:8px; padding:6px 16px; }
+.entity-tabs button {
   flex:1; border:none; border-radius:14px; padding:10px 0; font-size:14px;
   background:#fff; color:#666; transition: all .2s ease; cursor:pointer;
 }
-.dwb_entity-tabs button.dwb_active { background:#2979ff; color:#fff; font-weight:600; }
-.dwb_admin-tools { display:flex; gap:8px; padding:10px 16px 0; }
-.dwb_admin-tools input {
+.entity-tabs button.active { background:#2979ff; color:#fff; font-weight:600; }
+.admin-tools { display:flex; gap:8px; padding:10px 16px 0; }
+.admin-tools input {
   flex:1; border:1px solid #e3e8ef; border-radius:12px; padding:9px 12px; font-size:13px; outline:none;
 }
-.dwb_admin-tools .dwb_btn-add {
+.admin-tools .btn-add {
   border:none; border-radius:12px; background:#2ecc71; color:#fff; padding:0 16px; font-size:13px; cursor:pointer;
 }
-.dwb_admin-row {
+.admin-row {
   display:flex; align-items:center; justify-content:space-between;
   padding:12px 16px; border-bottom:1px solid #f5f5f5; font-size:14px;
 }
-.dwb_admin-row:last-child { border-bottom:none; }
-.dwb_admin-row .dwb_ar-name { font-weight:600; }
-.dwb_admin-row .dwb_ar-sub { font-size:12px; color:#999; margin-top:2px; }
-.dwb_admin-row .dwb_ar-ops { display:flex; gap:6px; }
-.dwb_admin-row .dwb_ar-ops button {
+.admin-row:last-child { border-bottom:none; }
+.admin-row .ar-name { font-weight:600; }
+.admin-row .ar-sub { font-size:12px; color:#999; margin-top:2px; }
+.admin-row .ar-ops { display:flex; gap:6px; }
+.admin-row .ar-ops button {
   border:none; border-radius:10px; padding:5px 10px; font-size:12px; cursor:pointer; transition: opacity .2s ease;
 }
-.dwb_admin-row .dwb_ar-ops button:hover { opacity:.8; }
-.dwb_op-edit { background:#e8f1ff; color:#2979ff; }
-.dwb_op-del { background:#ffecec; color:#ff6b6b; }
-.dwb_tag { font-size:12px; padding:3px 10px; border-radius:12px; }
-.dwb_tag.on { background:#e8f5e9; color:#2ecc71; }
-.dwb_tag.off { background:#f5f5f5; color:#999; }
-.dwb_chart-card { background:#fff; border-radius:16px; margin:12px 16px; padding:14px; }
-.dwb_chart-card .dwb_chart-title { font-size:14px; font-weight:700; margin-bottom:6px; }
-.dwb_chart-box { width:100%; height:220px; }
-.dwb_pager { display:flex; align-items:center; justify-content:center; gap:14px; padding:14px; font-size:13px; color:#666; }
-.dwb_pager button {
+.admin-row .ar-ops button:hover { opacity:.8; }
+.op-edit { background:#e8f1ff; color:#2979ff; }
+.op-del { background:#ffecec; color:#ff6b6b; }
+.tag { font-size:12px; padding:3px 10px; border-radius:12px; }
+.tag.on { background:#e8f5e9; color:#2ecc71; }
+.tag.off { background:#f5f5f5; color:#999; }
+.chart-card { background:#fff; border-radius:16px; margin:12px 16px; padding:14px; }
+.chart-card .chart-title { font-size:14px; font-weight:700; margin-bottom:6px; }
+.chart-box { width:100%; height:220px; }
+.pager { display:flex; align-items:center; justify-content:center; gap:14px; padding:14px; font-size:13px; color:#666; }
+.pager button {
   border:1px solid #e3e8ef; background:#fff; border-radius:10px; padding:6px 14px; font-size:13px; cursor:pointer;
 }
-.dwb_pager button:disabled { color:#ccc; border-color:#f0f0f0; cursor:not-allowed; }
+.pager button:disabled { color:#ccc; border-color:#f0f0f0; cursor:not-allowed; }
 /* 编辑弹窗 */
-.dwb_mask { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:99; }
-.dwb_mask.show { display:flex; }
-.dwb_modal {
+.mask { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:99; }
+.mask.show { display:flex; }
+.modal {
   width:86%; max-width:360px; background:#fff; border-radius:16px; padding:18px;
   animation: dwbPopIn .25s ease;
 }
 @keyframes dwbPopIn { from { transform:scale(.92); opacity:0; } to { transform:scale(1); opacity:1; } }
-.dwb_modal h3 { font-size:16px; margin:0 0 12px; }
-.dwb_modal .dwb_form-row { margin-bottom:10px; }
-.dwb_modal label { display:block; font-size:12px; color:#999; margin-bottom:4px; }
-.dwb_modal input, .dwb_modal select, .dwb_modal textarea {
+.modal h3 { font-size:16px; margin:0 0 12px; }
+.modal .form-row { margin-bottom:10px; }
+.modal label { display:block; font-size:12px; color:#999; margin-bottom:4px; }
+.modal input, .modal select, .modal textarea {
   width:100%; border:1px solid #e3e8ef; border-radius:10px; padding:9px 10px; font-size:13px; outline:none; box-sizing:border-box;
 }
-.dwb_modal .dwb_modal-ops { display:flex; gap:10px; margin-top:14px; }
-.dwb_modal .dwb_modal-ops button { flex:1; border:none; border-radius:12px; padding:10px 0; font-size:14px; cursor:pointer; }
-.dwb_btn-cancel { background:#f0f2f5; color:#666; }
-.dwb_btn-ok { background:#2979ff; color:#fff; }
+.modal .modal-ops { display:flex; gap:10px; margin-top:14px; }
+.modal .modal-ops button { flex:1; border:none; border-radius:12px; padding:10px 0; font-size:14px; cursor:pointer; }
+.btn-cancel { background:#f0f2f5; color:#666; }
+.btn-ok { background:#2979ff; color:#fff; }
 </style>
 </head>
 <body>
-<div class="dwb_phone" id="dongwenbo-app">
-  <div class="dwb_page-body dwb_page-admin" id="dongwenbo-main">
-    <div class="dwb_sub-header">
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-admin" id="dongwenbo-main">
+    <div class="sub-header">
       <a href="mine.html">‹</a>
       <span>后台管理</span>
       <span id="adminUser" style="font-size:12px;color:#999;font-weight:400"></span>
     </div>
 
     <!-- 统计概览（由 /api/admin/stat/overview 接口渲染） -->
-    <div class="dwb_admin-stats" id="statsRow">
+    <div class="admin-stats" id="statsRow">
       <div style="grid-column:1/-1;text-align:center;color:#bbb;padding:20px">数据加载中…</div>
     </div>
 
     <!-- 图表由 ECharts 绘制，数据来自统计接口，不写死 -->
-    <div class="dwb_chart-card">
-      <div class="dwb_chart-title">各分类商品数量</div>
-      <div class="dwb_chart-box" id="chartCategory"></div>
+    <div class="chart-card">
+      <div class="chart-title">各分类商品数量</div>
+      <div class="chart-box" id="chartCategory"></div>
     </div>
-    <div class="dwb_chart-card">
-      <div class="dwb_chart-title">近 7 天注册用户</div>
-      <div class="dwb_chart-box" id="chartUserTrend"></div>
+    <div class="chart-card">
+      <div class="chart-title">近 7 天注册用户</div>
+      <div class="chart-box" id="chartUserTrend"></div>
     </div>
-    <div class="dwb_chart-card">
-      <div class="dwb_chart-title">设备状态分布</div>
-      <div class="dwb_chart-box" id="chartDeviceStatus"></div>
+    <div class="chart-card">
+      <div class="chart-title">设备状态分布</div>
+      <div class="chart-box" id="chartDeviceStatus"></div>
     </div>
 
     <!-- 实体管理：商品 / 设备 / 用户 -->
-    <div class="dwb_entity-tabs" id="entityTabs">
-      <button class="dwb_active" data-entity="products">商品</button>
+    <div class="entity-tabs" id="entityTabs">
+      <button class="active" data-entity="products">商品</button>
       <button data-entity="devices">设备</button>
       <button data-entity="users">用户</button>
     </div>
-    <div class="dwb_admin-tools">
+    <div class="admin-tools">
       <input id="kwInput" type="search" placeholder="搜索当前实体，回车确认">
-      <button class="dwb_btn-add" onclick="dwb_dwbOpenModal()">＋ 新增</button>
+      <button class="btn-add" onclick="dwbOpenModal()">＋ 新增</button>
     </div>
-    <div class="dwb_list-card" id="entityList" style="margin:10px 16px; min-height:120px"></div>
-    <div class="dwb_pager">
+    <div class="list-card" id="entityList" style="margin:10px 16px; min-height:120px"></div>
+    <div class="pager">
       <button id="prevBtn">上一页</button>
       <span id="pageInfo">-</span>
       <button id="nextBtn">下一页</button>
@@ -128,13 +128,13 @@
 </div>
 
 <!-- 新增/编辑弹窗 -->
-<div class="dwb_mask" id="modalMask">
-  <div class="dwb_modal">
+<div class="mask" id="modalMask">
+  <div class="modal">
     <h3 id="modalTitle">新增</h3>
     <div id="modalForm"></div>
-    <div class="dwb_modal-ops">
-      <button class="dwb_btn-cancel" onclick="dwb_dwbCloseModal()">取消</button>
-      <button class="dwb_btn-ok" id="modalSaveBtn">保存</button>
+    <div class="modal-ops">
+      <button class="btn-cancel" onclick="dwbCloseModal()">取消</button>
+      <button class="btn-ok" id="modalSaveBtn">保存</button>
     </div>
   </div>
 </div>
@@ -146,7 +146,7 @@ if (!Auth.isLoggedIn()) {
   location.href = 'login.html';
 }
 
-const dwb_Admin = {
+const dongwenboAdmin = {
   entity: 'products',
   page: 1,
   size: 6,
@@ -166,9 +166,9 @@ const dwb_Admin = {
         { key: 'params', label: '规格参数', type: 'text' }
       ],
       renderRow: (it) =>
-        '<div><div class="dwb_ar-name">' + it.name + '</div>' +
-        '<div class="dwb_ar-sub">' + it.category + ' · ¥' + it.price + ' · ' + (it.sold || '') + '</div></div>' +
-        (it.tag ? '<span class="dwb_tag on">' + it.tag + '</span>' : '<span></span>')
+        '<div><div class="ar-name">' + it.name + '</div>' +
+        '<div class="ar-sub">' + it.category + ' · ¥' + it.price + ' · ' + (it.sold || '') + '</div></div>' +
+        (it.tag ? '<span class="tag on">' + it.tag + '</span>' : '<span></span>')
     },
     devices: {
       title: '设备',
@@ -182,36 +182,36 @@ const dwb_Admin = {
       ],
       renderRow: (it) => {
         const isOn = it.status === '运行中' || it.status === '加热';
-        return '<div><div class="dwb_ar-name">' + it.name + '</div>' +
-          '<div class="dwb_ar-sub">' + it.room + ' · ' + (Number(it.power) || 0) + 'W</div></div>' +
-          '<span class="dwb_tag ' + (isOn ? 'on' : 'off') + '">' + it.status + '</span>';
+        return '<div><div class="ar-name">' + it.name + '</div>' +
+          '<div class="ar-sub">' + it.room + ' · ' + (Number(it.power) || 0) + 'W</div></div>' +
+          '<span class="tag ' + (isOn ? 'on' : 'off') + '">' + it.status + '</span>';
       }
     },
     users: {
       title: '用户',
       fields: [{ key: 'name', label: '用户昵称', type: 'text' }],
       renderRow: (it) =>
-        '<div><div class="dwb_ar-name">' + it.name + '</div>' +
-        '<div class="dwb_ar-sub">' + Auth.maskPhone(it.phone) + ' · ' + String(it.createdAt || '').slice(0, 10) + '</div></div>' +
-        '<span class="dwb_tag off">普通会员</span>'
+        '<div><div class="ar-name">' + it.name + '</div>' +
+        '<div class="ar-sub">' + Auth.maskPhone(it.phone) + ' · ' + String(it.createdAt || '').slice(0, 10) + '</div></div>' +
+        '<span class="tag off">普通会员</span>'
     }
   }
 };
 
 /* ---------- 仪表盘：统计卡片 + ECharts 图表（数据全部来自统计接口） ---------- */
-const dwb_Charts = {};
+const dongwenboCharts = {};
 
 async function dongwenboLoadStats() {
   const d = await dwbApi.get('/api/admin/stat/overview');
   const me = Auth.getUser() || {};
   document.getElementById('adminUser').textContent = me.name ? '管理员：' + me.name : '';
   document.getElementById('statsRow').innerHTML = d.cards.map(function (s) {
-    return '<div class="dwb_stat-card"><div class="dwb_sv">' + s.value + '<span class="dwb_su">' + s.unit + '</span></div>' +
-           '<div class="dwb_sl">' + s.label + '</div></div>';
+    return '<div class="stat-card"><div class="sv">' + s.value + '<span class="su">' + s.unit + '</span></div>' +
+           '<div class="sl">' + s.label + '</div></div>';
   }).join('');
 
-  dwb_Charts.category = echarts.init(document.getElementById('chartCategory'));
-  dwb_Charts.category.setOption({
+  dongwenboCharts.category = echarts.init(document.getElementById('chartCategory'));
+  dongwenboCharts.category.setOption({
     tooltip: {},
     grid: { left: 40, right: 16, top: 24, bottom: 30 },
     xAxis: { type: 'category', data: d.productCategory.names },
@@ -220,8 +220,8 @@ async function dongwenboLoadStats() {
       itemStyle: { color: '#2979ff', borderRadius: [6, 6, 0, 0] } }]
   });
 
-  dwb_Charts.trend = echarts.init(document.getElementById('chartUserTrend'));
-  dwb_Charts.trend.setOption({
+  dongwenboCharts.trend = echarts.init(document.getElementById('chartUserTrend'));
+  dongwenboCharts.trend.setOption({
     tooltip: { trigger: 'axis' },
     grid: { left: 40, right: 16, top: 24, bottom: 30 },
     xAxis: { type: 'category', data: d.userTrend.map(function (t) { return t.day.slice(5); }) },
@@ -230,8 +230,8 @@ async function dongwenboLoadStats() {
       smooth: true, areaStyle: { opacity: .15 }, itemStyle: { color: '#2ecc71' } }]
   });
 
-  dwb_Charts.status = echarts.init(document.getElementById('chartDeviceStatus'));
-  dwb_Charts.status.setOption({
+  dongwenboCharts.status = echarts.init(document.getElementById('chartDeviceStatus'));
+  dongwenboCharts.status.setOption({
     tooltip: {},
     series: [{ type: 'pie', radius: ['40%', '66%'], center: ['50%', '50%'],
       data: d.deviceStatus.names.map(function (n, i) {
@@ -243,27 +243,27 @@ async function dongwenboLoadStats() {
 
 /* ---------- 实体列表：搜索 + 分页 + 增删改查 ---------- */
 async function dongwenboLoadList() {
-  const schema = dwb_Admin.schemas[dwb_Admin.entity];
-  const query = '/api/admin/' + dwb_Admin.entity +
-    '?page=' + dwb_Admin.page + '&size=' + dwb_Admin.size +
-    (dwb_Admin.kw ? '&kw=' + encodeURIComponent(dwb_Admin.kw) : '');
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
+  const query = '/api/admin/' + dongwenboAdmin.entity +
+    '?page=' + dongwenboAdmin.page + '&size=' + dongwenboAdmin.size +
+    (dongwenboAdmin.kw ? '&kw=' + encodeURIComponent(dongwenboAdmin.kw) : '');
   try {
     const d = await dwbApi.get(query);
-    dwb_Admin.total = d.total;
+    dongwenboAdmin.total = d.total;
     const box = document.getElementById('entityList');
     box.innerHTML = d.list.length
       ? d.list.map(function (it) {
-          return '<div class="dwb_admin-row">' + schema.renderRow(it) +
-            '<div class="dwb_ar-ops">' +
-              '<button class="dwb_op-edit" onclick="dwb_dwbOpenModal(' + it.id + ')">编辑</button>' +
-              '<button class="dwb_op-dwb_del" onclick="dwb_dwbRemove(' + it.id + ')">删除</button>' +
+          return '<div class="admin-row">' + schema.renderRow(it) +
+            '<div class="ar-ops">' +
+              '<button class="op-edit" onclick="dwbOpenModal(' + it.id + ')">编辑</button>' +
+              '<button class="op-del" onclick="dwbRemove(' + it.id + ')">删除</button>' +
             '</div></div>';
         }).join('')
       : '<div style="text-align:center;color:#bbb;padding:24px">暂无数据</div>';
-    const pages = Math.max(1, Math.ceil(d.total / dwb_Admin.size));
-    document.getElementById('pageInfo').textContent = '第 ' + dwb_Admin.page + ' / ' + pages + ' 页 · 共 ' + d.total + ' 条';
-    document.getElementById('prevBtn').disabled = dwb_Admin.page <= 1;
-    document.getElementById('nextBtn').disabled = dwb_Admin.page >= pages;
+    const pages = Math.max(1, Math.ceil(d.total / dongwenboAdmin.size));
+    document.getElementById('pageInfo').textContent = '第 ' + dongwenboAdmin.page + ' / ' + pages + ' 页 · 共 ' + d.total + ' 条';
+    document.getElementById('prevBtn').disabled = dongwenboAdmin.page <= 1;
+    document.getElementById('nextBtn').disabled = dongwenboAdmin.page >= pages;
   } catch (err) {
     document.getElementById('entityList').innerHTML =
       '<div style="text-align:center;color:#ff6b6b;padding:24px;font-size:13px">' + err.message + '</div>';
@@ -272,61 +272,61 @@ async function dongwenboLoadList() {
 
 document.getElementById('entityTabs').addEventListener('click', function (e) {
   if (e.target.tagName !== 'BUTTON') return;
-  this.querySelectorAll('button').forEach(function (b) { b.classList.remove('dwb_active'); });
-  e.target.classList.add('dwb_active');
-  dwb_Admin.entity = e.target.dataset.entity;
-  dwb_Admin.page = 1;
-  dwb_Admin.kw = '';
+  this.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+  e.target.classList.add('active');
+  dongwenboAdmin.entity = e.target.dataset.entity;
+  dongwenboAdmin.page = 1;
+  dongwenboAdmin.kw = '';
   document.getElementById('kwInput').value = '';
   dongwenboLoadList();
 });
 
 document.getElementById('kwInput').addEventListener('keydown', function (e) {
   if (e.key !== 'Enter') return;
-  dwb_Admin.kw = this.value.trim();
-  dwb_Admin.page = 1;
+  dongwenboAdmin.kw = this.value.trim();
+  dongwenboAdmin.page = 1;
   dongwenboLoadList();
 });
 
 document.getElementById('prevBtn').addEventListener('click', function () {
-  if (dwb_Admin.page > 1) { dwb_Admin.page -= 1; dongwenboLoadList(); }
+  if (dongwenboAdmin.page > 1) { dongwenboAdmin.page -= 1; dongwenboLoadList(); }
 });
 document.getElementById('nextBtn').addEventListener('click', function () {
-  dwb_Admin.page += 1; dongwenboLoadList();
+  dongwenboAdmin.page += 1; dongwenboLoadList();
 });
 
 /* ---------- 新增 / 编辑弹窗 ---------- */
-function dwb_dwbOpenModal(id) {
-  const schema = dwb_Admin.schemas[dwb_Admin.entity];
+function dwbOpenModal(id) {
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
   document.getElementById('modalTitle').textContent = (id ? '编辑' : '新增') + schema.title;
   const form = document.getElementById('modalForm');
   form.innerHTML = schema.fields.map(function (f) {
     if (f.type === 'select') {
-      return '<div class="dwb_form-row"><label>' + f.label + '</label><select id="mf-' + f.key + '">' +
+      return '<div class="form-row"><label>' + f.label + '</label><select id="mf-' + f.key + '">' +
         f.options.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select></div>';
     }
     if (f.type === 'textarea') {
-      return '<div class="dwb_form-row"><label>' + f.label + '</label><textarea id="mf-' + f.key + '" rows="3"></textarea></div>';
+      return '<div class="form-row"><label>' + f.label + '</label><textarea id="mf-' + f.key + '" rows="3"></textarea></div>';
     }
-    return '<div class="dwb_form-row"><label>' + f.label + '</label><input id="mf-' + f.key + '" type="' + f.type + '"></div>';
+    return '<div class="form-row"><label>' + f.label + '</label><input id="mf-' + f.key + '" type="' + f.type + '"></div>';
   }).join('');
-  document.getElementById('modalSaveBtn').onclick = function () { dwb_dwbSave(id); };
+  document.getElementById('modalSaveBtn').onclick = function () { dwbSave(id); };
   document.getElementById('modalMask').classList.add('show');
   if (id) dongwenboFillForm(id);
 }
 
-function dwb_dwbCloseModal() {
+function dwbCloseModal() {
   document.getElementById('modalMask').classList.remove('show');
 }
 
 // 编辑时先按 id 取当前行数据回填表单（从已加载列表的接口数据回填）
-let dwb_RowCache = {};
+let dongwenboRowCache = {};
 async function dongwenboFillForm(id) {
-  const d = await dwbApi.get('/api/admin/' + dwb_Admin.entity + '?page=1&size=50');
+  const d = await dwbApi.get('/api/admin/' + dongwenboAdmin.entity + '?page=1&size=50');
   const row = d.list.find(function (it) { return String(it.id) === String(id); });
   if (!row) return;
-  dwb_RowCache[id] = row;
-  dwb_Admin.schemas[dwb_Admin.entity].fields.forEach(function (f) {
+  dongwenboRowCache[id] = row;
+  dongwenboAdmin.schemas[dongwenboAdmin.entity].fields.forEach(function (f) {
     const el = document.getElementById('mf-' + f.key);
     if (!el) return;
     const value = f.key === 'desc' ? (row.desc || row.desc_text || '') : row[f.key];
@@ -334,17 +334,17 @@ async function dongwenboFillForm(id) {
   });
 }
 
-async function dwb_dwbSave(id) {
-  const schema = dwb_Admin.schemas[dwb_Admin.entity];
+async function dwbSave(id) {
+  const schema = dongwenboAdmin.schemas[dongwenboAdmin.entity];
   const body = {};
   schema.fields.forEach(function (f) {
     const el = document.getElementById('mf-' + f.key);
     if (el && el.value !== '') body[f.key] = f.type === 'number' ? Number(el.value) : el.value;
   });
   try {
-    if (id) await dwbApi.put('/api/admin/' + dwb_Admin.entity + '/' + id, body);
-    else await dwbApi.post('/api/admin/' + dwb_Admin.entity, body);
-    dwb_dwbCloseModal();
+    if (id) await dwbApi.put('/api/admin/' + dongwenboAdmin.entity + '/' + id, body);
+    else await dwbApi.post('/api/admin/' + dongwenboAdmin.entity, body);
+    dwbCloseModal();
     dongwenboLoadList();
     dongwenboLoadStats(); // 增删改后刷新仪表盘统计
   } catch (err) {
@@ -352,10 +352,10 @@ async function dwb_dwbSave(id) {
   }
 }
 
-async function dwb_dwbRemove(id) {
+async function dwbRemove(id) {
   if (!confirm('确认删除该条数据？')) return;
   try {
-    await dwbApi.delete('/api/admin/' + dwb_Admin.entity + '/' + id);
+    await dwbApi.delete('/api/admin/' + dongwenboAdmin.entity + '/' + id);
     dongwenboLoadList();
     dongwenboLoadStats();
   } catch (err) {

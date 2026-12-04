@@ -14,62 +14,62 @@
 <script src="js/icons.js"></script>
 <style>
 /* 董文博 24002120307：返回顶部与 Canvas 粒子背景样式 */
-.dwb_page-home { position:relative; }
+.page-home { position:relative; }
 #dwbCanvas {
   position:absolute; top:0; left:0; width:100%; height:320px;
   pointer-events:none; opacity:.45;
 }
-.dwb_dwb-backtop {
+.dwb-backtop {
   position: fixed; right: 18px; bottom: 88px; z-index: 50;
   width: 40px; height: 40px; border-radius: 50%; border: none;
   background: #fff; color: #2979ff; font-size: 18px; font-weight: 700;
   box-shadow: 0 4px 14px rgba(0,0,0,.15); cursor: pointer;
   opacity: 0; pointer-events: none; transition: opacity .3s ease;
 }
-.dwb_dwb-backtop.show { opacity: 1; pointer-events: auto; }
+.dwb-backtop.show { opacity: 1; pointer-events: auto; }
 </style>
 </head>
 <body>
-<div class="dwb_phone" id="dongwenbo-app">
-  <div class="dwb_page-body dwb_page-home" id="dongwenbo-main">
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-home" id="dongwenbo-main">
     <canvas id="dwbCanvas"></canvas>
-    <div class="dwb_home-header">
-      <div class="dwb_home-title" id="homeTitle">未登录 <span class="dwb_chev">›</span></div>
-      <div class="dwb_home-actions">
-        <a class="icon-btn" href="#">🏠<span class="dwb_new-badge">NEW</span></a>
+    <div class="home-header">
+      <div class="home-title" id="homeTitle">未登录 <span class="chev">›</span></div>
+      <div class="home-actions">
+        <a class="icon-btn" href="#">🏠<span class="new-badge">NEW</span></a>
         <a class="icon-btn" href="#">🎧</a>
         <a class="icon-btn" href="family.html">⊕</a>
       </div>
     </div>
 
-    <div class="dwb_space-tabs">
-      <div class="dwb_tab dwb_active" data-space="all" onclick="dwb_switchSpace('all',this)">全屋</div>
-      <div class="dwb_tab" data-space="living" onclick="dwb_switchSpace('living',this)">客厅</div>
-      <div class="dwb_tab" data-space="bedroom" onclick="dwb_switchSpace('bedroom',this)">卧室</div>
-      <div class="dwb_filter-icon">🔍</div>
+    <div class="space-tabs">
+      <div class="tab active" data-space="all" onclick="switchSpace('all',this)">全屋</div>
+      <div class="tab" data-space="living" onclick="switchSpace('living',this)">客厅</div>
+      <div class="tab" data-space="bedroom" onclick="switchSpace('bedroom',this)">卧室</div>
+      <div class="filter-icon">🔍</div>
     </div>
 
-    <div class="dwb_status-pills">
-      <div class="dwb_pill" id="pillConsumable">⚠️ 耗材</div>
-      <div class="dwb_pill" id="pillRunning">❄️ 运行中</div>
-      <div class="dwb_pill" id="pillTemp">🌡️ 24℃</div>
-      <div class="dwb_pill dwb_wide" id="pillWeather">🌙 14℃ 86%</div>
+    <div class="status-pills">
+      <div class="pill" id="pillConsumable">⚠️ 耗材</div>
+      <div class="pill" id="pillRunning">❄️ 运行中</div>
+      <div class="pill" id="pillTemp">🌡️ 24℃</div>
+      <div class="pill wide" id="pillWeather">🌙 14℃ 86%</div>
     </div>
 
-    <div class="dwb_device-grid" id="deviceGrid"><!-- JS渲染 --></div>
+    <div class="device-grid" id="deviceGrid"><!-- JS渲染 --></div>
 
     <div style="height:20px"></div>
   </div>
 
   <!-- 返回顶部：滚动监听显示/隐藏（JS效果2） -->
-  <button class="dwb_dwb-backtop" id="dwbBacktop" title="返回顶部">↑</button>
+  <button class="dwb-backtop" id="dwbBacktop" title="返回顶部">↑</button>
 
-  <div class="dwb_tabbar" id="dongwenbo-tabbar">
-    <a class="dwb_tab-item dwb_active" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
-    <a class="dwb_tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
-    <a class="dwb_tab-center" href="ai.html"><svg class="dwb_ico"><use href="#i-ai"/></svg></a>
-    <a class="dwb_tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
-    <a class="dwb_tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="dwb_red-dot"></span><div>我的</div></a>
+  <div class="tabbar" id="dongwenbo-tabbar">
+    <a class="tab-item active" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
+    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
@@ -104,29 +104,29 @@ function renderGrid() {
     card.className = 'device-card' + (on ? ' on' : '');
     card.dataset.space = dev.room + ' all';
     card.innerHTML = `
-      <div class="dwb_top-row">
-        <div class="dwb_device-img"><img src="${TYPE_IMG[dev.type] || 'images/ac.jpg'}" alt="${dev.name}"></div>
-        ${isAc ? `<button class="dwb_power-btn ${on ? 'on' : ''}" data-id="${dev.id}">⏻</button>` : ''}
+      <div class="top-row">
+        <div class="device-img"><img src="${TYPE_IMG[dev.type] || 'images/ac.jpg'}" alt="${dev.name}"></div>
+        ${isAc ? `<button class="power-btn ${on ? 'on' : ''}" data-id="${dev.id}">⏻</button>` : ''}
       </div>
-      <span class="dwb_card-arrow">›</span>
+      <span class="card-arrow">›</span>
       <div>
-        <div class="dwb_device-name">${dev.name}</div>
-        <div class="dwb_device-sub">${sub}</div>
+        <div class="device-name">${dev.name}</div>
+        <div class="device-sub">${sub}</div>
       </div>
-      <span class="dwb_card-edit" title="编辑">⋯</span>`;
+      <span class="card-edit" title="编辑">⋯</span>`;
     card.onclick = (e) => {
-      if (e.target.classList.contains('dwb_power-btn')) return;
-      if (e.target.classList.contains('dwb_card-edit')) {
+      if (e.target.classList.contains('power-btn')) return;
+      if (e.target.classList.contains('card-edit')) {
         location.href = 'add_device.html?id=' + dev.id;
         return;
       }
       location.href = 'device.html?id=' + dev.id;
     };
-    const pbtn = card.querySelector('.dwb_power-btn');
+    const pbtn = card.querySelector('.power-btn');
     if (pbtn) {
       pbtn.onclick = (e) => {
         e.stopPropagation();
-        DeviceDB.dwb_update(dev.id, { power: !dev.power });
+        DeviceDB.update(dev.id, { power: !dev.power });
         renderGrid();
       };
     }
@@ -138,17 +138,17 @@ function renderGrid() {
   repair.className = 'device-card repair-card';
   repair.dataset.space = 'all living bedroom';
   repair.innerHTML = `
-    <div class="dwb_t">报装报修</div>
-    <div class="dwb_s">全流程可视化服务</div>
-    <div class="dwb_illus">🧰</div>`;
+    <div class="t">报装报修</div>
+    <div class="s">全流程可视化服务</div>
+    <div class="illus">🧰</div>`;
   repair.onclick = () => location.href = 'service.html';
   grid.appendChild(repair);
 
   const add = document.createElement('div');
   add.className = 'device-card add-device-card';
-  add.innerHTML = `<div class="dwb_inner">
-    <div class="dwb_plus">＋</div>
-    <div class="dwb_label">添加设备</div>
+  add.innerHTML = `<div class="inner">
+    <div class="plus">＋</div>
+    <div class="label">添加设备</div>
   </div>`;
   add.onclick = () => location.href = 'add_device.html';
   grid.appendChild(add);
@@ -159,10 +159,10 @@ function renderGrid() {
   document.getElementById('pillTemp').textContent = onAc ? `🌡️ ${onAc.temp.toFixed(0)}℃` : '🌡️ --℃';
 }
 
-function dwb_switchSpace(space, el) {
-  document.querySelectorAll('.dwb_space-tabs .dwb_tab').forEach(t => t.classList.remove('dwb_active'));
-  el.classList.add('dwb_active');
-  document.querySelectorAll('#deviceGrid .dwb_device-card').forEach(card => {
+function switchSpace(space, el) {
+  document.querySelectorAll('.space-tabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#deviceGrid .device-card').forEach(card => {
     const spaces = (card.dataset.space || '').split(' ');
     card.style.display = (space === 'all' || spaces.includes(space)) ? 'flex' : 'none';
   });
@@ -228,11 +228,11 @@ dwbApi.get('/api/home')
   .then(d => {
     document.getElementById('pillConsumable').textContent = d.consumable.icon + ' ' + d.consumable.tip;
     document.getElementById('pillWeather').textContent = d.weather.nightTip;
-    const banner = document.querySelector('.dwb_repair-card');
+    const banner = document.querySelector('.repair-card');
     if (banner) {
-      banner.querySelector('.dwb_t').textContent = d.banner.title;
-      banner.querySelector('.dwb_s').textContent = d.banner.sub;
-      banner.querySelector('.dwb_illus').textContent = d.banner.icon;
+      banner.querySelector('.t').textContent = d.banner.title;
+      banner.querySelector('.s').textContent = d.banner.sub;
+      banner.querySelector('.illus').textContent = d.banner.icon;
     }
   })
   .catch(e => { /* 离线时保留静态默认文案 */ });

@@ -8,56 +8,56 @@
 <link rel="stylesheet" href="css/common.css">
 <script src="js/auth.js"></script>
 <style>
-.dwb_page-family { background:#f5f7fa; min-height:100vh; }
-.dwb_sub-header {
+.page-family { background:#f5f7fa; min-height:100vh; }
+.sub-header {
   display:flex; align-items:center; justify-content:space-between;
   padding:12px 20px; font-size:20px; font-weight:700;
 }
-.dwb_sub-header a { color:#1a1a1a; text-decoration:none; }
-.dwb_family-info { padding:8px 20px 20px; }
-.dwb_family-info .dwb_fname { font-size:24px; font-weight:700; }
-.dwb_family-info .dwb_fmeta { font-size:13px; color:#999; margin-top:6px; }
-.dwb_member-row {
+.sub-header a { color:#1a1a1a; text-decoration:none; }
+.family-info { padding:8px 20px 20px; }
+.family-info .fname { font-size:24px; font-weight:700; }
+.family-info .fmeta { font-size:13px; color:#999; margin-top:6px; }
+.member-row {
   display:flex; align-items:center; gap:12px; padding:14px 16px;
   border-bottom:1px solid #f5f5f5;
 }
-.dwb_member-row .dwb_avatar { width:44px; height:44px; font-size:24px; background:#e8eef5; border-radius:50%; display:flex; align-items:center; justify-content:center; }
-.dwb_member-row .dwb_mname { font-weight:600; }
-.dwb_member-row .dwb_mrole { font-size:12px; color:#999; margin-top:2px; }
+.member-row .avatar { width:44px; height:44px; font-size:24px; background:#e8eef5; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.member-row .mname { font-weight:600; }
+.member-row .mrole { font-size:12px; color:#999; margin-top:2px; }
 </style>
 </head>
 <body>
-<div class="dwb_phone" id="dongwenbo-app">
-  <div class="dwb_page-body dwb_page-family" id="dongwenbo-main">>
-    <div class="dwb_sub-header">
+<div class="phone" id="dongwenbo-app">
+  <div class="page-body page-family" id="dongwenbo-main">>
+    <div class="sub-header">
       <a href="mine.html">‹</a>
       <span></span>
       <a href="#">⊕</a>
     </div>
-    <div class="dwb_family-info">
-      <div class="dwb_fname" id="fName">我的家 ▾</div>
-      <div class="dwb_fmeta" id="fMeta">1个设备</div>
+    <div class="family-info">
+      <div class="fname" id="fName">我的家 ▾</div>
+      <div class="fmeta" id="fMeta">1个设备</div>
     </div>
 
-    <div class="dwb_section-label">家庭成员 (1)</div>
-    <div class="dwb_list-card" id="memberList">
-      <div class="dwb_member-row">
-        <div class="dwb_avatar">👤</div>
+    <div class="section-label">家庭成员 (1)</div>
+    <div class="list-card" id="memberList">
+      <div class="member-row">
+        <div class="avatar">👤</div>
         <div style="flex:1">
-          <div class="dwb_mname" id="mName">未登录</div>
-          <div class="dwb_mrole" id="mRole">创建者</div>
+          <div class="mname" id="mName">未登录</div>
+          <div class="mrole" id="mRole">创建者</div>
         </div>
-        <span class="dwb_arrow">›</span>
+        <span class="arrow">›</span>
       </div>
     </div>
 
-    <div class="dwb_section-label">家庭</div>
-    <div class="dwb_list-card">
-      <div class="dwb_list-row">家庭名称 <span class="dwb_val" id="fNameVal">我的家</span></div>
-      <div class="dwb_list-row">家庭位置 <span class="dwb_val">未设置</span></div>
-      <div class="dwb_list-row">房间与设备 <span class="dwb_arrow">›</span></div>
+    <div class="section-label">家庭</div>
+    <div class="list-card">
+      <div class="list-row">家庭名称 <span class="val" id="fNameVal">我的家</span></div>
+      <div class="list-row">家庭位置 <span class="val">未设置</span></div>
+      <div class="list-row">房间与设备 <span class="arrow">›</span></div>
     </div>
-    <div class="dwb_danger-btn" onclick="dwb_logoutAndBack()">退出家庭</div>
+    <div class="danger-btn" onclick="logoutAndBack()">退出家庭</div>
   </div>
 </div>
 
@@ -73,7 +73,7 @@
     location.href = 'login.html';
   }
 })();
-function dwb_logoutAndBack() {
+function logoutAndBack() {
   if (confirm('确定要退出家庭吗？')) {
     Auth.logout();
     location.href = 'login.html';

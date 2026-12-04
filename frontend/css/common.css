@@ -8,7 +8,7 @@ html, body {
 }
 
 /* 去掉手机外框，直接全屏 */
-.dwb_phone {
+.phone {
   width: 100%;
   min-height: 100vh;
   position: relative;
@@ -16,13 +16,13 @@ html, body {
 }
 
 /* 状态栏（移动端浏览器自带，这里留空但保留占位可选） */
-.dwb_statusbar {
+.statusbar {
   display: none; /* 手机本身有状态栏，隐藏 */
 }
 
 /* ===== 底部Tab栏（公共） ===== */
 /* 24002120307 董文博：底部导航改为悬浮圆角胶囊条（对齐原版 App） */
-.dwb_tabbar {
+.tabbar {
   position: fixed;
   bottom: calc(10px + env(safe-area-inset-bottom));
   left: 12px; right: 12px;
@@ -33,25 +33,25 @@ html, body {
   box-shadow: 0 6px 24px rgba(0,0,0,.12);
   z-index:50;
 }
-.dwb_tabbar a { text-decoration:none; color:inherit; }
-.dwb_tab-item {
+.tabbar a { text-decoration:none; color:inherit; }
+.tab-item {
   display:flex; flex-direction:column; align-items:center; gap:2px;
   cursor:pointer; color:#888; font-size:11px;
   padding:4px 10px; border-radius:20px;
   transition:.2s; position:relative;
 }
-.dwb_tab-item .dwb_ico { font-size:22px; line-height:1; }
-.dwb_tab-item svg.dwb_ico, .dwb_tab-center svg.dwb_ico { width:24px; height:24px; display:block; }
+.tab-item .ico { font-size:22px; line-height:1; }
+.tab-item svg.ico, .tab-center svg.ico { width:24px; height:24px; display:block; }
 /* 24002120307 dwb：iconfont 字体图标（Project id 5245503） */
-.dwb_tab-item .iconfont { font-size:24px; line-height:1; }
-.dwb_tab-item.dwb_active { color:#2979ff; font-weight:600; }
-.dwb_tab-item.dwb_active .iconfont,
-.dwb_tab-item.dwb_active svg.dwb_ico { background:#e8f1ff; border-radius:12px; padding:3px 10px; }
-.dwb_tab-item .dwb_red-dot {
+.tab-item .iconfont { font-size:24px; line-height:1; }
+.tab-item.active { color:#2979ff; font-weight:600; }
+.tab-item.active .iconfont,
+.tab-item.active svg.ico { background:#e8f1ff; border-radius:12px; padding:3px 10px; }
+.tab-item .red-dot {
   position:absolute; top:2px; right:6px;
   width:8px; height:8px; background:#ff3b30; border-radius:50%;
 }
-.dwb_tab-center {
+.tab-center {
   width:48px; height:48px; border-radius:50%;
   background:conic-gradient(from 0deg, #ff6ec4, #7873f5, #4facfe, #4ade80, #ffd86f, #ff6ec4);
   position:relative;
@@ -59,18 +59,18 @@ html, body {
   cursor:pointer; text-decoration:none;
   box-shadow:0 4px 14px rgba(120,115,245,.35);
 }
-.dwb_tab-center::before {
+.tab-center::before {
   content:''; position:absolute; inset:10px;
   background:#fff; border-radius:50%;
 }
-.dwb_tab-center svg.dwb_ico {
+.tab-center svg.ico {
   position:relative; z-index:1;
   width:20px; height:20px;
   color:#8b5cf6;
 }
 
 /* 通用页面容器 */
-.dwb_page-body {
+.page-body {
   min-height: 100vh;
   min-height: 100dvh;
   padding-bottom: calc(80px + env(safe-area-inset-bottom));
@@ -78,26 +78,26 @@ html, body {
 }
 
 /* 通用白色卡片 */
-.dwb_card {
+.card {
   background:#fff; border-radius:16px; margin:0 16px; padding:16px;
 }
-.dwb_section-label { font-size:14px; color:#999; padding:14px 20px 8px; }
+.section-label { font-size:14px; color:#999; padding:14px 20px 8px; }
 
 /* 通用列表行 */
-.dwb_list-card {
+.list-card {
   background:#fff; border-radius:16px; margin:0 16px 14px; overflow:hidden;
 }
-.dwb_list-row {
+.list-row {
   padding:16px; display:flex; justify-content:space-between; align-items:center;
   border-bottom:1px solid #f5f5f5; font-size:15px; cursor:pointer;
 }
-.dwb_list-row:last-child { border-bottom:none; }
-.dwb_list-row .dwb_val { color:#999; font-size:14px; }
-.dwb_list-row .dwb_arrow { color:#ccc; }
-.dwb_list-row a { text-decoration:none; color:inherit; }
+.list-row:last-child { border-bottom:none; }
+.list-row .val { color:#999; font-size:14px; }
+.list-row .arrow { color:#ccc; }
+.list-row a { text-decoration:none; color:inherit; }
 
 /* 危险按钮 */
-.dwb_danger-btn {
+.danger-btn {
   margin:20px 16px; background:#fff; border-radius:16px;
   padding:16px; text-align:center; color:#ff3b30; font-size:16px;
   cursor:pointer;
