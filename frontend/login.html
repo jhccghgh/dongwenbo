@@ -1,6 +1,6 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,87 +9,151 @@
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <style>
-.page-login { background:#fff; min-height:100vh; }
-.login-back { padding:12px 20px; font-size:24px; color:#333; }
-.login-back a { color:#333; text-decoration:none; }
-.login-logo { text-align:center; padding:30px 0 10px; }
-.login-logo .logo-circle {
-  width:72px; height:72px; border-radius:20px;
-  background:linear-gradient(135deg,#4a9ee8,#2a7fd4);
-  display:inline-flex; align-items:center; justify-content:center;
-  color:#fff; font-size:32px;
+/* 董文博 24002120307：登录页对齐原版——淡彩渐变背景 + 渐变大标题 + 底部协议 */
+.page-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, #e9f7fb 0%, #dcf1f5 34%, #e3ebfa 62%, #f0ecf8 100%);
 }
-.login-title { text-align:center; font-size:24px; font-weight:700; margin-top:16px; }
-.login-sub { text-align:center; font-size:14px; color:#999; margin-top:8px; }
+.login-close {
+  padding: 14px 20px 0;
+  font-size: 26px;
+  color: #333;
+  line-height: 1;
+}
+.login-close a { color: #333; text-decoration: none; }
+
+.login-title {
+  text-align: center;
+  margin-top: 58px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #2f8bff 0%, #19b9a6 52%, #8f7bf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .login-tabs {
-  display:flex; justify-content:center; gap:32px;
-  margin:28px 0 20px; font-size:16px; color:#999;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 46px 0 18px;
+  font-size: 15px;
+  color: #7a8aa0;
 }
-.login-tabs .lt { cursor:pointer; padding-bottom:8px; }
+.login-tabs .lt { cursor: pointer; padding-bottom: 8px; }
 .login-tabs .lt.active {
-  color:#1a1a1a; font-weight:700;
-  border-bottom:2px solid #2979ff;
+  color: #1a1a1a;
+  font-weight: 700;
+  border-bottom: 2px solid #2979ff;
 }
-.login-form { padding:0 28px; }
+
+.login-form { padding: 0 28px; }
 .input-row {
-  display:flex; align-items:center;
-  border-bottom:1px solid #eee; padding:14px 0; gap:10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 13px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(120, 150, 200, 0.08);
 }
 .input-row .prefix {
-  color:#666; font-size:16px; padding-right:10px;
-  border-right:1px solid #eee;
+  color: #666;
+  font-size: 15px;
+  padding-right: 10px;
+  border-right: 1px solid #e3e9f2;
 }
 .input-row input {
-  flex:1; border:none; outline:none; font-size:16px; background:transparent;
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  color: #333;
 }
+.input-row input::placeholder { color: #a8b3c4; }
 .input-row .code-btn {
-  color:#2979ff; font-size:13px; cursor:pointer; white-space:nowrap;
+  color: #2979ff;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.pwd-toggle { color:#bbb; cursor:pointer; font-size:18px; }
+.pwd-toggle { color: #b9c2d0; cursor: pointer; font-size: 17px; }
+
 .login-btn {
-  width:100%; margin-top:28px;
-  background:linear-gradient(135deg,#4a9ee8,#2979ff);
-  color:#fff; border:none; border-radius:28px;
-  padding:15px; font-size:17px; font-weight:600; cursor:pointer;
-  box-shadow:0 6px 16px rgba(41,121,255,.3);
+  width: 100%;
+  margin-top: 18px;
+  background: linear-gradient(135deg, #4a9ee8, #2979ff);
+  color: #fff;
+  border: none;
+  border-radius: 26px;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 4px;
+  box-shadow: 0 8px 18px rgba(41, 121, 255, 0.28);
 }
+.login-btn:active { opacity: 0.9; }
+
+.err-tip {
+  color: #ff3b30;
+  font-size: 12px;
+  margin-top: 10px;
+  display: none;
+  text-align: center;
+}
+
+.login-register {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #66738a;
+}
+.login-register a { color: #2979ff; text-decoration: none; }
+
+/* 底部协议：圆形勾选 + 条款链接，贴近原版布局 */
 .agreement {
-  display:flex; align-items:flex-start; gap:6px;
-  margin-top:16px; font-size:12px; color:#999;
+  margin: auto 24px 0;
+  padding: 18px 0 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #9aa4b5;
+  line-height: 1.7;
 }
 .agreement .checkbox {
-  width:16px; height:16px; border-radius:50%;
-  background:#2979ff; color:#fff;
-  display:flex; align-items:center; justify-content:center;
-  font-size:11px; flex-shrink:0; cursor:pointer;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #c9d2e0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  cursor: pointer;
+  transition: background 0.25s ease;
 }
-.agreement a { color:#2979ff; text-decoration:none; }
-.other-login {
-  margin-top:48px; text-align:center; color:#bbb; font-size:13px; position:relative;
-}
-.other-login::before, .other-login::after {
-  content:''; position:absolute; top:50%; width:60px; height:1px; background:#eee;
-}
-.other-login::before { left:40px; }
-.other-login::after { right:40px; }
-.other-icons { display:flex; justify-content:center; gap:32px; margin-top:20px; }
-.other-icons .oi {
-  width:48px; height:48px; border-radius:50%;
-  background:#f5f7fa; display:flex; align-items:center; justify-content:center;
-  font-size:24px; cursor:pointer;
-}
-.login-register { text-align:center; margin-top:28px; font-size:14px; color:#666; padding-bottom:40px; }
-.login-register a { color:#2979ff; text-decoration:none; }
-.err-tip { color:#ff3b30; font-size:12px; margin-top:8px; display:none; }
+.agreement .checkbox.checked { background: #2979ff; }
+.agreement a { color: #2979ff; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="phone" id="dongwenbo-app">
-  <div class="page-body page-login" id="dongwenbo-main">>
-    <div class="login-back"><a href="javascript:history.back()">‹</a></div>
-    <div class="login-logo"><div class="logo-circle">🏠</div></div>
-    <div class="login-title">欢迎登录</div>
-    <div class="login-sub">登录海尔智家，开启智慧生活</div>
+  <div class="page-body page-login" id="dongwenbo-main">
+    <div class="login-close"><a href="javascript:history.back()">✕</a></div>
+
+    <div class="login-title">登录开启智慧生活</div>
 
     <div class="login-tabs">
       <div class="lt active" onclick="switchTab(this,'code')">验证码登录</div>
@@ -113,19 +177,12 @@
 
       <button class="login-btn" onclick="doLogin()">登 录</button>
 
-      <div class="agreement">
-        <div class="checkbox" id="agreeChk" onclick="this.classList.toggle('checked')">✓</div>
-        <span>我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a></span>
-      </div>
-
-      <div class="other-login">其他登录方式</div>
-      <div class="other-icons">
-        <div class="oi">💬</div>
-        <div class="oi"></div>
-        <div class="oi">🌐</div>
-      </div>
-
       <div class="login-register">还没有账号？<a href="register.html">立即注册</a></div>
+    </div>
+
+    <div class="agreement">
+      <div class="checkbox" id="agreeChk" onclick="this.classList.toggle('checked')">✓</div>
+      <span>勾选表示同意<a href="#">《海尔智能家居服务条款》</a>和<a href="#">《个人信息保护政策》</a>。</span>
     </div>
   </div>
 </div>
@@ -163,7 +220,7 @@ async function doLogin() {
   const pwdMode = document.getElementById('pwdRow').style.display !== 'none';
   if (!/^1\d{10}$/.test(phone)) { showErr('请输入正确的11位手机号'); return; }
   if (!document.getElementById('agreeChk').classList.contains('checked')) {
-    showErr('请先阅读并同意用户协议'); return;
+    showErr('请先阅读并同意服务条款'); return;
   }
   // 登录：调用后端接口，token 存入 localStorage 保持登录态
   const btn = document.querySelector('.login-btn');
