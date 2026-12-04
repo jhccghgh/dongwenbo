@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>智家 - 海尔智家</title>
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/home.css">
-<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/device-data.js"></script>
@@ -88,7 +88,7 @@
 })();
 
 // 设备图片（本地 assets，对应原版 App 的产品图）
-const TYPE_IMG = { ac:'assets/ac.jpg', tv:'assets/tv.jpg', fridge:'assets/fridge.jpg', washer:'assets/washer.jpg', water:'assets/heater.jpg', remote:'assets/remote.svg' };
+const TYPE_IMG = { ac:'images/ac.jpg', tv:'images/tv.jpg', fridge:'images/fridge.jpg', washer:'images/washer.jpg', water:'images/heater.jpg', remote:'images/remote.svg' };
 
 function renderGrid() {
   const list = DeviceDB.getAll();
@@ -105,7 +105,7 @@ function renderGrid() {
     card.dataset.space = dev.room + ' all';
     card.innerHTML = `
       <div class="top-row">
-        <div class="device-img"><img src="${TYPE_IMG[dev.type] || 'assets/ac.jpg'}" alt="${dev.name}"></div>
+        <div class="device-img"><img src="${TYPE_IMG[dev.type] || 'images/ac.jpg'}" alt="${dev.name}"></div>
         ${isAc ? `<button class="power-btn ${on ? 'on' : ''}" data-id="${dev.id}">⏻</button>` : ''}
       </div>
       <span class="card-arrow">›</span>

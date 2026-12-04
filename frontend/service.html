@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 学号：24002120307 姓名：董文博  课程：高级网页设计I  选题：海尔智家App -->
+<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>服务 - 海尔智家</title>
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/service.css">
-<link rel="stylesheet" href="font_5245504_5v9p92lhqhn/iconfont.css">
+<link rel="stylesheet" href="fonts/iconfont.css">
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/icons.js"></script>
@@ -70,7 +70,7 @@ function dongwenboRenderService(d) {
     '<div class="order-actions"><span>' + d.order.actions[0] + '</span><span style="color:#2979ff">' + d.order.actions[1] + '</span></div>';
 
   document.getElementById('warrantyBox').innerHTML =
-    '<div class="warranty-card"><img class="ac-img" src="assets/ac.jpg" alt="空调挂机">' +
+    '<div class="warranty-card"><img class="ac-img" src="images/ac.jpg" alt="空调挂机">' +
     '<div class="info"><div class="name">' + d.warranty.name + '</div>' +
     '<div class="model">' + d.warranty.model + '</div></div></div>' +
     '<div class="warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';

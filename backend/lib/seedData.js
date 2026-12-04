@@ -1,15 +1,15 @@
-// 学号：24002120307 姓名：董文博
+﻿// 学号：24002120307 姓名：董文博
 // 时间：2026-11-28
 // 本文件由大模型 GLM 辅助生成
 // 业务实体种子数据：MySQL 与 JSON 两种存储模式共用，首次初始化时写入
 
 const SEED_PRODUCTS = [
-  { id: 1, name: '海尔1.5匹变频空调挂机 一级能效冷暖壁挂式', category: '空调', price: 2399, sold: '已售 2.3万', tag: '国家补贴', img: 'assets/ac.jpg', alt: '空调', bg: 'linear-gradient(135deg,#e3f2fd,#bbdefb)', desc: '新一级能效，变频速冷速热，AI 节能，支持小优语音控制，静音低至 18 分贝。', params: '能效等级：新一级｜匹数：1.5匹｜适用面积：16-20㎡' },
-  { id: 2, name: '海尔501升十字对开门冰箱 风冷无霜家用大容量', category: '冰箱', price: 3999, sold: '已售 8600', tag: '国家补贴', img: 'assets/fridge.jpg', alt: '冰箱', bg: 'linear-gradient(135deg,#e8f5e9,#c8e6c9)', desc: '501L 大容量分区，风冷无霜，干湿分储，T·ABT 杀菌净味。', params: '容积：501L｜门体：十字对开门｜能效：一级' },
-  { id: 3, name: '海尔10KG滚筒洗衣机 直驱变频全自动洗烘一体', category: '洗衣机', price: 2799, sold: '已售 1.5万', tag: '', img: 'assets/washer.jpg', alt: '洗衣机', bg: 'linear-gradient(135deg,#fff3e0,#ffe0b2)', desc: '直驱变频电机，10kg 大容量，洗烘一体，除菌螨程序。', params: '容量：10kg｜类型：滚筒洗烘一体｜能效：一级' },
-  { id: 4, name: '海尔65英寸4K超高清智慧屏 免遥控语音电视', category: '电视', price: 2599, sold: '已售 6700', tag: '', img: 'assets/tv.jpg', alt: '电视', bg: 'linear-gradient(135deg,#ede7f6,#d1c4e9)', desc: '65 英寸 4K 超高清，远场语音，海量 4K 片源，智能家居联动中枢。', params: '尺寸：65英寸｜分辨率：4K｜语音：远场语音' },
-  { id: 5, name: '海尔60升储水式电热水器 一级能效速热增容', category: '热水器', price: 1299, sold: '已售 9800', tag: '国家补贴', img: 'assets/heater.jpg', alt: '热水器', bg: 'linear-gradient(135deg,#ffebee,#ffcdd2)', desc: '60L 储水，速热增容 3.0，一级能效，安全防电墙。', params: '容积：60L｜能效：一级｜增容：3.0倍' },
-  { id: 6, name: '海尔扫地机器人扫拖一体 智能激光导航家用', category: '配件', price: 1899, sold: '已售 3200', tag: '', img: 'assets/robot.jpg', alt: '扫地机', bg: 'linear-gradient(135deg,#e0f2f1,#b2dfdb)', desc: '激光导航建图，扫拖一体，自动集尘，APP 远程控制。', params: '导航：LDS激光｜功能：扫拖一体｜集尘：自动' }
+  { id: 1, name: '海尔1.5匹变频空调挂机 一级能效冷暖壁挂式', category: '空调', price: 2399, sold: '已售 2.3万', tag: '国家补贴', img: 'images/ac.jpg', alt: '空调', bg: 'linear-gradient(135deg,#e3f2fd,#bbdefb)', desc: '新一级能效，变频速冷速热，AI 节能，支持小优语音控制，静音低至 18 分贝。', params: '能效等级：新一级｜匹数：1.5匹｜适用面积：16-20㎡' },
+  { id: 2, name: '海尔501升十字对开门冰箱 风冷无霜家用大容量', category: '冰箱', price: 3999, sold: '已售 8600', tag: '国家补贴', img: 'images/fridge.jpg', alt: '冰箱', bg: 'linear-gradient(135deg,#e8f5e9,#c8e6c9)', desc: '501L 大容量分区，风冷无霜，干湿分储，T·ABT 杀菌净味。', params: '容积：501L｜门体：十字对开门｜能效：一级' },
+  { id: 3, name: '海尔10KG滚筒洗衣机 直驱变频全自动洗烘一体', category: '洗衣机', price: 2799, sold: '已售 1.5万', tag: '', img: 'images/washer.jpg', alt: '洗衣机', bg: 'linear-gradient(135deg,#fff3e0,#ffe0b2)', desc: '直驱变频电机，10kg 大容量，洗烘一体，除菌螨程序。', params: '容量：10kg｜类型：滚筒洗烘一体｜能效：一级' },
+  { id: 4, name: '海尔65英寸4K超高清智慧屏 免遥控语音电视', category: '电视', price: 2599, sold: '已售 6700', tag: '', img: 'images/tv.jpg', alt: '电视', bg: 'linear-gradient(135deg,#ede7f6,#d1c4e9)', desc: '65 英寸 4K 超高清，远场语音，海量 4K 片源，智能家居联动中枢。', params: '尺寸：65英寸｜分辨率：4K｜语音：远场语音' },
+  { id: 5, name: '海尔60升储水式电热水器 一级能效速热增容', category: '热水器', price: 1299, sold: '已售 9800', tag: '国家补贴', img: 'images/heater.jpg', alt: '热水器', bg: 'linear-gradient(135deg,#ffebee,#ffcdd2)', desc: '60L 储水，速热增容 3.0，一级能效，安全防电墙。', params: '容积：60L｜能效：一级｜增容：3.0倍' },
+  { id: 6, name: '海尔扫地机器人扫拖一体 智能激光导航家用', category: '配件', price: 1899, sold: '已售 3200', tag: '', img: 'images/robot.jpg', alt: '扫地机', bg: 'linear-gradient(135deg,#e0f2f1,#b2dfdb)', desc: '激光导航建图，扫拖一体，自动集尘，APP 远程控制。', params: '导航：LDS激光｜功能：扫拖一体｜集尘：自动' }
 ];
 
 const SEED_DEVICES = [

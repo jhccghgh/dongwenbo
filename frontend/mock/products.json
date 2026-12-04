@@ -1,4 +1,4 @@
-{
+﻿{
   "code": 0,
   "message": "success",
   "data": {
@@ -14,7 +14,7 @@
         "price": 2399,
         "sold": "已售 2.3万",
         "tag": "国家补贴",
-        "img": "assets/ac.jpg",
+        "img": "images/ac.jpg",
         "alt": "空调",
         "bg": "linear-gradient(135deg,#e3f2fd,#bbdefb)"
       },
@@ -24,7 +24,7 @@
         "price": 3999,
         "sold": "已售 8600",
         "tag": "国家补贴",
-        "img": "assets/fridge.jpg",
+        "img": "images/fridge.jpg",
         "alt": "冰箱",
         "bg": "linear-gradient(135deg,#e8f5e9,#c8e6c9)"
       },
@@ -34,7 +34,7 @@
         "price": 2799,
         "sold": "已售 1.5万",
         "tag": "",
-        "img": "assets/washer.jpg",
+        "img": "images/washer.jpg",
         "alt": "洗衣机",
         "bg": "linear-gradient(135deg,#fff3e0,#ffe0b2)"
       },
@@ -44,7 +44,7 @@
         "price": 2599,
         "sold": "已售 6700",
         "tag": "",
-        "img": "assets/tv.jpg",
+        "img": "images/tv.jpg",
         "alt": "电视",
         "bg": "linear-gradient(135deg,#ede7f6,#d1c4e9)"
       },
@@ -54,7 +54,7 @@
         "price": 1299,
         "sold": "已售 9800",
         "tag": "国家补贴",
-        "img": "assets/heater.jpg",
+        "img": "images/heater.jpg",
         "alt": "热水器",
         "bg": "linear-gradient(135deg,#ffebee,#ffcdd2)"
       },
@@ -64,7 +64,7 @@
         "price": 1899,
         "sold": "已售 3200",
         "tag": "",
-        "img": "assets/robot.jpg",
+        "img": "images/robot.jpg",
         "alt": "扫地机",
         "bg": "linear-gradient(135deg,#e0f2f1,#b2dfdb)"
       }

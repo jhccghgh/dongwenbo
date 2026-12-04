@@ -1,4 +1,4 @@
-# 海尔智家 App 模仿网站 · LLM 应用设计
+﻿# 海尔智家 App 模仿网站 · LLM 应用设计
 
 > 高级网页设计 I · 综合设计性实验
 > 学号：24002120307　姓名：董文博
@@ -35,7 +35,7 @@ haier_app/
 │   ├── service.html / mall.html / mine.html / ...
 │   ├── css/                   # 公共与页面样式（ai.css 含对话/Markdown/抽屉样式）
 │   ├── js/ai-chat.js          # 小优前端逻辑（SSE、Markdown、会话、上传进度）
-│   ├── assets/ mock/ font_... # 本地资源与 mock 数据
+│   ├── images/ mock/ font_... # 本地资源与 mock 数据
 ├── backend/                   # 后端中间层
 │   ├── server.js              # 入口：跨域、日志、统一响应、静态托管
 │   ├── routes/
