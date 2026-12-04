@@ -274,3 +274,4 @@ INSERT INTO dwb_products (name, category, price, sold, tag, img, alt, bg, desc_t
 -- 经 POST /api/ai/kb/upload 入库，由后端自动生成 dwb_kb_documents/dwb_kb_chunks 记录
 -- （含 bge-m3 向量），数据由接口落库，不手工 INSERT。最终 kb_documents=8、kb_chunks=19。
 -- 2026-12-04 目录规范：frontend/assets 更名为 frontend/images，同步 UPDATE dwb_products SET img=REPLACE(img,'assets/','images/'); 上方 INSERT 中 img 路径已按新目录记录。
+| 2026-12-04 | 重建 haier_ai 库（Workbench/SQL 脚本）+ 修复 export-sql.js vector JSON 列导出丢 [] 括号 bug，SQL 经临时库导入验证可完整重建（8 表行数一致）。 | GLM-5.3-Flash | 24002120307-董文博.sql 重新导出（431KB）；KB 文档经 API 重传重建 19 片段向量 |

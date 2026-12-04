@@ -41,6 +41,10 @@ async function main() {
             if (v === null || v === undefined) return 'NULL';
             if (typeof v === 'number') return String(v);
             if (v instanceof Date) return `'${v.toISOString().slice(0, 19).replace('T', ' ')}'`;
+            // JSON 列被 mysql2 解析为数组/对象，导出时需重新序列化（保留 [] 与 {}）
+            if (Array.isArray(v) || (v && typeof v === 'object')) {
+              return `'${JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+            }
             return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
           });
           out += `INSERT INTO ${table} (${cols.join(', ')}) VALUES (${values.join(', ')});\n`;
