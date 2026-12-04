@@ -8,105 +8,105 @@
 <link rel="stylesheet" href="css/common.css">
 <script src="js/device-data.js"></script>
 <style>
-.page-dev {
+.dwb_page-dev {
   background: linear-gradient(180deg, #c8dcf0 0%, #a8c8e4 40%, #e8eef5 100%);
   min-height: 100vh;
   padding-bottom: 40px;
 }
-.dev-top {
+.dwb_dev-top {
   display:flex; align-items:center; justify-content:space-between;
   padding:14px 20px; color:#1a1a1a;
 }
-.dev-top a { color:#1a1a1a; text-decoration:none; font-size:24px; }
-.dev-top .dname { font-size:18px; font-weight:600; }
-.dev-top .dmenu { font-size:22px; color:#1a1a1a; text-decoration:none; }
+.dwb_dev-top a { color:#1a1a1a; text-decoration:none; font-size:24px; }
+.dwb_dev-top .dwb_dname { font-size:18px; font-weight:600; }
+.dwb_dev-top .dwb_dmenu { font-size:22px; color:#1a1a1a; text-decoration:none; }
 
-.big-temp { text-align:center; padding:20px 0 10px; }
-.big-temp .num { font-size:80px; font-weight:200; color:#1a1a1a; line-height:1; }
-.big-temp .num .unit { font-size:32px; vertical-align:super; font-weight:300; }
-.big-temp .label { color:#666; font-size:14px; margin-top:8px; }
-.big-temp.off { opacity:.35; }
+.dwb_big-temp { text-align:center; padding:20px 0 10px; }
+.dwb_big-temp .dwb_num { font-size:80px; font-weight:200; color:#1a1a1a; line-height:1; }
+.dwb_big-temp .dwb_num .dwb_unit { font-size:32px; vertical-align:super; font-weight:300; }
+.dwb_big-temp .dwb_label { color:#666; font-size:14px; margin-top:8px; }
+.dwb_big-temp.off { opacity:.35; }
 
-.big-icon { text-align:center; padding:30px 0 10px; }
-.big-icon .big { font-size:100px; line-height:1; }
-.big-icon .st { color:#666; font-size:15px; margin-top:14px; }
-.big-icon.off { opacity:.35; }
+.dwb_big-icon { text-align:center; padding:30px 0 10px; }
+.dwb_big-icon .dwb_big { font-size:100px; line-height:1; }
+.dwb_big-icon .dwb_st { color:#666; font-size:15px; margin-top:14px; }
+.dwb_big-icon.off { opacity:.35; }
 
-.ctl-card {
+.dwb_ctl-card {
   background:#fff; border-radius:20px; margin:14px 16px; padding:20px 18px;
   box-shadow:0 2px 10px rgba(0,0,0,.04);
 }
-.ctl-title { font-size:16px; font-weight:600; margin-bottom:16px; }
-.ctl-title .hint { color:#2979ff; font-size:13px; font-weight:400; margin-left:8px; }
+.dwb_ctl-title { font-size:16px; font-weight:600; margin-bottom:16px; }
+.dwb_ctl-title .dwb_hint { color:#2979ff; font-size:13px; font-weight:400; margin-left:8px; }
 
-.temp-row { display:flex; align-items:center; gap:14px; }
-.temp-btn {
+.dwb_temp-row { display:flex; align-items:center; gap:14px; }
+.dwb_temp-btn {
   width:44px; height:44px; border-radius:50%; background:#f0f4f8;
   display:flex; align-items:center; justify-content:center;
   font-size:24px; color:#333; cursor:pointer; flex-shrink:0; user-select:none;
 }
-.temp-btn:active { background:#d8e4f0; }
-.temp-slider {
+.dwb_temp-btn:active { background:#d8e4f0; }
+.dwb_temp-slider {
   flex:1; height:36px; border-radius:18px;
   background:linear-gradient(90deg,#2979ff,#a8d8ff,#fff5d0,#ffb347);
   position:relative;
 }
-.temp-knob {
+.dwb_temp-knob {
   position:absolute; top:50%; transform:translate(-50%,-50%);
   width:36px; height:36px; border-radius:50%; background:#fff;
   box-shadow:0 2px 8px rgba(0,0,0,.2);
   cursor:grab; touch-action:none;
 }
-.temp-knob:active { cursor:grabbing; transform:translate(-50%,-50%) scale(1.1); }
+.dwb_temp-knob:active { cursor:grabbing; transform:translate(-50%,-50%) scale(1.1); }
 
-.wind-slider { height:24px; border-radius:12px; background:#e8eef5; position:relative; }
-.wind-slider .progress {
+.dwb_wind-slider { height:24px; border-radius:12px; background:#e8eef5; position:relative; }
+.dwb_wind-slider .dwb_progress {
   position:absolute; left:0; top:0; bottom:0;
   background:#2979ff; border-radius:12px;
 }
-.wind-knob {
+.dwb_wind-knob {
   position:absolute; top:50%; transform:translate(-50%,-50%);
   width:32px; height:32px; border-radius:50%; background:#fff;
   box-shadow:0 2px 8px rgba(0,0,0,.2);
   cursor:grab; touch-action:none; z-index:2;
 }
-.wind-knob:active { cursor:grabbing; transform:translate(-50%,-50%) scale(1.1); }
-.wind-labels { display:flex; justify-content:space-between; margin-top:10px; color:#999; font-size:12px; }
+.dwb_wind-knob:active { cursor:grabbing; transform:translate(-50%,-50%) scale(1.1); }
+.dwb_wind-labels { display:flex; justify-content:space-between; margin-top:10px; color:#999; font-size:12px; }
 
-.fn-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 8px; }
-.fn-item { text-align:center; cursor:pointer; }
-.fn-circle {
+.dwb_fn-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 8px; }
+.dwb_fn-item { text-align:center; cursor:pointer; }
+.dwb_fn-circle {
   width:56px; height:56px; border-radius:50%; margin:0 auto;
   display:flex; align-items:center; justify-content:center;
   font-size:24px; background:#f0f4f8; color:#aaa; transition:.2s;
 }
-.fn-item.on .fn-circle { background:#2979ff; color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.35); }
-.fn-item .fn-label { font-size:12px; color:#666; margin-top:6px; }
-.fn-item.on .fn-label { color:#2979ff; }
+.dwb_fn-item.on .dwb_fn-circle { background:#2979ff; color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.35); }
+.dwb_fn-item .dwb_fn-label { font-size:12px; color:#666; margin-top:6px; }
+.dwb_fn-item.on .dwb_fn-label { color:#2979ff; }
 
-.bottom-bar {
+.dwb_bottom-bar {
   background:#fff; border-radius:24px; margin:16px; padding:16px;
   display:flex; justify-content:space-around; align-items:center;
   box-shadow:0 2px 10px rgba(0,0,0,.06);
 }
-.bb-item { text-align:center; cursor:pointer; }
-.bb-circle {
+.dwb_bb-item { text-align:center; cursor:pointer; }
+.dwb_bb-circle {
   width:64px; height:64px; border-radius:50%;
   background:#f0f4f8; color:#666; font-size:26px;
   display:flex; align-items:center; justify-content:center; margin:0 auto;
 }
-.bb-item.on .bb-circle { background:#2979ff; color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.35); }
-.bb-item .bb-label { font-size:12px; color:#666; margin-top:6px; }
-.edit-link { color:#999; font-size:13px; cursor:pointer; }
+.dwb_bb-item.on .dwb_bb-circle { background:#2979ff; color:#fff; box-shadow:0 4px 12px rgba(41,121,255,.35); }
+.dwb_bb-item .dwb_bb-label { font-size:12px; color:#666; margin-top:6px; }
+.dwb_edit-link { color:#999; font-size:13px; cursor:pointer; }
 </style>
 </head>
 <body>
-<div class="phone" id="dongwenbo-app">
-  <div class="page-body page-dev" id="dongwenbo-main"> style="padding-bottom:20px">
-    <div class="dev-top">
+<div class="dwb_phone" id="dongwenbo-app">
+  <div class="dwb_page-body dwb_page-dev" id="dongwenbo-main"> style="padding-bottom:20px">
+    <div class="dwb_dev-top">
       <a href="index.html">‹</a>
-      <div class="dname" id="dName">设备</div>
-      <a href="#" class="dmenu" id="editBtn">⋯</a>
+      <div class="dwb_dname" id="dName">设备</div>
+      <a href="#" class="dwb_dmenu" id="editBtn">⋯</a>
     </div>
 
     <!-- 顶部大显示区（ac 显示温度，其他显示图标） -->
@@ -116,18 +116,18 @@
     <div id="ctlArea"></div>
 
     <!-- 底部电源栏 -->
-    <div class="bottom-bar">
-      <div class="bb-item" id="powerBtn" onclick="togglePower()">
-        <div class="bb-circle">⏻</div>
-        <div class="bb-label" id="powerLabel">已关机</div>
+    <div class="dwb_bottom-bar">
+      <div class="dwb_bb-item" id="powerBtn" onclick="dwb_togglePower()">
+        <div class="dwb_bb-circle">⏻</div>
+        <div class="dwb_bb-label" id="powerLabel">已关机</div>
       </div>
-      <div class="bb-item" onclick="alert('定时功能')">
-        <div class="bb-circle">⏰</div>
-        <div class="bb-label">定时</div>
+      <div class="dwb_bb-item" onclick="alert('定时功能')">
+        <div class="dwb_bb-circle">⏰</div>
+        <div class="dwb_bb-label">定时</div>
       </div>
-      <div class="bb-item on" onclick="cycleMode()">
-        <div class="bb-circle" style="font-size:18px" id="modeCircle">❄️</div>
-        <div class="bb-label" id="modeLabel">模式|制冷</div>
+      <div class="dwb_bb-item on" onclick="dwb_cycleMode()">
+        <div class="dwb_bb-circle" style="font-size:18px" id="modeCircle">❄️</div>
+        <div class="dwb_bb-label" id="modeLabel">模式|制冷</div>
       </div>
     </div>
   </div>
@@ -154,63 +154,63 @@ const FN_DEFS = [
   { key:'heat',      icon:'♨️', label:'辅热' },
 ];
 
-function renderHero() {
+function dwb_renderHero() {
   const hero = document.getElementById('heroArea');
   if (dev.type === 'ac') {
     hero.innerHTML = `
-      <div class="big-temp ${dev.power ? '' : 'off'}" id="bigTemp">
-        <div class="num"><span id="tempNum">${dev.temp.toFixed(1)}</span><span class="unit">°C</span></div>
-        <div class="label">室内温度</div>
+      <div class="dwb_big-temp ${dev.power ? '' : 'off'}" id="bigTemp">
+        <div class="dwb_num"><span id="tempNum">${dev.temp.toFixed(1)}</span><span class="dwb_unit">°C</span></div>
+        <div class="dwb_label">室内温度</div>
       </div>`;
   } else {
     hero.innerHTML = `
-      <div class="big-icon ${dev.power ? '' : 'off'}" id="bigTemp">
-        <div class="big">${TYPE_ICON[dev.type] || '📦'}</div>
-        <div class="st">${dev.power ? '运行中' : '已关机'}</div>
+      <div class="dwb_big-icon ${dev.power ? '' : 'off'}" id="bigTemp">
+        <div class="dwb_big">${TYPE_ICON[dev.type] || '📦'}</div>
+        <div class="dwb_st">${dev.power ? '运行中' : '已关机'}</div>
       </div>`;
   }
 }
 
-function renderCtl() {
+function dwb_renderCtl() {
   const ctl = document.getElementById('ctlArea');
   if (dev.type === 'ac') {
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">温度设置 <span style="color:#bbb">?</span> <span class="hint" id="tempHint"></span></div>
-        <div class="temp-row">
-          <div class="temp-btn" onclick="changeTemp(-1)">−</div>
-          <div class="temp-slider"><div class="temp-knob" id="tempKnob"></div></div>
-          <div class="temp-btn" onclick="changeTemp(1)">+</div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">温度设置 <span style="color:#bbb">?</span> <span class="dwb_hint" id="tempHint"></span></div>
+        <div class="dwb_temp-row">
+          <div class="dwb_temp-btn" onclick="dwb_changeTemp(-1)">−</div>
+          <div class="dwb_temp-slider"><div class="dwb_temp-knob" id="tempKnob"></div></div>
+          <div class="dwb_temp-btn" onclick="dwb_changeTemp(1)">+</div>
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">模式 <span class="hint" id="modeHint"></span></div>
-        <div class="fn-grid" id="modeGrid">
-          <div class="fn-item" data-m="cool" onclick="setMode('cool')"><div class="fn-circle">❄️</div><div class="fn-label">制冷</div></div>
-          <div class="fn-item" data-m="heat" onclick="setMode('heat')"><div class="fn-circle">🔥</div><div class="fn-label">制热</div></div>
-          <div class="fn-item" data-m="wind" onclick="setMode('wind')"><div class="fn-circle">💨</div><div class="fn-label">送风</div></div>
-          <div class="fn-item" data-m="dry" onclick="setMode('dry')"><div class="fn-circle">💧</div><div class="fn-label">除湿</div></div>
-          <div class="fn-item" data-m="auto" onclick="setMode('auto')"><div class="fn-circle">🤖</div><div class="fn-label">自动</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">模式 <span class="dwb_hint" id="modeHint"></span></div>
+        <div class="dwb_fn-grid" id="modeGrid">
+          <div class="dwb_fn-item" data-m="cool" onclick="dwb_setMode('cool')"><div class="dwb_fn-circle">❄️</div><div class="dwb_fn-label">制冷</div></div>
+          <div class="dwb_fn-item" data-m="heat" onclick="dwb_setMode('heat')"><div class="dwb_fn-circle">🔥</div><div class="dwb_fn-label">制热</div></div>
+          <div class="dwb_fn-item" data-m="wind" onclick="dwb_setMode('wind')"><div class="dwb_fn-circle">💨</div><div class="dwb_fn-label">送风</div></div>
+          <div class="dwb_fn-item" data-m="dry" onclick="dwb_setMode('dry')"><div class="dwb_fn-circle">💧</div><div class="dwb_fn-label">除湿</div></div>
+          <div class="dwb_fn-item" data-m="auto" onclick="dwb_setMode('auto')"><div class="dwb_fn-circle">🤖</div><div class="dwb_fn-label">自动</div></div>
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">风速 <span class="hint" id="windHint"></span></div>
-        <div class="wind-slider"><div class="progress" id="windProgress"></div><div class="wind-knob" id="windKnob"></div></div>
-        <div class="wind-labels" id="windLabels" style="cursor:pointer">
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">风速 <span class="dwb_hint" id="windHint"></span></div>
+        <div class="dwb_wind-slider"><div class="dwb_progress" id="windProgress"></div><div class="dwb_wind-knob" id="windKnob"></div></div>
+        <div class="dwb_wind-labels" id="windLabels" style="cursor:pointer">
           <span data-w="auto">自动</span><span data-w="low">低</span><span data-w="mid">中</span><span data-w="high">高</span>
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">常用功能 <span class="edit-link" style="float:right" onclick="location.href='add_device.html?id=${dev.id}'">编辑 ›</span></div>
-        <div class="fn-grid" id="fnGrid"></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">常用功能 <span class="dwb_edit-link" style="float:right" onclick="location.href='add_device.html?id=${dev.id}'">编辑 ›</span></div>
+        <div class="dwb_fn-grid" id="fnGrid"></div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">智慧功能 <span class="edit-link" style="float:right">更多 ›</span></div>
-        <div class="fn-grid">
-          <div class="fn-item on"><div class="fn-circle">🌿</div><div class="fn-label">智慧节能</div></div>
-          <div class="fn-item"><div class="fn-circle">🌙</div><div class="fn-label">睡眠曲线</div></div>
-          <div class="fn-item"><div class="fn-circle">⚡</div><div class="fn-label">用电记录</div></div>
-          <div class="fn-item"><div class="fn-circle">⭐</div><div class="fn-label">喜好模式</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">智慧功能 <span class="dwb_edit-link" style="float:right">更多 ›</span></div>
+        <div class="dwb_fn-grid">
+          <div class="dwb_fn-item on"><div class="dwb_fn-circle">🌿</div><div class="dwb_fn-label">智慧节能</div></div>
+          <div class="dwb_fn-item"><div class="dwb_fn-circle">🌙</div><div class="dwb_fn-label">睡眠曲线</div></div>
+          <div class="dwb_fn-item"><div class="dwb_fn-circle">⚡</div><div class="dwb_fn-label">用电记录</div></div>
+          <div class="dwb_fn-item"><div class="dwb_fn-circle">⭐</div><div class="dwb_fn-label">喜好模式</div></div>
         </div>
       </div>`;
     // 温度滑块
@@ -225,11 +225,11 @@ function renderCtl() {
     document.getElementById('windHint').textContent = WIND_LABEL[dev.wind];
     // 风速标签可点
     document.querySelectorAll('#windLabels span').forEach(s => {
-      s.onclick = () => setWind(s.dataset.w);
+      s.onclick = () => dwb_setWind(s.dataset.w);
     });
     // 模式高亮
     const mode = dev.mode || 'cool';
-    document.querySelectorAll('#modeGrid .fn-item').forEach(it => {
+    document.querySelectorAll('#modeGrid .dwb_fn-item').forEach(it => {
       it.classList.toggle('on', it.dataset.m === mode);
     });
     document.getElementById('modeHint').textContent = MODE_LABEL[mode];
@@ -239,27 +239,27 @@ function renderCtl() {
       const on = !!dev[fn.key];
       const el = document.createElement('div');
       el.className = 'fn-item' + (on ? ' on' : '');
-      el.innerHTML = `<div class="fn-circle">${fn.icon}</div><div class="fn-label">${fn.label}</div>`;
-      el.onclick = () => { dev[fn.key] = !dev[fn.key]; persist(); render(); };
+      el.innerHTML = `<div class="dwb_fn-circle">${fn.icon}</div><div class="dwb_fn-label">${fn.label}</div>`;
+      el.onclick = () => { dev[fn.key] = !dev[fn.key]; dwb_persist(); dwb_render(); };
       grid.appendChild(el);
     });
     // 绑定滑块拖动
-    initTempDrag();
-    initWindDrag();
+    dwb_initTempDrag();
+    dwb_initWindDrag();
   } else if (dev.type === 'tv') {
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">音量 <span class="hint" id="volHint">${dev.vol || 10}</span></div>
-        <div class="wind-slider" id="volSlider"><div class="progress" id="volProgress"></div><div class="wind-knob" id="volKnob"></div></div>
-        <div class="wind-labels"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">音量 <span class="dwb_hint" id="volHint">${dev.vol || 10}</span></div>
+        <div class="dwb_wind-slider" id="volSlider"><div class="dwb_progress" id="volProgress"></div><div class="dwb_wind-knob" id="volKnob"></div></div>
+        <div class="dwb_wind-labels"><span>0</span><span>10</span><span>20</span><span>30</span></div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">常用功能</div>
-        <div class="fn-grid">
-          <div class="fn-item ${(dev.mute)?'on':''}" onclick="toggleKey('mute')"><div class="fn-circle">🔇</div><div class="fn-label">静音</div></div>
-          <div class="fn-item ${(dev.hdmi)?'on':''}" onclick="toggleKey('hdmi')"><div class="fn-circle">📡</div><div class="fn-label">信号源</div></div>
-          <div class="fn-item ${(dev.game)?'on':''}" onclick="toggleKey('game')"><div class="fn-circle">🎮</div><div class="fn-label">游戏模式</div></div>
-          <div class="fn-item ${(dev.wifi)?'on':''}" onclick="toggleKey('wifi')"><div class="fn-circle">📶</div><div class="fn-label">Wi-Fi</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">常用功能</div>
+        <div class="dwb_fn-grid">
+          <div class="dwb_fn-item ${(dev.mute)?'on':''}" onclick="dwb_toggleKey('mute')"><div class="dwb_fn-circle">🔇</div><div class="dwb_fn-label">静音</div></div>
+          <div class="dwb_fn-item ${(dev.hdmi)?'on':''}" onclick="dwb_toggleKey('hdmi')"><div class="dwb_fn-circle">📡</div><div class="dwb_fn-label">信号源</div></div>
+          <div class="dwb_fn-item ${(dev.game)?'on':''}" onclick="dwb_toggleKey('game')"><div class="dwb_fn-circle">🎮</div><div class="dwb_fn-label">游戏模式</div></div>
+          <div class="dwb_fn-item ${(dev.wifi)?'on':''}" onclick="dwb_toggleKey('wifi')"><div class="dwb_fn-circle">📶</div><div class="dwb_fn-label">Wi-Fi</div></div>
         </div>
       </div>`;
     // 音量进度
@@ -268,38 +268,38 @@ function renderCtl() {
     document.getElementById('volKnob').style.left = volPct + '%';
     document.getElementById('volProgress').style.width = volPct + '%';
     document.getElementById('volHint').textContent = vol;
-    initVolDrag();
+    dwb_initVolDrag();
     document.getElementById('volKnob').style.left = ((dev.vol||10)/30*92+4) + '%';
   } else if (dev.type === 'fridge') {
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">冷藏温度 <span class="hint">${dev.temp || 4}°C</span></div>
-        <div class="temp-row">
-          <div class="temp-btn" onclick="changeFridge(-1)">−</div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">冷藏温度 <span class="dwb_hint">${dev.temp || 4}°C</span></div>
+        <div class="dwb_temp-row">
+          <div class="dwb_temp-btn" onclick="dwb_changeFridge(-1)">−</div>
           <div style="flex:1;text-align:center;color:#2979ff;font-size:28px;font-weight:300">${dev.temp || 4}°C</div>
-          <div class="temp-btn" onclick="changeFridge(1)">+</div>
+          <div class="dwb_temp-btn" onclick="dwb_changeFridge(1)">+</div>
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">常用功能</div>
-        <div class="fn-grid">
-          <div class="fn-item ${(dev.fresh)?'on':''}" onclick="toggleKey('fresh')"><div class="fn-circle">🥬</div><div class="fn-label">保鲜</div></div>
-          <div class="fn-item ${(dev.fast)?'on':''}" onclick="toggleKey('fast')"><div class="fn-circle">⚡</div><div class="fn-label">速冷</div></div>
-          <div class="fn-item ${(dev.eco)?'on':''}" onclick="toggleKey('eco')"><div class="fn-circle">🌿</div><div class="fn-label">节能</div></div>
-          <div class="fn-item ${(dev.lock)?'on':''}" onclick="toggleKey('lock')"><div class="fn-circle">🔒</div><div class="fn-label">童锁</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">常用功能</div>
+        <div class="dwb_fn-grid">
+          <div class="dwb_fn-item ${(dev.fresh)?'on':''}" onclick="dwb_toggleKey('fresh')"><div class="dwb_fn-circle">🥬</div><div class="dwb_fn-label">保鲜</div></div>
+          <div class="dwb_fn-item ${(dev.fast)?'on':''}" onclick="dwb_toggleKey('fast')"><div class="dwb_fn-circle">⚡</div><div class="dwb_fn-label">速冷</div></div>
+          <div class="dwb_fn-item ${(dev.eco)?'on':''}" onclick="dwb_toggleKey('eco')"><div class="dwb_fn-circle">🌿</div><div class="dwb_fn-label">节能</div></div>
+          <div class="dwb_fn-item ${(dev.lock)?'on':''}" onclick="dwb_toggleKey('lock')"><div class="dwb_fn-circle">🔒</div><div class="dwb_fn-label">童锁</div></div>
         </div>
       </div>`;
   } else if (dev.type === 'washer') {
     const programs = ['标准','快洗','大件','羊毛','脱水','桶自洁'];
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">洗涤程序 <span class="hint">${dev.prog || '标准'}</span></div>
-        <div class="fn-grid" id="progGrid">
-          ${programs.map(p => `<div class="fn-item ${(dev.prog===p)?'on':''}" onclick="setProg('${p}')"><div class="fn-circle">${p[0]}</div><div class="fn-label">${p}</div></div>`).join('')}
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">洗涤程序 <span class="dwb_hint">${dev.prog || '标准'}</span></div>
+        <div class="dwb_fn-grid" id="progGrid">
+          ${programs.map(p => `<div class="dwb_fn-item ${(dev.prog===p)?'on':''}" onclick="dwb_setProg('${p}')"><div class="dwb_fn-circle">${p[0]}</div><div class="dwb_fn-label">${p}</div></div>`).join('')}
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">运行状态</div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">运行状态</div>
         <div style="display:flex;justify-content:space-around;text-align:center">
           <div><div style="font-size:24px">⏱</div><div style="font-size:12px;color:#999;margin-top:4px">剩余 ${dev.leftTime || 30} 分钟</div></div>
           <div><div style="font-size:24px">🌡</div><div style="font-size:12px;color:#999;margin-top:4px">水温 ${dev.waterT || 40}°C</div></div>
@@ -308,38 +308,38 @@ function renderCtl() {
       </div>`;
   } else if (dev.type === 'water') {
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">热水温度 <span class="hint">${dev.temp || 50}°C</span></div>
-        <div class="temp-row">
-          <div class="temp-btn" onclick="changeWater(-5)">−</div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">热水温度 <span class="dwb_hint">${dev.temp || 50}°C</span></div>
+        <div class="dwb_temp-row">
+          <div class="dwb_temp-btn" onclick="dwb_changeWater(-5)">−</div>
           <div style="flex:1;text-align:center;color:#ff6b35;font-size:28px;font-weight:300">${dev.temp || 50}°C</div>
-          <div class="temp-btn" onclick="changeWater(5)">+</div>
+          <div class="dwb_temp-btn" onclick="dwb_changeWater(5)">+</div>
         </div>
       </div>
-      <div class="ctl-card">
-        <div class="ctl-title">常用功能</div>
-        <div class="fn-grid">
-          <div class="fn-item ${(dev.eco)?'on':''}" onclick="toggleKey('eco')"><div class="fn-circle">🌿</div><div class="fn-label">节能</div></div>
-          <div class="fn-item ${(dev.boost)?'on':''}" onclick="toggleKey('boost')"><div class="fn-circle">⚡</div><div class="fn-label">速热</div></div>
-          <div class="fn-item ${(dev.week)?'on':''}" onclick="toggleKey('week')"><div class="fn-circle">📅</div><div class="fn-label">预约</div></div>
-          <div class="fn-item ${(dev.lock)?'on':''}" onclick="toggleKey('lock')"><div class="fn-circle">🔒</div><div class="fn-label">童锁</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">常用功能</div>
+        <div class="dwb_fn-grid">
+          <div class="dwb_fn-item ${(dev.eco)?'on':''}" onclick="dwb_toggleKey('eco')"><div class="dwb_fn-circle">🌿</div><div class="dwb_fn-label">节能</div></div>
+          <div class="dwb_fn-item ${(dev.boost)?'on':''}" onclick="dwb_toggleKey('boost')"><div class="dwb_fn-circle">⚡</div><div class="dwb_fn-label">速热</div></div>
+          <div class="dwb_fn-item ${(dev.week)?'on':''}" onclick="dwb_toggleKey('week')"><div class="dwb_fn-circle">📅</div><div class="dwb_fn-label">预约</div></div>
+          <div class="dwb_fn-item ${(dev.lock)?'on':''}" onclick="dwb_toggleKey('lock')"><div class="dwb_fn-circle">🔒</div><div class="dwb_fn-label">童锁</div></div>
         </div>
       </div>`;
   } else { // remote
     ctl.innerHTML = `
-      <div class="ctl-card">
-        <div class="ctl-title">遥控按键</div>
-        <div class="fn-grid">
-          <div class="fn-item on" onclick="alert('已发送电源键')"><div class="fn-circle">⏻</div><div class="fn-label">电源</div></div>
-          <div class="fn-item" onclick="alert('音量+')"><div class="fn-circle">➕</div><div class="fn-label">音量+</div></div>
-          <div class="fn-item" onclick="alert('音量-')"><div class="fn-circle">➖</div><div class="fn-label">音量-</div></div>
-          <div class="fn-item" onclick="alert('频道+')"><div class="fn-circle">📺</div><div class="fn-label">频道+</div></div>
+      <div class="dwb_ctl-card">
+        <div class="dwb_ctl-title">遥控按键</div>
+        <div class="dwb_fn-grid">
+          <div class="dwb_fn-item on" onclick="alert('已发送电源键')"><div class="dwb_fn-circle">⏻</div><div class="dwb_fn-label">电源</div></div>
+          <div class="dwb_fn-item" onclick="alert('音量+')"><div class="dwb_fn-circle">➕</div><div class="dwb_fn-label">音量+</div></div>
+          <div class="dwb_fn-item" onclick="alert('音量-')"><div class="dwb_fn-circle">➖</div><div class="dwb_fn-label">音量-</div></div>
+          <div class="dwb_fn-item" onclick="alert('频道+')"><div class="dwb_fn-circle">📺</div><div class="dwb_fn-label">频道+</div></div>
         </div>
       </div>`;
   }
 }
 
-function render() {
+function dwb_render() {
   document.getElementById('dName').textContent = dev.name;
   document.title = dev.name + ' - 海尔智家';
   document.getElementById('editBtn').href = 'add_device.html?id=' + dev.id;
@@ -353,36 +353,36 @@ function render() {
     document.getElementById('modeCircle').textContent = MODE_ICON[m];
     document.getElementById('modeLabel').textContent = '模式|' + MODE_LABEL[m];
   }
-  renderHero();
-  renderCtl();
+  dwb_renderHero();
+  dwb_renderCtl();
 }
 
-function persist() { DeviceDB.update(dev.id, dev); }
-function togglePower() { dev.power = !dev.power; persist(); render(); }
-function toggleKey(k) { dev[k] = !dev[k]; persist(); render(); }
-function changeTemp(d) {
+function dwb_persist() { DeviceDB.dwb_update(dev.id, dev); }
+function dwb_togglePower() { dev.power = !dev.power; dwb_persist(); dwb_render(); }
+function dwb_toggleKey(k) { dev[k] = !dev[k]; dwb_persist(); dwb_render(); }
+function dwb_changeTemp(d) {
   if (!dev.power) { alert('请先开机'); return; }
   dev.temp = Math.min(30, Math.max(16, +(dev.temp + d).toFixed(1)));
-  persist(); render();
+  dwb_persist(); dwb_render();
 }
-function changeFridge(d) {
+function dwb_changeFridge(d) {
   dev.temp = Math.min(8, Math.max(2, dev.temp + d));
-  persist(); render();
+  dwb_persist(); dwb_render();
 }
-function changeWater(d) {
+function dwb_changeWater(d) {
   if (!dev.power) { alert('请先开机'); return; }
   dev.temp = Math.min(75, Math.max(35, dev.temp + d));
-  persist(); render();
+  dwb_persist(); dwb_render();
 }
-function setProg(p) { dev.prog = p; persist(); render(); }
+function dwb_setProg(p) { dev.prog = p; dwb_persist(); dwb_render(); }
 
 // 温度滑块拖动
-function initTempDrag() {
-  const slider = document.querySelector('.temp-slider');
+function dwb_initTempDrag() {
+  const slider = document.querySelector('.dwb_temp-slider');
   const knob = document.getElementById('tempKnob');
   if (!slider || !knob) return;
   const MIN = 16, MAX = 30;
-  function update(clientX) {
+  function dwb_update(clientX) {
     const r = slider.getBoundingClientRect();
     let pct = (clientX - r.left) / r.width;
     pct = Math.max(0, Math.min(1, pct));
@@ -395,29 +395,29 @@ function initTempDrag() {
     document.getElementById('tempHint').textContent = dev.power ? '温度' + snapped.toFixed(1) + '°C' : '已关机';
   }
   let dragging = false;
-  function start(e) {
+  function dwb_start(e) {
     if (!dev.power) { alert('请先开机'); return; }
     dragging = true; e.preventDefault();
-    move(e);
+    dwb_move(e);
   }
-  function move(e) {
+  function dwb_move(e) {
     if (!dragging) return;
     const x = e.touches ? e.touches[0].clientX : e.clientX;
-    update(x);
+    dwb_update(x);
   }
-  function end() { if (dragging) { dragging = false; persist(); } }
-  knob.addEventListener('pointerdown', start);
-  slider.addEventListener('pointerdown', (e) => { start(e); move(e); });
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', end);
+  function dwb_end() { if (dragging) { dragging = false; dwb_persist(); } }
+  knob.addEventListener('pointerdown', dwb_start);
+  slider.addEventListener('pointerdown', (e) => { dwb_start(e); dwb_move(e); });
+  window.addEventListener('pointermove', dwb_move);
+  window.addEventListener('pointerup', dwb_end);
 }
 
 // 电视音量拖动
-function initVolDrag() {
+function dwb_initVolDrag() {
   const slider = document.getElementById('volSlider');
   const knob = document.getElementById('volKnob');
   if (!slider || !knob) return;
-  function update(clientX) {
+  function dwb_update(clientX) {
     const r = slider.getBoundingClientRect();
     let pct = (clientX - r.left) / r.width;
     pct = Math.max(0, Math.min(1, pct));
@@ -428,28 +428,28 @@ function initVolDrag() {
     document.getElementById('volHint').textContent = vol;
   }
   let dragging = false;
-  function start(e) {
+  function dwb_start(e) {
     if (!dev.power) { alert('请先开机'); return; }
-    dragging = true; e.preventDefault(); move(e);
+    dragging = true; e.preventDefault(); dwb_move(e);
   }
-  function move(e) {
+  function dwb_move(e) {
     if (!dragging) return;
     const x = e.touches ? e.touches[0].clientX : e.clientX;
-    update(x);
+    dwb_update(x);
   }
-  function end() { if (dragging) { dragging = false; persist(); } }
-  knob.addEventListener('pointerdown', start);
-  slider.addEventListener('pointerdown', (e) => { start(e); move(e); });
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', end);
+  function dwb_end() { if (dragging) { dragging = false; dwb_persist(); } }
+  knob.addEventListener('pointerdown', dwb_start);
+  slider.addEventListener('pointerdown', (e) => { dwb_start(e); dwb_move(e); });
+  window.addEventListener('pointermove', dwb_move);
+  window.addEventListener('pointerup', dwb_end);
 }
 
 // 风速滑块拖动
-function initWindDrag() {  const slider = document.querySelector('.wind-slider');
+function dwb_initWindDrag() {  const slider = document.querySelector('.dwb_wind-slider');
   const knob = document.getElementById('windKnob');
   if (!slider || !knob) return;
   const WINDS = ['auto','low','mid','high'];
-  function update(clientX) {
+  function dwb_update(clientX) {
     const r = slider.getBoundingClientRect();
     let pct = (clientX - r.left) / r.width;
     pct = Math.max(0, Math.min(1, pct));
@@ -461,39 +461,39 @@ function initWindDrag() {  const slider = document.querySelector('.wind-slider')
     document.getElementById('windHint').textContent = WIND_LABEL[WINDS[idx]];
   }
   let dragging = false;
-  function start(e) {
+  function dwb_start(e) {
     if (!dev.power) { alert('请先开机'); return; }
     dragging = true; e.preventDefault();
-    move(e);
+    dwb_move(e);
   }
-  function move(e) {
+  function dwb_move(e) {
     if (!dragging) return;
     const x = e.touches ? e.touches[0].clientX : e.clientX;
-    update(x);
+    dwb_update(x);
   }
-  function end() { if (dragging) { dragging = false; persist(); render(); } }
-  knob.addEventListener('pointerdown', start);
-  slider.addEventListener('pointerdown', (e) => { start(e); move(e); });
-  window.addEventListener('pointermove', move);
-  window.addEventListener('pointerup', end);
+  function dwb_end() { if (dragging) { dragging = false; dwb_persist(); dwb_render(); } }
+  knob.addEventListener('pointerdown', dwb_start);
+  slider.addEventListener('pointerdown', (e) => { dwb_start(e); dwb_move(e); });
+  window.addEventListener('pointermove', dwb_move);
+  window.addEventListener('pointerup', dwb_end);
 }
-function setWind(w) {
+function dwb_setWind(w) {
   if (!dev.power) { alert('请先开机'); return; }
-  dev.wind = w; persist(); render();
+  dev.wind = w; dwb_persist(); dwb_render();
 }
-function setMode(m) {
+function dwb_setMode(m) {
   if (!dev.power) { alert('请先开机'); return; }
-  dev.mode = m; persist(); render();
+  dev.mode = m; dwb_persist(); dwb_render();
 }
-function cycleMode() {
+function dwb_cycleMode() {
   if (!dev.power) { alert('请先开机'); return; }
   const order = ['cool','heat','wind','dry','auto'];
   const cur = dev.mode || 'cool';
   const next = order[(order.indexOf(cur) + 1) % order.length];
-  dev.mode = next; persist(); render();
+  dev.mode = next; dwb_persist(); dwb_render();
 }
 
-render();
+dwb_render();
 </script>
 </body>
 </html>

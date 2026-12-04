@@ -13,44 +13,44 @@
 <script src="js/icons.js"></script>
 </head>
 <body>
-<div class="phone" id="dongwenbo-app">
-  <div class="page-body page-service" id="dongwenbo-main">
-    <div class="page-title">服务中心 <span style="cursor:pointer">🎧</span></div>
+<div class="dwb_phone" id="dongwenbo-app">
+  <div class="dwb_page-body dwb_page-service" id="dongwenbo-main">
+    <div class="dwb_page-title">服务中心 <span style="cursor:pointer">🎧</span></div>
 
-    <div class="section-label">家电保修卡 <span style="color:#ccc">?</span> <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">☰ 去添加</span></div>
+    <div class="dwb_section-label">家电保修卡 <span style="color:#ccc">?</span> <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">☰ 去添加</span></div>
     <div id="warrantyBox"></div>
 
     <!-- 我的工单（由 fetch 接口渲染） -->
-    <div class="section-label">我的工单 <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">全部 ›</span></div>
-    <div class="order-card" id="orderCard"></div>
+    <div class="dwb_section-label">我的工单 <span style="float:right;color:#2979ff;font-weight:400;cursor:pointer">全部 ›</span></div>
+    <div class="dwb_order-card" id="orderCard"></div>
 
-    <div class="section-label">家电服务</div>
-    <div class="card">
-      <div class="svc-big-row" id="repairBig"></div>
-      <div class="grid-4" id="repairGrid"></div>
-      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
+    <div class="dwb_section-label">家电服务</div>
+    <div class="dwb_card">
+      <div class="dwb_svc-big-row" id="repairBig"></div>
+      <div class="dwb_grid-4" id="repairGrid"></div>
+      <div class="dwb_grid-dots"><span class="dwb_active"></span><span></span><span></span></div>
     </div>
 
-    <div class="section-label">自助查询</div>
-    <div class="card">
-      <div class="grid-4" id="queryGrid"></div>
-      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
+    <div class="dwb_section-label">自助查询</div>
+    <div class="dwb_card">
+      <div class="dwb_grid-4" id="queryGrid"></div>
+      <div class="dwb_grid-dots"><span class="dwb_active"></span><span></span><span></span></div>
     </div>
 
-    <div class="section-label">增值服务</div>
-    <div class="card">
-      <div class="grid-4" id="valueGrid"></div>
-      <div class="grid-dots"><span class="active"></span><span></span><span></span></div>
+    <div class="dwb_section-label">增值服务</div>
+    <div class="dwb_card">
+      <div class="dwb_grid-4" id="valueGrid"></div>
+      <div class="dwb_grid-dots"><span class="dwb_active"></span><span></span><span></span></div>
     </div>
     <div style="height:20px"></div>
   </div>
 
-  <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
-    <a class="tab-item active" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
-    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
-    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
-    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
+  <div class="dwb_tabbar" id="dongwenbo-tabbar">
+    <a class="dwb_tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="dwb_tab-item dwb_active" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="dwb_tab-center" href="ai.html"><svg class="dwb_ico"><use href="#i-ai"/></svg></a>
+    <a class="dwb_tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="dwb_tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="dwb_red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
@@ -58,22 +58,22 @@
 // 董文博 24002120307：通过 fetch 访问本地 mock 接口渲染服务中心数据
 function dongwenboGrid(list) {
   return list.map(function (g) {
-    return '<div class="grid-item"><div class="g-ico" style="background:' + g.color + '">' + g.icon + '</div><div class="g-label">' + g.label + '</div></div>';
+    return '<div class="dwb_grid-item"><div class="dwb_g-ico" style="background:' + g.color + '">' + g.icon + '</div><div class="dwb_g-label">' + g.label + '</div></div>';
   }).join('');
 }
 
 function dongwenboRenderService(d) {
   document.getElementById('orderCard').innerHTML =
-    '<div class="order-status"><span class="dot doing"></span><span>' + d.order.statusText + '</span></div>' +
-    '<div class="order-meta">' + d.order.time + '</div>' +
-    '<div class="order-bar"><div style="width:' + d.order.progress + '%"></div></div>' +
-    '<div class="order-actions"><span>' + d.order.actions[0] + '</span><span style="color:#2979ff">' + d.order.actions[1] + '</span></div>';
+    '<div class="dwb_order-status"><span class="dwb_dot dwb_doing"></span><span>' + d.order.statusText + '</span></div>' +
+    '<div class="dwb_order-meta">' + d.order.time + '</div>' +
+    '<div class="dwb_order-bar"><div style="width:' + d.order.progress + '%"></div></div>' +
+    '<div class="dwb_order-actions"><span>' + d.order.actions[0] + '</span><span style="color:#2979ff">' + d.order.actions[1] + '</span></div>';
 
   document.getElementById('warrantyBox').innerHTML =
-    '<div class="warranty-card"><img class="ac-img" src="images/ac.jpg" alt="空调挂机">' +
-    '<div class="info"><div class="name">' + d.warranty.name + '</div>' +
-    '<div class="model">' + d.warranty.model + '</div></div></div>' +
-    '<div class="warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';
+    '<div class="dwb_warranty-card"><img class="dwb_ac-img" src="images/ac.jpg" alt="空调挂机">' +
+    '<div class="dwb_info"><div class="dwb_name">' + d.warranty.name + '</div>' +
+    '<div class="dwb_model">' + d.warranty.model + '</div></div></div>' +
+    '<div class="dwb_warranty-actions"><div>' + d.warranty.actions[0] + '</div><div>' + d.warranty.actions[1] + '</div></div>';
 
   // 服务卡片由后端 /api/services/list 返回，按 grp 字段分组渲染
   var list = d.list || [];
@@ -81,8 +81,8 @@ function dongwenboRenderService(d) {
   // 前 3 项为大项（图标 + 名称 + 双词说明，对齐原版），其余 4 项为小项
   var bigSubs = { '家电维修': '专业 极速', '家电安装': '便捷 高效', '物流服务': '准时 可靠' };
   document.getElementById('repairBig').innerHTML = repair.slice(0, 3).map(function (g) {
-    return '<div class="grid-item svc-big"><div class="g-ico big" style="background:' + g.color + '">' + g.icon + '</div>' +
-      '<div class="svc-big-txt"><div class="g-label">' + g.label + '</div><div class="g-desc">' + (bigSubs[g.label] || g.desc || '') + '</div></div></div>';
+    return '<div class="dwb_grid-item dwb_svc-big"><div class="dwb_g-ico dwb_big" style="background:' + g.color + '">' + g.icon + '</div>' +
+      '<div class="dwb_svc-big-txt"><div class="dwb_g-label">' + g.label + '</div><div class="dwb_g-desc">' + (bigSubs[g.label] || g.desc || '') + '</div></div></div>';
   }).join('');
   document.getElementById('repairGrid').innerHTML = dongwenboGrid(repair.slice(3, 7));
   document.getElementById('queryGrid').innerHTML = dongwenboGrid(list.filter(function (s) { return s.grp === 'query'; }));

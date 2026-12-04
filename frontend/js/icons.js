@@ -27,9 +27,9 @@
     '  <path d="M12 11.6a4.3 4.3 0 1 0-4.3-4.3A4.3 4.3 0 0 0 12 11.6zm0 2.1c-4.5 0-7.6 2.3-7.6 5.1V20h15.2v-1.2c0-2.8-3.1-5.1-7.6-5.1z"/>',
     '</symbol>'
   ].join('');
-  function mount() {
+  function dwb_mount() {
     if (document.body) document.body.insertBefore(svg, document.body.firstChild);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dwb_mount);
+  else dwb_mount();
 })();

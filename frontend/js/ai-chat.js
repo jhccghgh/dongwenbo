@@ -25,7 +25,7 @@
     return document.getElementById(id);
   }
 
-  function apiUrl(path) {
+  function dwb_apiUrl(path) {
     return state.apiBase + path;
   }
 
@@ -33,7 +33,7 @@
     console.log('%c[小优]' + tag, 'color:' + color + ';font-weight:600', payload);
   }
 
-  function scrollBottom(force) {
+  function dwb_scrollBottom(force) {
     var scroller = $('aiScroll');
     if (!scroller) return;
     if (force || scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 180) {
@@ -41,7 +41,7 @@
     }
   }
 
-  function friendlyError(err) {
+  function dwb_friendlyError(err) {
     var message = (err && err.message) || '网络异常';
     if (/failed to fetch|networkerror|load failed|fetch failed/i.test(message)) {
       return '无法连接后端服务，请确认已启动 backend（默认端口 8307）';
@@ -49,7 +49,7 @@
     return message;
   }
 
-  function showToast(text) {
+  function dwb_showToast(text) {
     var toast = document.createElement('div');
     toast.className = 'ai-toast';
     toast.textContent = text;
@@ -62,7 +62,7 @@
     }, 2400);
   }
 
-  function formatSize(bytes) {
+  function dwb_formatSize(bytes) {
     if (!bytes) return '0KB';
     if (bytes < 1024) return bytes + 'B';
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + 'KB';
@@ -71,7 +71,7 @@
 
   /* ---------------- Markdown 渲染（原生实现，无第三方库） ---------------- */
 
-  function escapeHtml(text) {
+  function dwb_escapeHtml(text) {
     return String(text)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -80,8 +80,8 @@
       .replace(/'/g, '&#39;');
   }
 
-  function inlineFormat(text) {
-    var s = escapeHtml(text);
+  function dwb_inlineFormat(text) {
+    var s = dwb_escapeHtml(text);
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
@@ -92,18 +92,18 @@
     return s;
   }
 
-  function codeBlockHtml(lang, code) {
+  function dwb_codeBlockHtml(lang, code) {
     return (
-      '<pre class="md-code"><button class="md-copy" type="button">复制</button>' +
+      '<pre class="dwb_md-code"><button class="dwb_md-copy" type="button">复制</button>' +
       '<code data-lang="' +
-      escapeHtml(lang || 'text') +
+      dwb_escapeHtml(lang || 'text') +
       '">' +
-      escapeHtml(code.replace(/\n$/, '')) +
+      dwb_escapeHtml(code.replace(/\n$/, '')) +
       '</code></pre>'
     );
   }
 
-  function renderMarkdown(source) {
+  function dwb_renderMarkdown(source) {
     var src = String(source || '').replace(/\r\n?/g, '\n');
     // 流式输出时可能出现未闭合代码块，先补齐以便正常渲染
     if ((src.match(/```/g) || []).length % 2 === 1) src += '\n```';
@@ -118,7 +118,7 @@
     var html = [];
     var listType = null;
 
-    function closeList() {
+    function dwb_closeList() {
       if (listType) {
         html.push('</' + listType + '>');
         listType = null;
@@ -129,69 +129,69 @@
       var line = raw.trim();
       var codeMatch = line.match(/^@@CODE(\d+)@@$/);
       if (codeMatch) {
-        closeList();
+        dwb_closeList();
         var block = codes[Number(codeMatch[1])];
-        html.push(codeBlockHtml(block.lang, block.code));
+        html.push(dwb_codeBlockHtml(block.lang, block.code));
         return;
       }
       if (!line) {
-        closeList();
+        dwb_closeList();
         return;
       }
 
       var heading = line.match(/^(#{1,6})\s+(.*)$/);
       if (heading) {
-        closeList();
+        dwb_closeList();
         var level = heading[1].length;
-        html.push('<h' + level + '>' + inlineFormat(heading[2]) + '</h' + level + '>');
+        html.push('<h' + level + '>' + dwb_inlineFormat(heading[2]) + '</h' + level + '>');
         return;
       }
 
       var unordered = line.match(/^[-*]\s+(.*)$/);
       if (unordered) {
         if (listType !== 'ul') {
-          closeList();
+          dwb_closeList();
           listType = 'ul';
           html.push('<ul>');
         }
-        html.push('<li>' + inlineFormat(unordered[1]) + '</li>');
+        html.push('<li>' + dwb_inlineFormat(unordered[1]) + '</li>');
         return;
       }
 
       var ordered = line.match(/^\d+[.)]\s+(.*)$/);
       if (ordered) {
         if (listType !== 'ol') {
-          closeList();
+          dwb_closeList();
           listType = 'ol';
           html.push('<ol>');
         }
-        html.push('<li>' + inlineFormat(ordered[1]) + '</li>');
+        html.push('<li>' + dwb_inlineFormat(ordered[1]) + '</li>');
         return;
       }
 
       if (/^>\s?/.test(line)) {
-        closeList();
-        html.push('<blockquote>' + inlineFormat(line.replace(/^>\s?/, '')) + '</blockquote>');
+        dwb_closeList();
+        html.push('<blockquote>' + dwb_inlineFormat(line.replace(/^>\s?/, '')) + '</blockquote>');
         return;
       }
 
       if (/^(-{3,}|\*{3,})$/.test(line)) {
-        closeList();
+        dwb_closeList();
         html.push('<hr>');
         return;
       }
 
-      closeList();
-      html.push('<p>' + inlineFormat(line) + '</p>');
+      dwb_closeList();
+      html.push('<p>' + dwb_inlineFormat(line) + '</p>');
     });
-    closeList();
+    dwb_closeList();
 
     return html.join('');
   }
 
   /* ---------------- 后端探测与通用请求 ---------------- */
 
-  function probe(base) {
+  function dwb_probe(base) {
     var controller = new AbortController();
     var timer = setTimeout(function () {
       controller.abort();
@@ -211,7 +211,7 @@
       });
   }
 
-  async function detectApi() {
+  async function dwb_detectApi() {
     var candidates = [];
 
     // 同源访问（http://localhost:8307/ai.html）优先
@@ -223,7 +223,7 @@
 
     for (var i = 0; i < candidates.length; i += 1) {
       // eslint-disable-next-line no-await-in-loop
-      var ok = await probe(candidates[i]);
+      var ok = await dwb_probe(candidates[i]);
       if (ok) {
         state.apiBase = candidates[i];
         state.apiReady = true;
@@ -243,8 +243,8 @@
       options.body = JSON.stringify(body);
     }
 
-    log('[请求]', '#2979ff', { method: method, url: apiUrl(path), body: body });
-    var response = await fetch(apiUrl(path), options);
+    log('[请求]', '#2979ff', { method: method, url: dwb_apiUrl(path), body: body });
+    var response = await fetch(dwb_apiUrl(path), options);
     var json = null;
     try {
       json = await response.json();
@@ -261,12 +261,12 @@
 
   /* ---------------- 聊天气泡 ---------------- */
 
-  function hideWelcome() {
+  function dwb_hideWelcome() {
     var welcome = $('aiWelcome');
     if (welcome) welcome.classList.add('hide');
   }
 
-  function showWelcome() {
+  function dwb_showWelcome() {
     var welcome = $('aiWelcome');
     if (welcome) welcome.classList.remove('hide');
     var chat = $('aiChat');
@@ -277,8 +277,8 @@
     state.messages = [];
   }
 
-  function appendMessage(role, content, extra) {
-    hideWelcome();
+  function dwb_appendMessage(role, content, extra) {
+    dwb_hideWelcome();
     var chat = $('aiChat');
     chat.classList.add('show');
 
@@ -288,18 +288,18 @@
     var bubble = document.createElement('div');
     bubble.className = 'bubble ' + (role === 'user' ? 'user' : 'bot');
     if (role === 'user') bubble.textContent = content;
-    else bubble.innerHTML = renderMarkdown(content);
+    else bubble.innerHTML = dwb_renderMarkdown(content);
 
     wrapper.appendChild(bubble);
     chat.appendChild(wrapper);
 
-    if (extra && extra.references && extra.references.length) appendRefs(bubble, extra.references);
-    if (extra && extra.model) appendMeta(bubble, extra);
-    scrollBottom(true);
+    if (extra && extra.references && extra.references.length) dwb_appendRefs(bubble, extra.references);
+    if (extra && extra.model) dwb_appendMeta(bubble, extra);
+    dwb_scrollBottom(true);
     return bubble;
   }
 
-  function appendRefs(bubble, refs) {
+  function dwb_appendRefs(bubble, refs) {
     var box = document.createElement('div');
     box.className = 'ai-ref';
     var title = document.createElement('div');
@@ -322,7 +322,7 @@
     bubble.appendChild(box);
   }
 
-  function appendMeta(bubble, data) {
+  function dwb_appendMeta(bubble, data) {
     var parts = [];
     if (data.note) parts.push(data.note);
     if (data.model) parts.push('模型 ' + data.model);
@@ -336,8 +336,8 @@
     bubble.appendChild(meta);
   }
 
-  function beginBot() {
-    hideWelcome();
+  function dwb_beginBot() {
+    dwb_hideWelcome();
     var chat = $('aiChat');
     chat.classList.add('show');
     var wrapper = document.createElement('div');
@@ -345,26 +345,26 @@
     var bubble = document.createElement('div');
     bubble.className = 'bubble bot';
     bubble.innerHTML =
-      '<div class="ai-loading"><span></span><span></span><span></span></div>';
+      '<div class="dwb_ai-loading"><span></span><span></span><span></span></div>';
     wrapper.appendChild(bubble);
     chat.appendChild(wrapper);
-    scrollBottom(true);
+    dwb_scrollBottom(true);
     return bubble;
   }
 
-  function updateBot(bubble, markdown) {
-    bubble.innerHTML = renderMarkdown(markdown);
-    scrollBottom(false);
+  function dwb_updateBot(bubble, markdown) {
+    bubble.innerHTML = dwb_renderMarkdown(markdown);
+    dwb_scrollBottom(false);
   }
 
-  function appendError(text) {
-    var bubble = beginBot();
-    bubble.innerHTML = renderMarkdown('⚠️ ' + text);
+  function dwb_appendError(text) {
+    var bubble = dwb_beginBot();
+    bubble.innerHTML = dwb_renderMarkdown('⚠️ ' + text);
   }
 
   /* ---------------- 流式对话 ---------------- */
 
-  function parseSSE(raw) {
+  function dwb_parseSSE(raw) {
     var event = 'message';
     var dataLines = [];
     raw.split('\n').forEach(function (line) {
@@ -379,8 +379,8 @@
     }
   }
 
-  async function streamReply(text) {
-    var bubble = beginBot();
+  async function dwb_streamReply(text) {
+    var bubble = dwb_beginBot();
     var current = { el: bubble, md: '', refs: [], meta: {}, saved: false };
     state.currentBot = current;
 
@@ -390,11 +390,11 @@
     var payload = {
       sessionId: state.sessionId,
       message: text,
-      useRag: isRagOn()
+      useRag: dwb_isRagOn()
     };
-    log('[请求]', '#2979ff', { method: 'POST', url: apiUrl('/api/ai/chat/stream'), body: payload });
+    log('[请求]', '#2979ff', { method: 'POST', url: dwb_apiUrl('/api/ai/chat/stream'), body: payload });
 
-    var response = await fetch(apiUrl('/api/ai/chat/stream'), {
+    var response = await fetch(dwb_apiUrl('/api/ai/chat/stream'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -421,12 +421,12 @@
     var finished = false;
     var renderPending = false;
 
-    function scheduleRender() {
+    function dwb_scheduleRender() {
       if (renderPending) return;
       renderPending = true;
       window.requestAnimationFrame(function () {
         renderPending = false;
-        updateBot(bubble, current.md);
+        dwb_updateBot(bubble, current.md);
       });
     }
 
@@ -442,7 +442,7 @@
         buffer = buffer.slice(index + 2);
         index = buffer.indexOf('\n\n');
 
-        var parsed = parseSSE(raw);
+        var parsed = dwb_parseSSE(raw);
         if (!parsed) continue;
 
         if (parsed.event === 'meta') {
@@ -451,7 +451,7 @@
           if (parsed.data.sessionId) state.sessionId = parsed.data.sessionId;
         } else if (parsed.event === 'delta') {
           current.md += parsed.data.content || '';
-          scheduleRender();
+          dwb_scheduleRender();
         } else if (parsed.event === 'done') {
           if (parsed.data.reply) current.md = parsed.data.reply;
           current.meta = parsed.data;
@@ -463,9 +463,9 @@
       }
     }
 
-    updateBot(bubble, current.md || '（没有返回内容）');
-    if (current.refs.length) appendRefs(bubble, current.refs);
-    appendMeta(bubble, current.meta);
+    dwb_updateBot(bubble, current.md || '（没有返回内容）');
+    if (current.refs.length) dwb_appendRefs(bubble, current.refs);
+    dwb_appendMeta(bubble, current.meta);
 
     state.messages.push({ role: 'assistant', content: current.md });
     current.saved = true;
@@ -475,12 +475,12 @@
 
   /* ---------------- 发送 / 停止 ---------------- */
 
-  function isRagOn() {
+  function dwb_isRagOn() {
     var toggle = $('dwbRagToggle');
     return !toggle || toggle.checked;
   }
 
-  function setBusy(busy) {
+  function dwb_setBusy(busy) {
     state.sending = busy;
     var send = $('aiSend');
     var stop = $('aiStop');
@@ -491,42 +491,42 @@
     if (stop) stop.hidden = !busy;
   }
 
-  function autoGrow() {
+  function dwb_autoGrow() {
     var input = $('aiInput');
     if (!input) return;
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight, 96) + 'px';
   }
 
-  async function sendAI() {
+  async function dwb_sendAI() {
     if (state.sending) return;
     var input = $('aiInput');
     if (!input) return;
 
     var text = input.value.trim();
     if (!text) {
-      showToast('请输入内容后再发送');
+      dwb_showToast('请输入内容后再发送');
       return;
     }
     if (text.length > MAX_INPUT) {
-      showToast('单条消息不能超过 ' + MAX_INPUT + ' 字');
+      dwb_showToast('单条消息不能超过 ' + MAX_INPUT + ' 字');
       return;
     }
 
     if (!state.apiReady) {
-      var connected = await detectApi();
+      var connected = await dwb_detectApi();
       if (!connected) {
-        appendError('后端服务未连接，请先启动 backend（npm start）后刷新页面');
+        dwb_appendError('后端服务未连接，请先启动 backend（npm dwb_start）后刷新页面');
         return;
       }
     }
 
     input.value = '';
-    autoGrow();
-    appendMessage('user', text);
+    dwb_autoGrow();
+    dwb_appendMessage('user', text);
     state.messages.push({ role: 'user', content: text });
 
-    setBusy(true);
+    dwb_setBusy(true);
     try {
       if (!state.sessionId) {
         var created = await api('POST', '/api/ai/sessions', {
@@ -535,16 +535,16 @@
         state.sessionId = created.data.session.id;
         log('[会话] 新建会话 ' + state.sessionId, '#8e44ad');
       }
-      await streamReply(text);
-      await loadSessions();
+      await dwb_streamReply(text);
+      await dwb_loadSessions();
     } catch (err) {
       var current = state.currentBot;
       if (err.name === 'AbortError') {
         console.warn('[小优][中断] 用户停止生成');
         if (current) {
-          updateBot(current.el, current.md || '（已停止生成）');
+          dwb_updateBot(current.el, current.md || '（已停止生成）');
           if (current.md) {
-            appendMeta(current.el, { note: '已停止生成' });
+            dwb_appendMeta(current.el, { note: '已停止生成' });
             if (!current.saved) {
               state.messages.push({ role: 'assistant', content: current.md });
               current.saved = true;
@@ -555,44 +555,44 @@
         console.error('[小优][错误]', err);
         if (current && !current.saved) {
           if (current.md) {
-            updateBot(current.el, current.md);
-            appendMeta(current.el, { note: '生成中断：' + friendlyError(err) });
+            dwb_updateBot(current.el, current.md);
+            dwb_appendMeta(current.el, { note: '生成中断：' + dwb_friendlyError(err) });
             state.messages.push({ role: 'assistant', content: current.md });
             current.saved = true;
           } else {
-            updateBot(current.el, '⚠️ ' + friendlyError(err));
-            appendMeta(current.el, { note: '生成失败' });
+            dwb_updateBot(current.el, '⚠️ ' + dwb_friendlyError(err));
+            dwb_appendMeta(current.el, { note: '生成失败' });
           }
         } else {
-          appendError(friendlyError(err));
+          dwb_appendError(dwb_friendlyError(err));
         }
       }
     } finally {
       state.currentBot = null;
       state.controller = null;
-      setBusy(false);
-      loadSessions();
+      dwb_setBusy(false);
+      dwb_loadSessions();
     }
   }
 
-  function stopGenerate() {
+  function dwb_stopGenerate() {
     if (state.controller) {
       state.controller.abort();
-      showToast('已停止生成');
+      dwb_showToast('已停止生成');
     }
   }
 
-  function askAI(topic) {
+  function dwb_askAI(topic) {
     var input = $('aiInput');
     if (!input || state.sending) return;
     input.value = topic;
-    autoGrow();
-    sendAI();
+    dwb_autoGrow();
+    dwb_sendAI();
   }
 
   /* ---------------- 会话管理 ---------------- */
 
-  function renderSessions(list) {
+  function dwb_renderSessions(list) {
     var box = $('aiSessionList');
     if (!box) return;
     box.textContent = '';
@@ -624,14 +624,14 @@
       rename.textContent = '重命名';
       rename.onclick = function (event) {
         event.stopPropagation();
-        renameSession(session);
+        dwb_renameSession(session);
       };
 
       var remove = document.createElement('span');
       remove.textContent = '删除';
       remove.onclick = function (event) {
         event.stopPropagation();
-        deleteSession(session);
+        dwb_deleteSession(session);
       };
 
       tools.appendChild(rename);
@@ -641,18 +641,18 @@
       item.appendChild(preview);
       item.appendChild(tools);
       item.onclick = function () {
-        openSession(session.id);
+        dwb_openSession(session.id);
       };
       box.appendChild(item);
     });
   }
 
-  async function loadSessions() {
+  async function dwb_loadSessions() {
     if (!state.apiReady) return [];
     try {
       var json = await api('GET', '/api/ai/sessions');
       var list = json.data.sessions || [];
-      renderSessions(list);
+      dwb_renderSessions(list);
       return list;
     } catch (err) {
       console.warn('[小优] 读取会话列表失败：', err.message);
@@ -660,29 +660,29 @@
     }
   }
 
-  async function openSession(id) {
+  async function dwb_openSession(id) {
     try {
       var json = await api('GET', '/api/ai/sessions/' + encodeURIComponent(id) + '/messages');
       state.sessionId = id;
       state.messages = (json.data.messages || []).map(function (item) {
         return { role: item.role, content: item.content };
       });
-      clearChat();
+      dwb_clearChat();
       if (!state.messages.length) {
-        showWelcome();
+        dwb_showWelcome();
       } else {
         state.messages.forEach(function (item) {
-          appendMessage(item.role, item.content);
+          dwb_appendMessage(item.role, item.content);
         });
       }
-      closeDrawer();
-      await loadSessions();
+      dwb_closeDrawer();
+      await dwb_loadSessions();
     } catch (err) {
-      showToast('加载会话失败：' + friendlyError(err));
+      dwb_showToast('加载会话失败：' + dwb_friendlyError(err));
     }
   }
 
-  function clearChat() {
+  function dwb_clearChat() {
     var chat = $('aiChat');
     if (chat) {
       chat.textContent = '';
@@ -690,75 +690,75 @@
     }
   }
 
-  function newSession() {
+  function dwb_newSession() {
     if (state.sending) {
-      showToast('请先停止当前生成');
+      dwb_showToast('请先停止当前生成');
       return;
     }
     state.sessionId = null;
     state.messages = [];
-    showWelcome();
-    closeDrawer();
+    dwb_showWelcome();
+    dwb_closeDrawer();
     var input = $('aiInput');
     if (input) input.focus();
   }
 
-  async function renameSession(session) {
+  async function dwb_renameSession(session) {
     var title = window.prompt('重命名会话', session.title || '新对话');
     if (title === null) return;
     title = title.trim();
     if (!title) {
-      showToast('标题不能为空');
+      dwb_showToast('标题不能为空');
       return;
     }
     try {
       await api('PATCH', '/api/ai/sessions/' + encodeURIComponent(session.id), { title: title });
-      await loadSessions();
-      showToast('已重命名');
+      await dwb_loadSessions();
+      dwb_showToast('已重命名');
     } catch (err) {
-      showToast('重命名失败：' + friendlyError(err));
+      dwb_showToast('重命名失败：' + dwb_friendlyError(err));
     }
   }
 
-  async function deleteSession(session) {
+  async function dwb_deleteSession(session) {
     if (!window.confirm('确定删除会话「' + (session.title || '新对话') + '」吗？')) return;
     try {
       await api('DELETE', '/api/ai/sessions/' + encodeURIComponent(session.id));
       if (state.sessionId === session.id) {
         state.sessionId = null;
-        newSession();
+        dwb_newSession();
       }
-      await loadSessions();
-      showToast('会话已删除');
+      await dwb_loadSessions();
+      dwb_showToast('会话已删除');
     } catch (err) {
-      showToast('删除失败：' + friendlyError(err));
+      dwb_showToast('删除失败：' + dwb_friendlyError(err));
     }
   }
 
-  function openDrawer() {
+  function dwb_openDrawer() {
     var mask = $('aiDrawerMask');
     if (mask) mask.classList.add('show');
-    loadSessions();
+    dwb_loadSessions();
   }
 
-  function closeDrawer() {
+  function dwb_closeDrawer() {
     var mask = $('aiDrawerMask');
     if (mask) mask.classList.remove('show');
   }
 
   /* ---------------- 知识库 ---------------- */
 
-  function setKbStatus(text) {
+  function dwb_setKbStatus(text) {
     var status = $('dwbKbStatus');
     if (status) status.textContent = text;
   }
 
-  function updateKbCount(count) {
+  function dwb_updateKbCount(count) {
     var label = $('dwbKbCount');
     if (label) label.textContent = '知识库 ' + count + ' 篇 ›';
   }
 
-  function setProgress(percent) {
+  function dwb_setProgress(percent) {
     var bar = $('dwbKbProgress');
     if (!bar) return;
     bar.classList.add('show');
@@ -766,7 +766,7 @@
     if (inner) inner.style.width = Math.max(0, Math.min(100, percent)) + '%';
   }
 
-  function hideProgress(delay) {
+  function dwb_hideProgress(delay) {
     var bar = $('dwbKbProgress');
     if (!bar) return;
     setTimeout(function () {
@@ -776,13 +776,13 @@
     }, delay || 600);
   }
 
-  function statusText(status) {
+  function dwb_statusText(status) {
     if (status === 'parsing') return '解析中';
     if (status === 'failed') return '解析失败';
     return '已就绪';
   }
 
-  function renderDocuments(documents) {
+  function dwb_renderDocuments(documents) {
     var list = $('dwbKbList');
     if (!list) return;
     list.textContent = '';
@@ -811,7 +811,7 @@
       meta.textContent =
         String(doc.type || '').toUpperCase() +
         ' · ' +
-        formatSize(doc.size) +
+        dwb_formatSize(doc.size) +
         ' · ' +
         doc.chunks +
         ' 个片段 · ' +
@@ -823,13 +823,13 @@
 
       var tag = document.createElement('span');
       tag.className = 'ai-kb-tag ' + (doc.status || 'ready');
-      tag.textContent = statusText(doc.status);
+      tag.textContent = dwb_statusText(doc.status);
 
       var remove = document.createElement('span');
-      remove.className = 'ai-kb-del';
+      remove.className = 'ai-kb-dwb_del';
       remove.textContent = '删除';
       remove.onclick = function () {
-        deleteDocument(doc);
+        dwb_deleteDocument(doc);
       };
 
       row.appendChild(info);
@@ -839,83 +839,83 @@
     });
   }
 
-  async function loadDocuments() {
+  async function dwb_loadDocuments() {
     var list = $('dwbKbList');
     try {
       var json = await api('GET', '/api/ai/kb/documents');
       var documents = json.data.documents || [];
-      renderDocuments(documents);
-      updateKbCount(documents.length);
+      dwb_renderDocuments(documents);
+      dwb_updateKbCount(documents.length);
       return documents;
     } catch (err) {
-      updateKbCount(0);
-      if (state.apiReady) setKbStatus('知识库读取失败：' + friendlyError(err));
+      dwb_updateKbCount(0);
+      if (state.apiReady) dwb_setKbStatus('知识库读取失败：' + dwb_friendlyError(err));
       if (list) {
         list.textContent = '';
         var empty = document.createElement('div');
         empty.className = 'ai-kb-empty';
         empty.textContent = state.apiReady
           ? '知识库读取失败，请稍后重试'
-          : '无法连接后端，请先启动 backend（npm start）';
+          : '无法连接后端，请先启动 backend（npm dwb_start）';
         list.appendChild(empty);
       }
       return [];
     }
   }
 
-  function openKb() {
+  function dwb_openKb() {
     var mask = $('dwbKbMask');
     if (mask) mask.classList.add('show');
-    setKbStatus('支持最大 10MB，同名文档会自动覆盖');
-    loadDocuments();
+    dwb_setKbStatus('支持最大 10MB，同名文档会自动覆盖');
+    dwb_loadDocuments();
   }
 
-  function closeKb() {
+  function dwb_closeKb() {
     var mask = $('dwbKbMask');
     if (mask) mask.classList.remove('show');
   }
 
-  function uploadKb() {
+  function dwb_uploadKb() {
     var input = $('dwbKbFile');
     if (!input || !input.files || !input.files[0]) return;
 
     var file = input.files[0];
     var ext = (file.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
     if (['.pdf', '.txt', '.md'].indexOf(ext) < 0) {
-      setKbStatus('仅支持 PDF / TXT / MD 文件');
+      dwb_setKbStatus('仅支持 PDF / TXT / MD 文件');
       input.value = '';
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      setKbStatus('文件超过 10MB 限制');
+      dwb_setKbStatus('文件超过 10MB 限制');
       input.value = '';
       return;
     }
 
     if (!state.apiReady) {
-      setKbStatus('后端未连接，请先启动 backend');
+      dwb_setKbStatus('后端未连接，请先启动 backend');
       input.value = '';
       return;
     }
 
     var form = new FormData();
     form.append('file', file);
-    setKbStatus('正在上传《' + file.name + '》…');
-    setProgress(0);
+    dwb_setKbStatus('正在上传《' + file.name + '》…');
+    dwb_setProgress(0);
 
     var xhr = new XMLHttpRequest();
-    xhr.open('POST', apiUrl('/api/ai/kb/upload'));
+    xhr.open('POST', dwb_apiUrl('/api/ai/kb/upload'));
     log('[请求]', '#2979ff', {
       method: 'POST',
-      url: apiUrl('/api/ai/kb/upload'),
+      url: dwb_apiUrl('/api/ai/kb/upload'),
       file: { name: file.name, size: file.size, type: file.type }
     });
 
     xhr.upload.onprogress = function (event) {
       if (!event.lengthComputable) return;
       var percent = (event.loaded / event.total) * 100;
-      setProgress(percent);
-      setKbStatus('上传中 ' + percent.toFixed(0) + '%（解析与向量化可能需要几秒）');
+      dwb_setProgress(percent);
+      dwb_setKbStatus('上传中 ' + percent.toFixed(0) + '%（解析与向量化可能需要几秒）');
     };
 
     xhr.onload = function () {
@@ -928,9 +928,9 @@
       log('[响应]', '#2ecc71', { status: xhr.status, url: '/api/ai/kb/upload', body: json });
 
       if (xhr.status >= 200 && xhr.status < 300 && json && json.code === 0) {
-        setProgress(100);
+        dwb_setProgress(100);
         var doc = json.data.document;
-        setKbStatus(
+        dwb_setKbStatus(
           '已入库《' +
             doc.name +
             '》：' +
@@ -938,43 +938,43 @@
             ' 个片段，' +
             (json.data.vectorized ? '向量化完成' : '已回退关键词检索')
         );
-        hideProgress(800);
+        dwb_hideProgress(800);
         input.value = '';
-        loadDocuments();
-        showToast('知识库已更新');
+        dwb_loadDocuments();
+        dwb_showToast('知识库已更新');
       } else {
-        setKbStatus('上传失败：' + ((json && json.msg) || 'HTTP ' + xhr.status));
-        hideProgress(400);
+        dwb_setKbStatus('上传失败：' + ((json && json.msg) || 'HTTP ' + xhr.status));
+        dwb_hideProgress(400);
         input.value = '';
       }
     };
 
     xhr.onerror = function () {
       console.error('[小优][错误] 上传请求失败');
-      setKbStatus('上传失败：网络异常，请确认后端已启动');
-      hideProgress(400);
+      dwb_setKbStatus('上传失败：网络异常，请确认后端已启动');
+      dwb_hideProgress(400);
       input.value = '';
     };
 
     xhr.send(form);
   }
 
-  async function deleteDocument(doc) {
+  async function dwb_deleteDocument(doc) {
     if (!window.confirm('确定删除《' + doc.name + '》吗？')) return;
-    setKbStatus('正在删除《' + doc.name + '》…');
+    dwb_setKbStatus('正在删除《' + doc.name + '》…');
     try {
       await api('DELETE', '/api/ai/kb/documents/' + encodeURIComponent(doc.id));
-      setKbStatus('已删除《' + doc.name + '》');
-      await loadDocuments();
-      showToast('文档已删除');
+      dwb_setKbStatus('已删除《' + doc.name + '》');
+      await dwb_loadDocuments();
+      dwb_showToast('文档已删除');
     } catch (err) {
-      setKbStatus('删除失败：' + friendlyError(err));
+      dwb_setKbStatus('删除失败：' + dwb_friendlyError(err));
     }
   }
 
   /* ---------------- 事件绑定与初始化 ---------------- */
 
-  function initRagToggle() {
+  function dwb_initRagToggle() {
     var toggle = $('dwbRagToggle');
     if (!toggle) return;
     var saved = localStorage.getItem(RAG_KEY);
@@ -984,52 +984,52 @@
     };
   }
 
-  function bindEvents() {
+  function dwb_bindEvents() {
     var input = $('aiInput');
     if (input) {
       input.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
           event.preventDefault();
-          sendAI();
+          dwb_sendAI();
         }
       });
-      input.addEventListener('input', autoGrow);
+      input.addEventListener('input', dwb_autoGrow);
     }
 
     var send = $('aiSend');
-    if (send) send.addEventListener('click', sendAI);
+    if (send) send.addEventListener('click', dwb_sendAI);
 
     var stop = $('aiStop');
-    if (stop) stop.addEventListener('click', stopGenerate);
+    if (stop) stop.addEventListener('click', dwb_stopGenerate);
 
     var kbBtn = $('aiKbBtn');
-    if (kbBtn) kbBtn.addEventListener('click', openKb);
+    if (kbBtn) kbBtn.addEventListener('click', dwb_openKb);
 
     var sessionBtn = $('aiSessionBtn');
-    if (sessionBtn) sessionBtn.addEventListener('click', openDrawer);
+    if (sessionBtn) sessionBtn.addEventListener('click', dwb_openDrawer);
 
     var drawerMask = $('aiDrawerMask');
     if (drawerMask) {
       drawerMask.addEventListener('click', function (event) {
-        if (event.target === drawerMask) closeDrawer();
+        if (event.target === drawerMask) dwb_closeDrawer();
       });
     }
 
     var drawerClose = $('aiDrawerClose');
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (drawerClose) drawerClose.addEventListener('click', dwb_closeDrawer);
 
     var drawerNew = $('aiDrawerNew');
-    if (drawerNew) drawerNew.addEventListener('click', newSession);
+    if (drawerNew) drawerNew.addEventListener('click', dwb_newSession);
 
     var newChat = $('aiNewChat');
-    if (newChat) newChat.addEventListener('click', newSession);
+    if (newChat) newChat.addEventListener('click', dwb_newSession);
 
     // 代码块复制（事件委托）
     var chat = $('aiChat');
     if (chat) {
       chat.addEventListener('click', function (event) {
         var target = event.target;
-        if (target && target.classList && target.classList.contains('md-copy')) {
+        if (target && target.classList && target.classList.contains('dwb_md-copy')) {
           var code = target.parentNode.querySelector('code');
           if (!code) return;
           var text = code.textContent;
@@ -1042,7 +1042,7 @@
                 }, 1200);
               },
               function () {
-                showToast('复制失败，请手动选择文本');
+                dwb_showToast('复制失败，请手动选择文本');
               }
             );
           } else {
@@ -1059,15 +1059,15 @@
     }
   }
 
-  async function init() {
-    bindEvents();
-    initRagToggle();
+  async function dwb_init() {
+    dwb_bindEvents();
+    dwb_initRagToggle();
 
-    var ok = await detectApi();
+    var ok = await dwb_detectApi();
     if (!ok) {
-      updateKbCount(0);
-      setKbStatus('后端未连接');
-      appendError('后端服务未连接。请在 backend 目录执行 npm start，再访问 http://localhost:8307/ai.html');
+      dwb_updateKbCount(0);
+      dwb_setKbStatus('后端未连接');
+      dwb_appendError('后端服务未连接。请在 backend 目录执行 npm dwb_start，再访问 http://localhost:8307/ai.html');
       return;
     }
 
@@ -1075,29 +1075,29 @@
       var health = await api('GET', '/api/health');
       log('[健康检查]', '#8e44ad', health.data);
       if (!health.data.hasApiKey) {
-        showToast('后端未配置 LLM_API_KEY，请检查 backend/.env');
+        dwb_showToast('后端未配置 LLM_API_KEY，请检查 backend/.env');
       }
     } catch (err) {
       console.warn('[小优] 健康检查失败：', err.message);
     }
 
-    await loadDocuments();
-    var sessions = await loadSessions();
+    await dwb_loadDocuments();
+    var sessions = await dwb_loadSessions();
     if (sessions.length) {
-      await openSession(sessions[0].id);
+      await dwb_openSession(sessions[0].id);
       log('[会话] 已加载最近会话：' + sessions[0].title, '#8e44ad');
     }
   }
 
-  window.sendAI = sendAI;
-  window.askAI = askAI;
-  window.openKb = openKb;
-  window.closeKb = closeKb;
-  window.uploadKb = uploadKb;
+  window.sendAI = dwb_sendAI;
+  window.askAI = dwb_askAI;
+  window.openKb = dwb_openKb;
+  window.closeKb = dwb_closeKb;
+  window.uploadKb = dwb_uploadKb;
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', dwb_init);
   } else {
-    init();
+    dwb_init();
   }
 })();

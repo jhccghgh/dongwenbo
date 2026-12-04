@@ -27,20 +27,20 @@ const DeviceDB = {
 
   get(id) { return this.getAll().find(d => d.id === id); },
 
-  save(list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
+  dwb_save(list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
 
   add(dev) {
     const list = this.getAll();
     dev.id = 'd' + Date.now();
     list.push(dev);
-    this.save(list);
+    this.dwb_save(list);
     return dev.id;
   },
 
-  update(id, patch) {
+  dwb_update(id, patch) {
     const list = this.getAll();
     const i = list.findIndex(d => d.id === id);
-    if (i >= 0) { list[i] = Object.assign({}, list[i], patch); this.save(list); }
+    if (i >= 0) { list[i] = Object.assign({}, list[i], patch); this.dwb_save(list); }
   },
 
   remove(id) {

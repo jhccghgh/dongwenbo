@@ -12,93 +12,93 @@
 <script src="js/api.js"></script>
 <script src="js/icons.js"></script>
 <style>
-.search-bar input {
+.dwb_search-bar input {
   width: 100%; border: none; outline: none; background: transparent;
   font-size: 13px; color: #666; padding-left: 4px;
 }
 </style>
 </head>
 <body>
-<div class="phone" id="dongwenbo-app">
-  <div class="page-body page-mall" id="dongwenbo-main">
-    <div class="mall-header">
-      <div class="mall-top">
+<div class="dwb_phone" id="dongwenbo-app">
+  <div class="dwb_page-body dwb_page-mall" id="dongwenbo-main">
+    <div class="dwb_mall-header">
+      <div class="dwb_mall-top">
         <span>🏷</span>
-        <div class="mall-tabs">
-          <span class="active">首页</span><span>附近门店</span>
+        <div class="dwb_mall-tabs">
+          <span class="dwb_active">首页</span><span>附近门店</span>
         </div>
         <span>🛒 ☰</span>
       </div>
-      <div class="search-bar">
+      <div class="dwb_search-bar">
         <input id="mallSearchInput" type="search" placeholder="搜索商品，回车确认" autocomplete="off">
       </div>
     </div>
 
     <!-- 促销 banner：蓝色渐变大卡 + 产品图（对齐原版商城） -->
-    <div class="banner" id="mallBanner">
-      <div class="b-left">
-        <div class="bt">洗衣机清洁福利专场</div>
-        <div class="bs">低至 5 折 · 限时抢购</div>
-        <div class="btn-red">立即查看 ›</div>
+    <div class="dwb_banner" id="mallBanner">
+      <div class="dwb_b-left">
+        <div class="dwb_bt">洗衣机清洁福利专场</div>
+        <div class="dwb_bs">低至 5 折 · 限时抢购</div>
+        <div class="dwb_btn-red">立即查看 ›</div>
       </div>
-      <img class="b-img" src="images/washer.jpg" alt="洗衣机清洁专场">
+      <img class="dwb_b-img" src="images/washer.jpg" alt="洗衣机清洁专场">
     </div>
 
-    <div class="trust-row">
+    <div class="dwb_trust-row">
       <span>✓ 官方正品</span><span>◎ 原厂服务</span><span>◇ 30天价保</span><span>♡ 售后无忧</span>
     </div>
 
     <!-- 品类宫格：彩色渐变圆底 + 本地产品图（对齐原版商城） -->
-    <div class="red-grid">
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#7f8c9b,#5a6b7d)"><img src="images/fridge.jpg" alt="冰箱"></div><div class="red-label">冰箱</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#4facfe,#2979ff)"><img src="images/washer.jpg" alt="洗衣机"></div><div class="red-label">洗衣机</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#67d1ff,#3aa0e8)"><img src="images/ac.jpg" alt="空调"></div><div class="red-label">空调</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)"><img src="images/heater.jpg" alt="热水器"></div><div class="red-label">热水器</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#ff6b6b,#e74c3c)">🍳</div><div class="red-label">厨房电器</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#a18cd1,#6c5ce7)"><img src="images/tv.jpg" alt="电视"></div><div class="red-label">电视</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#4ade80,#22c55e)">🧴</div><div class="red-label">滤芯耗材</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#38d9a9,#0ca678)">🧽</div><div class="red-label">清洁</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#f783ac,#e64980)"><img src="images/robot.jpg" alt="机器人"></div><div class="red-label">机器人</div></div>
-      <div><div class="cat-circle" style="background:linear-gradient(135deg,#74c0fc,#228be6)">🚰</div><div class="red-label">净水机</div></div>
+    <div class="dwb_red-grid">
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#7f8c9b,#5a6b7d)"><img src="images/fridge.jpg" alt="冰箱"></div><div class="dwb_red-label">冰箱</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#4facfe,#2979ff)"><img src="images/washer.jpg" alt="洗衣机"></div><div class="dwb_red-label">洗衣机</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#67d1ff,#3aa0e8)"><img src="images/ac.jpg" alt="空调"></div><div class="dwb_red-label">空调</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)"><img src="images/heater.jpg" alt="热水器"></div><div class="dwb_red-label">热水器</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#ff6b6b,#e74c3c)">🍳</div><div class="dwb_red-label">厨房电器</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#a18cd1,#6c5ce7)"><img src="images/tv.jpg" alt="电视"></div><div class="dwb_red-label">电视</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#4ade80,#22c55e)">🧴</div><div class="dwb_red-label">滤芯耗材</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#38d9a9,#0ca678)">🧽</div><div class="dwb_red-label">清洁</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#f783ac,#e64980)"><img src="images/robot.jpg" alt="机器人"></div><div class="dwb_red-label">机器人</div></div>
+      <div><div class="dwb_cat-circle" style="background:linear-gradient(135deg,#74c0fc,#228be6)">🚰</div><div class="dwb_red-label">净水机</div></div>
     </div>
 
-    <div class="brand-row">
-      <div class="brand-card"><div class="bn" style="color:#2a7fd4">Haier</div><div>套购送积分</div></div>
-      <div class="brand-card"><div class="bn">Casarte</div><div>套购送咖啡机</div></div>
-      <div class="brand-card"><div class="bn" style="color:#e74c3c">Leader</div><div>立减1500元</div></div>
+    <div class="dwb_brand-row">
+      <div class="dwb_brand-card"><div class="dwb_bn" style="color:#2a7fd4">Haier</div><div>套购送积分</div></div>
+      <div class="dwb_brand-card"><div class="dwb_bn">Casarte</div><div>套购送咖啡机</div></div>
+      <div class="dwb_brand-card"><div class="dwb_bn" style="color:#e74c3c">Leader</div><div>立减1500元</div></div>
     </div>
 
     <!-- 入会购机会员区（对齐原版商城） -->
-    <div class="vip-title"><i></i><span>入会购机 · 享十年管家服务</span><i></i></div>
-    <div class="vip-row">
-      <div class="vip-card vip-a">
-        <div class="vt">0门槛入会福利 ›</div>
-        <div class="vip-tags"><span>洗衣液 6 折</span><span>耗材低至 5 折</span></div>
-        <div class="vip-emoji">🧴</div>
+    <div class="dwb_vip-title"><i></i><span>入会购机 · 享十年管家服务</span><i></i></div>
+    <div class="dwb_vip-row">
+      <div class="dwb_vip-card dwb_vip-a">
+        <div class="dwb_vt">0门槛入会福利 ›</div>
+        <div class="dwb_vip-tags"><span>洗衣液 6 折</span><span>耗材低至 5 折</span></div>
+        <div class="dwb_vip-emoji">🧴</div>
       </div>
-      <div class="vip-card vip-b">
-        <div class="vt">十年管家 ›</div>
-        <div class="vip-tags"><span>终身关怀</span><span>2 大优惠</span></div>
-        <div class="vip-emoji">❤️</div>
+      <div class="dwb_vip-card dwb_vip-b">
+        <div class="dwb_vt">十年管家 ›</div>
+        <div class="dwb_vip-tags"><span>终身关怀</span><span>2 大优惠</span></div>
+        <div class="dwb_vip-emoji">❤️</div>
       </div>
     </div>
 
-    <div class="subsidy-banner">
+    <div class="dwb_subsidy-banner">
       <div>
-        <div class="st">国家补贴 家电焕新</div>
+        <div class="dwb_st">国家补贴 家电焕新</div>
         <div style="margin-top:8px;background:#2d8a2d;color:#fff;display:inline-block;padding:4px 12px;border-radius:12px;font-size:13px">爆款立享8.5折 ›</div>
       </div>
       <div style="font-size:40px">🧺</div>
     </div>
 
     <!-- 横向分类（点击筛选商品列表） -->
-    <div class="cat-scroll" id="mallCatScroll">
-      <span class="active" data-cat="all">推荐</span><span data-cat="空调">空调</span><span data-cat="冰箱">冰箱</span><span data-cat="洗衣机">洗衣机</span><span data-cat="电视">电视</span><span data-cat="热水器">热水器</span><span data-cat="厨房">厨房</span><span data-cat="配件">配件</span>
+    <div class="dwb_cat-scroll" id="mallCatScroll">
+      <span class="dwb_active" data-cat="all">推荐</span><span data-cat="空调">空调</span><span data-cat="冰箱">冰箱</span><span data-cat="洗衣机">洗衣机</span><span data-cat="电视">电视</span><span data-cat="热水器">热水器</span><span data-cat="厨房">厨房</span><span data-cat="配件">配件</span>
     </div>
 
     <!-- 商品列表（由后端接口分页渲染） -->
-    <div class="sec-title">为你推荐 <span class="more">查看更多 ›</span></div>
-    <div class="goods-grid" id="goodsGrid">
+    <div class="dwb_sec-title">为你推荐 <span class="dwb_more">查看更多 ›</span></div>
+    <div class="dwb_goods-grid" id="goodsGrid">
       <div style="grid-column:1/-1;padding:30px;color:#bbb;text-align:center">商品加载中…</div>
     </div>
     <div style="text-align:center;padding:14px">
@@ -107,18 +107,18 @@
     <div style="height:20px"></div>
   </div>
 
-  <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
-    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
-    <a class="tab-center" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
-    <a class="tab-item active" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
-    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
+  <div class="dwb_tabbar" id="dongwenbo-tabbar">
+    <a class="dwb_tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="dwb_tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="dwb_tab-center" href="ai.html"><svg class="dwb_ico"><use href="#i-ai"/></svg></a>
+    <a class="dwb_tab-item dwb_active" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="dwb_tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="dwb_red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
 <script>
 // 董文博 24002120307：商品列表由后端 /api/products/list 分页渲染，支持分类筛选与关键词搜索
-const dongwenboMall = {
+const dwb_Mall = {
   page: 1,
   size: 6,
   category: 'all',
@@ -136,27 +136,27 @@ function dongwenboRenderProducts(list, append) {
   }
   grid.insertAdjacentHTML('beforeend', list.map(function (p) {
     // 商品卡片点击进入详情页：URL 传参 ?id=xxx
-    return '<a class="goods-card" href="goods-detail.html?id=' + p.id + '" style="text-decoration:none;color:inherit">' +
-      '<div class="goods-img" style="background:' + p.bg + '"><img src="' + p.img + '" alt="' + p.alt + '"></div>' +
-      '<div class="goods-info">' +
-        '<div class="goods-name">' + p.name + '</div>' +
-        '<div class="goods-price"><span class="sym">¥</span>' + p.price + '</div>' +
-        '<div class="goods-sold">' + p.sold + '</div>' +
-        (p.tag ? '<div class="goods-tag">' + p.tag + '</div>' : '') +
+    return '<a class="dwb_goods-card" href="goods-detail.html?id=' + p.id + '" style="text-decoration:none;color:inherit">' +
+      '<div class="dwb_goods-img" style="background:' + p.bg + '"><img src="' + p.img + '" alt="' + p.alt + '"></div>' +
+      '<div class="dwb_goods-info">' +
+        '<div class="dwb_goods-name">' + p.name + '</div>' +
+        '<div class="dwb_goods-price"><span class="dwb_sym">¥</span>' + p.price + '</div>' +
+        '<div class="dwb_goods-sold">' + p.sold + '</div>' +
+        (p.tag ? '<div class="dwb_goods-tag">' + p.tag + '</div>' : '') +
       '</div>' +
     '</a>';
   }).join(''));
 }
 
 async function dongwenboLoadProducts(append) {
-  const query = dongwenboMall.kw
-    ? '/api/products/search?kw=' + encodeURIComponent(dongwenboMall.kw) + '&page=' + dongwenboMall.page + '&size=' + dongwenboMall.size
-    : '/api/products/list?category=' + encodeURIComponent(dongwenboMall.category) + '&page=' + dongwenboMall.page + '&size=' + dongwenboMall.size;
+  const query = dwb_Mall.kw
+    ? '/api/products/search?kw=' + encodeURIComponent(dwb_Mall.kw) + '&page=' + dwb_Mall.page + '&size=' + dwb_Mall.size
+    : '/api/products/list?category=' + encodeURIComponent(dwb_Mall.category) + '&page=' + dwb_Mall.page + '&size=' + dwb_Mall.size;
   const d = await dwbApi.get(query);
-  dongwenboMall.total = d.total;
+  dwb_Mall.total = d.total;
   dongwenboRenderProducts(d.list, append);
   const btn = document.getElementById('mallMoreBtn');
-  const loaded = dongwenboMall.page * dongwenboMall.size;
+  const loaded = dwb_Mall.page * dwb_Mall.size;
   btn.style.display = loaded < d.total ? 'inline-block' : 'none';
   btn.textContent = loaded < d.total ? '加载更多（' + d.total + '件）' : '加载更多';
 }
@@ -164,25 +164,25 @@ async function dongwenboLoadProducts(append) {
 // 分类 tab：点击切换后重新从接口加载第一页
 document.getElementById('mallCatScroll').addEventListener('click', function (e) {
   if (e.target.tagName !== 'SPAN') return;
-  this.querySelectorAll('span').forEach(function (s) { s.classList.remove('active'); });
-  e.target.classList.add('active');
-  dongwenboMall.category = e.target.dataset.cat || 'all';
-  dongwenboMall.kw = '';
-  dongwenboMall.page = 1;
+  this.querySelectorAll('span').forEach(function (s) { s.classList.remove('dwb_active'); });
+  e.target.classList.add('dwb_active');
+  dwb_Mall.category = e.target.dataset.cat || 'all';
+  dwb_Mall.kw = '';
+  dwb_Mall.page = 1;
   dongwenboLoadProducts(false);
 });
 
 // 搜索过滤：输入框回车后调用搜索接口
 document.getElementById('mallSearchInput').addEventListener('keydown', function (e) {
   if (e.key !== 'Enter') return;
-  dongwenboMall.kw = this.value.trim();
-  dongwenboMall.page = 1;
+  dwb_Mall.kw = this.value.trim();
+  dwb_Mall.page = 1;
   dongwenboLoadProducts(false);
 });
 
 // 分页加载更多
 document.getElementById('mallMoreBtn').addEventListener('click', function () {
-  dongwenboMall.page += 1;
+  dwb_Mall.page += 1;
   dongwenboLoadProducts(true);
 });
 

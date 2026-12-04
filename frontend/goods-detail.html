@@ -12,74 +12,74 @@
 <script src="js/api.js"></script>
 <script src="js/icons.js"></script>
 <style>
-.page-goods { background:#f5f7fa; min-height:100vh; padding-bottom:90px; }
-.sub-header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; font-size:20px; font-weight:700; }
-.sub-header a { color:#1a1a1a; text-decoration:none; font-size:22px; }
-.goods-hero { background:#fff; padding:20px 16px; text-align:center; }
-.goods-hero .img-box { width:220px; height:220px; margin:0 auto; border-radius:20px; display:flex; align-items:center; justify-content:center; }
-.goods-hero img { max-width:82%; max-height:82%; transition: transform .3s ease; }
-.goods-hero img:hover { transform: scale(1.06); }
-.goods-main { background:#fff; margin-top:10px; padding:16px; }
-.goods-main .gd-name { font-size:16px; font-weight:600; line-height:1.5; }
-.goods-main .gd-price { color:#e4393c; font-size:24px; font-weight:700; margin-top:10px; }
-.goods-main .gd-price .sym { font-size:14px; }
-.goods-main .gd-sold { color:#999; font-size:12px; margin-top:6px; }
-.goods-block { background:#fff; margin-top:10px; padding:16px; }
-.goods-block .blk-title { font-size:15px; font-weight:700; margin-bottom:10px; }
-.goods-block .blk-text { font-size:13px; color:#555; line-height:1.8; }
-.goods-block .blk-params { font-size:12px; color:#888; line-height:1.9; }
-.goods-tag-inline { display:inline-block; background:#fff1f0; color:#e4393c; font-size:12px; padding:2px 10px; border-radius:10px; margin-left:8px; vertical-align:middle; }
-.rel-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-.rel-card { background:#f8f9fb; border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; transition: box-shadow .3s ease; }
-.rel-card:hover { box-shadow:0 4px 14px rgba(41,121,255,.15); }
-.rel-card .r-img { height:90px; display:flex; align-items:center; justify-content:center; }
-.rel-card .r-img img { max-width:64%; max-height:64%; }
-.rel-card .r-name { font-size:12px; color:#333; padding:8px 10px 2px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-.rel-card .r-price { color:#e4393c; font-weight:700; font-size:14px; padding:0 10px 10px; }
-.goods-footer { position:fixed; left:0; right:0; bottom:0; background:#fff; display:flex; gap:10px; padding:10px 16px; box-shadow:0 -2px 10px rgba(0,0,0,.06); }
-.goods-footer button { flex:1; border:none; border-radius:22px; padding:12px; font-size:15px; font-weight:600; }
-.gf-cart { background:#fff4e6; color:#ff9f43; }
-.gf-buy { background:linear-gradient(135deg,#4a9ee8,#2979ff); color:#fff; }
+.dwb_page-goods { background:#f5f7fa; min-height:100vh; padding-bottom:90px; }
+.dwb_sub-header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; font-size:20px; font-weight:700; }
+.dwb_sub-header a { color:#1a1a1a; text-decoration:none; font-size:22px; }
+.dwb_goods-hero { background:#fff; padding:20px 16px; text-align:center; }
+.dwb_goods-hero .dwb_img-box { width:220px; height:220px; margin:0 auto; border-radius:20px; display:flex; align-items:center; justify-content:center; }
+.dwb_goods-hero img { max-width:82%; max-height:82%; transition: transform .3s ease; }
+.dwb_goods-hero img:hover { transform: scale(1.06); }
+.dwb_goods-main { background:#fff; margin-top:10px; padding:16px; }
+.dwb_goods-main .dwb_gd-name { font-size:16px; font-weight:600; line-height:1.5; }
+.dwb_goods-main .dwb_gd-price { color:#e4393c; font-size:24px; font-weight:700; margin-top:10px; }
+.dwb_goods-main .dwb_gd-price .dwb_sym { font-size:14px; }
+.dwb_goods-main .dwb_gd-sold { color:#999; font-size:12px; margin-top:6px; }
+.dwb_goods-block { background:#fff; margin-top:10px; padding:16px; }
+.dwb_goods-block .dwb_blk-title { font-size:15px; font-weight:700; margin-bottom:10px; }
+.dwb_goods-block .dwb_blk-text { font-size:13px; color:#555; line-height:1.8; }
+.dwb_goods-block .dwb_blk-params { font-size:12px; color:#888; line-height:1.9; }
+.dwb_goods-tag-inline { display:inline-block; background:#fff1f0; color:#e4393c; font-size:12px; padding:2px 10px; border-radius:10px; margin-left:8px; vertical-align:middle; }
+.dwb_rel-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.dwb_rel-card { background:#f8f9fb; border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; transition: box-shadow .3s ease; }
+.dwb_rel-card:hover { box-shadow:0 4px 14px rgba(41,121,255,.15); }
+.dwb_rel-card .dwb_r-img { height:90px; display:flex; align-items:center; justify-content:center; }
+.dwb_rel-card .dwb_r-img img { max-width:64%; max-height:64%; }
+.dwb_rel-card .dwb_r-name { font-size:12px; color:#333; padding:8px 10px 2px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.dwb_rel-card .dwb_r-price { color:#e4393c; font-weight:700; font-size:14px; padding:0 10px 10px; }
+.dwb_goods-footer { position:fixed; left:0; right:0; bottom:0; background:#fff; display:flex; gap:10px; padding:10px 16px; box-shadow:0 -2px 10px rgba(0,0,0,.06); }
+.dwb_goods-footer button { flex:1; border:none; border-radius:22px; padding:12px; font-size:15px; font-weight:600; }
+.dwb_gf-cart { background:#fff4e6; color:#ff9f43; }
+.dwb_gf-buy { background:linear-gradient(135deg,#4a9ee8,#2979ff); color:#fff; }
 </style>
 </head>
 <body>
-<div class="phone" id="dongwenbo-app">
-  <div class="page-body page-goods" id="dongwenbo-main">
-    <div class="sub-header">
+<div class="dwb_phone" id="dongwenbo-app">
+  <div class="dwb_page-body dwb_page-goods" id="dongwenbo-main">
+    <div class="dwb_sub-header">
       <a href="mall.html">‹</a>
       <span>商品详情</span>
       <span></span>
     </div>
 
-    <div class="goods-hero">
-      <div class="img-box" id="gdImgBox"><img id="gdImg" src="" alt=""></div>
+    <div class="dwb_goods-hero">
+      <div class="dwb_img-box" id="gdImgBox"><img id="gdImg" src="" alt=""></div>
     </div>
 
-    <div class="goods-main">
-      <div class="gd-name"><span id="gdName">加载中…</span><span class="goods-tag-inline" id="gdTag" style="display:none"></span></div>
-      <div class="gd-price"><span class="sym">¥</span><span id="gdPrice">--</span></div>
-      <div class="gd-sold" id="gdSold"></div>
+    <div class="dwb_goods-main">
+      <div class="dwb_gd-name"><span id="gdName">加载中…</span><span class="dwb_goods-tag-inline" id="gdTag" style="display:none"></span></div>
+      <div class="dwb_gd-price"><span class="dwb_sym">¥</span><span id="gdPrice">--</span></div>
+      <div class="dwb_gd-sold" id="gdSold"></div>
     </div>
 
-    <div class="goods-block">
-      <div class="blk-title">商品介绍</div>
-      <div class="blk-text" id="gdDesc">—</div>
+    <div class="dwb_goods-block">
+      <div class="dwb_blk-title">商品介绍</div>
+      <div class="dwb_blk-text" id="gdDesc">—</div>
     </div>
 
-    <div class="goods-block">
-      <div class="blk-title">规格参数</div>
-      <div class="blk-params" id="gdParams">—</div>
+    <div class="dwb_goods-block">
+      <div class="dwb_blk-title">规格参数</div>
+      <div class="dwb_blk-params" id="gdParams">—</div>
     </div>
 
-    <div class="goods-block">
-      <div class="blk-title">相关推荐</div>
-      <div class="rel-grid" id="gdRelated"></div>
+    <div class="dwb_goods-block">
+      <div class="dwb_blk-title">相关推荐</div>
+      <div class="dwb_rel-grid" id="gdRelated"></div>
     </div>
   </div>
 
-  <div class="goods-footer">
-    <button class="gf-cart" onclick="alert('已加入购物车（演示）')">加入购物车</button>
-    <button class="gf-buy" onclick="alert('演示环境，未接入支付')">立即购买</button>
+  <div class="dwb_goods-footer">
+    <button class="dwb_gf-cart" onclick="alert('已加入购物车（演示）')">加入购物车</button>
+    <button class="dwb_gf-buy" onclick="alert('演示环境，未接入支付')">立即购买</button>
   </div>
 </div>
 
@@ -106,10 +106,10 @@ function dongwenboRenderGoods(p) {
 // 相关推荐：同分类商品（不含当前商品），点击跳转详情页
 function dongwenboRenderRelated(list, currentId) {
   document.getElementById('gdRelated').innerHTML = list.map(function (p) {
-    return '<a class="rel-card" href="goods-detail.html?id=' + p.id + '">' +
-      '<div class="r-img" style="background:' + p.bg + '"><img src="' + p.img + '" alt="' + p.alt + '"></div>' +
-      '<div class="r-name">' + p.name + '</div>' +
-      '<div class="r-price">¥' + p.price + '</div>' +
+    return '<a class="dwb_rel-card" href="goods-detail.html?id=' + p.id + '">' +
+      '<div class="dwb_r-img" style="background:' + p.bg + '"><img src="' + p.img + '" alt="' + p.alt + '"></div>' +
+      '<div class="dwb_r-name">' + p.name + '</div>' +
+      '<div class="dwb_r-price">¥' + p.price + '</div>' +
     '</a>';
   }).join('');
 }

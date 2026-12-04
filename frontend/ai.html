@@ -12,129 +12,129 @@
 <script src="js/icons.js"></script>
 </head>
 <body>
-<div class="phone" id="dongwenbo-app">
-  <div class="statusbar">
+<div class="dwb_phone" id="dongwenbo-app">
+  <div class="dwb_statusbar">
     <span>19:37</span>
-    <span class="battery">58%</span>
+    <span class="dwb_battery">58%</span>
     <span>📶 📡 🔋</span>
   </div>
 
-  <div class="page-body page-ai" id="dongwenbo-main">
-    <div class="ai-topbar">
-      <span class="ai-icon-btn" id="aiSessionBtn" title="会话记录">☰</span>
-      <div class="ai-actions">
-        <span class="ai-icon-btn" id="aiNewChat" title="新建对话">＋</span>
-        <span class="ai-kb-entry" id="aiKbBtn" title="知识库">📚</span>
+  <div class="dwb_page-body dwb_page-ai" id="dongwenbo-main">
+    <div class="dwb_ai-topbar">
+      <span class="dwb_ai-icon-btn" id="aiSessionBtn" title="会话记录">☰</span>
+      <div class="dwb_ai-actions">
+        <span class="dwb_ai-icon-btn" id="aiNewChat" title="新建对话">＋</span>
+        <span class="dwb_ai-kb-entry" id="aiKbBtn" title="知识库">📚</span>
         <a href="index.html" title="返回首页">✕</a>
       </div>
     </div>
 
-    <div class="ai-scroll" id="aiScroll">
+    <div class="dwb_ai-scroll" id="aiScroll">
       <div id="aiWelcome">
-        <div class="ai-hero">
-          <div class="ai-orb"></div>
-          <div class="ai-name">我是小优</div>
-          <div class="ai-tagline">你的智慧家庭全场景AI助手</div>
-          <div class="ai-tags">AI生活 · AI建议 · 生活问答</div>
+        <div class="dwb_ai-hero">
+          <div class="dwb_ai-orb"></div>
+          <div class="dwb_ai-name">我是小优</div>
+          <div class="dwb_ai-tagline">你的智慧家庭全场景AI助手</div>
+          <div class="dwb_ai-tags">AI生活 · AI建议 · 生活问答</div>
         </div>
 
-        <div class="ai-suggest-card">
-          <div class="sc-title">🌍 节能小贴士</div>
-          <div class="sc-body">开启智慧节电，拥抱绿色低碳生活</div>
-          <div class="sc-actions">
-            <span class="ignore">忽略</span>
-            <span class="go" onclick="askAI('空调怎么用更省电？')">去开启 ›</span>
+        <div class="dwb_ai-suggest-card">
+          <div class="dwb_sc-title">🌍 节能小贴士</div>
+          <div class="dwb_sc-body">开启智慧节电，拥抱绿色低碳生活</div>
+          <div class="dwb_sc-actions">
+            <span class="dwb_ignore">忽略</span>
+            <span class="dwb_go" onclick="dwb_askAI('空调怎么用更省电？')">去开启 ›</span>
           </div>
         </div>
 
-        <div class="ai-grid">
-          <div class="ai-chip" onclick="askAI('我家这个月用电多少？')">
-            <div class="chip-ico" style="background:linear-gradient(135deg,#4ade80,#22c55e)">⚡</div>
-            <div><div class="chip-t">全屋能耗</div><div class="chip-s">本月用电 0.0 度</div></div>
+        <div class="dwb_ai-grid">
+          <div class="dwb_ai-chip" onclick="dwb_askAI('我家这个月用电多少？')">
+            <div class="dwb_chip-ico" style="background:linear-gradient(135deg,#4ade80,#22c55e)">⚡</div>
+            <div><div class="dwb_chip-t">全屋能耗</div><div class="dwb_chip-s">本月用电 0.0 度</div></div>
           </div>
-          <div class="ai-chip" onclick="askAI('哪些设备耗材需要更换？')">
-            <div class="chip-ico" style="background:linear-gradient(135deg,#4a9ee8,#2979ff)">🧽</div>
-            <div><div class="chip-t">耗材与清洁</div><div class="chip-s">1 个设备耗材需更换</div></div>
+          <div class="dwb_ai-chip" onclick="dwb_askAI('哪些设备耗材需要更换？')">
+            <div class="dwb_chip-ico" style="background:linear-gradient(135deg,#4a9ee8,#2979ff)">🧽</div>
+            <div><div class="dwb_chip-t">耗材与清洁</div><div class="dwb_chip-s">1 个设备耗材需更换</div></div>
           </div>
-          <div class="ai-chip" onclick="askAI('设备故障怎么自检？')">
-            <div class="chip-ico" style="background:linear-gradient(135deg,#a55eea,#8854d0)">🛡️</div>
-            <div><div class="chip-t">故障自诊断</div><div class="chip-s">设备都在正常运行</div></div>
+          <div class="dwb_ai-chip" onclick="dwb_askAI('设备故障怎么自检？')">
+            <div class="dwb_chip-ico" style="background:linear-gradient(135deg,#a55eea,#8854d0)">🛡️</div>
+            <div><div class="dwb_chip-t">故障自诊断</div><div class="dwb_chip-s">设备都在正常运行</div></div>
           </div>
-          <div class="ai-chip" onclick="askAI('今天吃什么比较好？')">
-            <div class="chip-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">👨‍🍳</div>
-            <div><div class="chip-t">饮食助手</div><div class="chip-s">食材智管，随时查看</div></div>
+          <div class="dwb_ai-chip" onclick="dwb_askAI('今天吃什么比较好？')">
+            <div class="dwb_chip-ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)">👨‍🍳</div>
+            <div><div class="dwb_chip-t">饮食助手</div><div class="dwb_chip-s">食材智管，随时查看</div></div>
           </div>
         </div>
-        <div class="ai-dots"><span class="active"></span><span></span><span></span></div>
+        <div class="dwb_ai-dots"><span class="dwb_active"></span><span></span><span></span></div>
 
-        <div class="ai-quick">
-          <span class="q-pill" onclick="askAI('把空调设为送风模式')">✨ 空调设为送风模式</span>
-          <span class="q-pill" onclick="askAI('把空调设为制热模式')">✨ 空调设为制热模式</span>
+        <div class="dwb_ai-quick">
+          <span class="dwb_q-pill" onclick="dwb_askAI('把空调设为送风模式')">✨ 空调设为送风模式</span>
+          <span class="dwb_q-pill" onclick="dwb_askAI('把空调设为制热模式')">✨ 空调设为制热模式</span>
         </div>
       </div>
 
-      <div class="ai-chat" id="aiChat"></div>
+      <div class="dwb_ai-chat" id="aiChat"></div>
     </div>
 
-    <div class="ai-bottom">
-      <div class="ai-modebar">
-        <label class="ai-switch">
+    <div class="dwb_ai-bottom">
+      <div class="dwb_ai-modebar">
+        <label class="dwb_ai-switch">
           <input type="checkbox" id="dwbRagToggle" checked>
           <span>知识库问答</span>
         </label>
-        <span class="ai-kb-count" id="dwbKbCount" onclick="openKb()">知识库 0 篇 ›</span>
+        <span class="dwb_ai-kb-count" id="dwbKbCount" onclick="dwb_openKb()">知识库 0 篇 ›</span>
       </div>
-      <div class="ai-inputbar">
-        <span class="ai-ring-mini"></span>
+      <div class="dwb_ai-inputbar">
+        <span class="dwb_ai-ring-mini"></span>
         <textarea id="aiInput" rows="1" placeholder="发消息或按住说话" maxlength="4000"></textarea>
-        <button class="send" id="aiSend" type="button">发送</button>
-        <button class="stop" id="aiStop" type="button" hidden>停止</button>
-        <span class="mic voice" title="按住说话"><i></i><i></i><i></i><i></i></span>
+        <button class="dwb_send" id="aiSend" type="button">发送</button>
+        <button class="dwb_stop" id="aiStop" type="button" hidden>停止</button>
+        <span class="dwb_mic dwb_voice" title="按住说话"><i></i><i></i><i></i><i></i></span>
       </div>
-      <div class="ai-disclaimer">内容由 AI 生成，请自行核实</div>
+      <div class="dwb_ai-disclaimer">内容由 AI 生成，请自行核实</div>
     </div>
   </div>
 
   <!-- 会话记录抽屉 -->
-  <div class="ai-drawer-mask" id="aiDrawerMask">
-    <aside class="ai-drawer">
-      <div class="ai-drawer-head">
+  <div class="dwb_ai-drawer-mask" id="aiDrawerMask">
+    <aside class="dwb_ai-drawer">
+      <div class="dwb_ai-drawer-head">
         <span>会话记录</span>
-        <span class="ai-drawer-close" id="aiDrawerClose">✕</span>
+        <span class="dwb_ai-drawer-close" id="aiDrawerClose">✕</span>
       </div>
-      <button class="ai-new-session" id="aiDrawerNew" type="button">＋ 新建对话</button>
-      <div class="ai-session-list" id="aiSessionList">
-        <div class="ai-kb-empty">加载中…</div>
+      <button class="dwb_ai-new-session" id="aiDrawerNew" type="button">＋ 新建对话</button>
+      <div class="dwb_ai-session-list" id="aiSessionList">
+        <div class="dwb_ai-kb-empty">加载中…</div>
       </div>
     </aside>
   </div>
 
   <!-- 知识库管理弹层 -->
-  <div class="ai-kb-mask" id="dwbKbMask" onclick="if(event.target===this)closeKb()">
-    <div class="ai-kb-panel">
-      <div class="ai-kb-head">
+  <div class="dwb_ai-kb-mask" id="dwbKbMask" onclick="if(event.target===this)closeKb()">
+    <div class="dwb_ai-kb-panel">
+      <div class="dwb_ai-kb-head">
         <span>知识库（RAG）</span>
-        <span class="ai-kb-close" onclick="closeKb()">✕</span>
+        <span class="dwb_ai-kb-close" onclick="dwb_closeKb()">✕</span>
       </div>
-      <div class="ai-kb-tip">上传 PDF / TXT / MD 文档，小优回答时会先检索 Top-K 片段，并标注引用来源。</div>
-      <label class="ai-kb-upload">
+      <div class="dwb_ai-kb-tip">上传 PDF / TXT / MD 文档，小优回答时会先检索 Top-K 片段，并标注引用来源。</div>
+      <label class="dwb_ai-kb-upload">
         ＋ 上传文档
-        <input type="file" id="dwbKbFile" accept=".pdf,.txt,.md" onchange="uploadKb()">
+        <input type="file" id="dwbKbFile" accept=".pdf,.txt,.md" onchange="dwb_uploadKb()">
       </label>
-      <div class="ai-kb-progress" id="dwbKbProgress"><span></span></div>
-      <div class="ai-kb-status" id="dwbKbStatus">支持最大 10MB，同名文档会自动覆盖</div>
-      <div class="ai-kb-list" id="dwbKbList">
-        <div class="ai-kb-empty">加载中…</div>
+      <div class="dwb_ai-kb-progress" id="dwbKbProgress"><span></span></div>
+      <div class="dwb_ai-kb-status" id="dwbKbStatus">支持最大 10MB，同名文档会自动覆盖</div>
+      <div class="dwb_ai-kb-list" id="dwbKbList">
+        <div class="dwb_ai-kb-empty">加载中…</div>
       </div>
     </div>
   </div>
 
-  <div class="tabbar" id="dongwenbo-tabbar">
-    <a class="tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
-    <a class="tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
-    <a class="tab-center active" href="ai.html"><svg class="ico"><use href="#i-ai"/></svg></a>
-    <a class="tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
-    <a class="tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="red-dot"></span><div>我的</div></a>
+  <div class="dwb_tabbar" id="dongwenbo-tabbar">
+    <a class="dwb_tab-item" href="index.html"><span class="iconfont icon-zhijia"></span><div>智家</div></a>
+    <a class="dwb_tab-item" href="service.html"><span class="iconfont icon-fuwu"></span><div>服务</div></a>
+    <a class="dwb_tab-center dwb_active" href="ai.html"><svg class="dwb_ico"><use href="#i-ai"/></svg></a>
+    <a class="dwb_tab-item" href="mall.html"><span class="iconfont icon-shangcheng"></span><div>商城</div></a>
+    <a class="dwb_tab-item" href="mine.html"><span class="iconfont icon-wode"></span><span class="dwb_red-dot"></span><div>我的</div></a>
   </div>
 </div>
 
