@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
+<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订，2026-12-09 区分登录/未登录双态 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -42,6 +42,28 @@
       </div>
     </div>
 
+    <!-- 未登录态（游客视图）：对应原版 App 引导首页 -->
+    <div class="guest-wrap" id="guestHome" style="display:none">
+      <div class="guest-card">
+        <div class="guest-banner" onclick="location.href='login.html'">
+          <div class="txt"><div class="small">一分钟学会</div><div class="big">家电联网</div></div>
+          <div class="play">▶</div>
+          <div class="appl">📺🧺❄️</div>
+        </div>
+        <div class="guest-add" onclick="location.href='login.html'">添加设备</div>
+      </div>
+      <div class="guest-duo">
+        <div class="card" onclick="location.href='service.html'">
+          <div class="t">报装报修</div><div class="s">全流程可视化服务</div><div class="illus">🧰</div>
+        </div>
+        <div class="card" onclick="location.href='mine.html'">
+          <div class="t">了解智家</div><div class="s">智慧家庭的入门攻略</div><div class="illus">📖</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 已登录态（成员视图）：全屋设备管理 -->
+    <div id="memberHome">
     <div class="space-tabs">
       <div class="tab active" data-space="all" onclick="switchSpace('all',this)">全屋</div>
       <div class="tab" data-space="living" onclick="switchSpace('living',this)">客厅</div>
@@ -57,6 +79,7 @@
     </div>
 
     <div class="device-grid" id="deviceGrid"><!-- JS渲染 --></div>
+    </div>
 
     <div style="height:20px"></div>
   </div>
@@ -74,16 +97,24 @@
 </div>
 
 <script>
-// 登录状态
+// 登录状态：区分已登录（成员视图）与未登录（游客视图）
 (function() {
   const user = Auth.getUser();
   const title = document.getElementById('homeTitle');
+  const guest = document.getElementById('guestHome');
+  const member = document.getElementById('memberHome');
   if (user) {
+    console.log('[首页] 已登录：', Auth.maskPhone(user.phone));
     title.innerHTML = Auth.maskPhone(user.phone) + "的家 <span class='chev'>▾</span>";
+    guest.style.display = 'none';
+    member.style.display = 'block';
   } else {
-    title.innerHTML = '点击登录 ›';
+    console.log('[首页] 未登录：展示游客引导视图');
+    title.innerHTML = '登录开启智慧生活 <span class="chev">›</span>';
     title.style.cursor = 'pointer';
     title.onclick = () => location.href = 'login.html';
+    guest.style.display = 'block';
+    member.style.display = 'none';
   }
 })();
 
@@ -235,7 +266,7 @@ dwbApi.get('/api/home')
       banner.querySelector('.illus').textContent = d.banner.icon;
     }
   })
-  .catch(e => { /* 离线时保留静态默认文案 */ });
+  .catch(e => { console.error('[首页] 运营数据加载失败，保留静态默认文案', e); });
 </script>
 </body>
 </html>
