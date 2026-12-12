@@ -1,5 +1,5 @@
 // 学号：24002120307 姓名：董文博
-// 时间：2026-11-26
+// 时间：2026-11-26 创建，2026-12-12 增加知识库自动播种
 // 本文件由大模型 DeepSeek-V4.1-Flash 辅助生成
 // Express 中间层：API Key 保管、跨域、统一响应、请求/响应日志、静态托管前端
 
@@ -12,6 +12,7 @@ const config = require('./lib/config');
 const repo = require('./lib/repo');
 const llm = require('./lib/llm');
 const store = require('./lib/store');
+const { seedKbIfEmpty } = require('./lib/kb-seed');
 const { ApiError, CODES, ok, sendError } = require('./lib/respond');
 
 const aiRouter = require('./routes/ai');
@@ -192,6 +193,10 @@ async function start() {
   console.log(` 页面地址：http://localhost:${config.port}/ai.html`);
   console.log(` 健康检查：http://localhost:${config.port}/api/health`);
   console.log(` 知识库：${kb.documents} 篇文档，${kb.chunks} 个片段`);
+  if (kb.documents === 0) {
+    // 知识库为空（云端临时数据目录重启后即如此）时自动播种 backend/kb-docs，异步执行不阻塞启动
+    seedKbIfEmpty();
+  }
   if (!llm.isConfigured()) {
     console.log(' 提示：请先在 backend/.env 中填写 LLM_API_KEY，然后重启后端');
   }
