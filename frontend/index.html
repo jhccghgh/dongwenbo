@@ -1,6 +1,6 @@
 ﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订，2026-12-09 区分登录/未登录双态 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
+<!-- 姓名：董文博 | 学号：24002120307 | 时间：2026-11-25 创建，2026-12-04 规范修订，2026-12-09 区分登录/未登录双态，2026-12-16 同步后台设备 | 大模型：DeepSeek-V4.1-Flash、GLM-5.3-Flash -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -200,6 +200,32 @@ function switchSpace(space, el) {
 }
 
 renderGrid();
+
+// 董文博 24002120307：登录态下同步后台设备到首页（后台新增/删除的设备刷新首页即可见）
+async function dwbSyncBackendDevices() {
+  try {
+    const d = await dwbApi.get('/api/admin/devices?page=1&size=50');
+    console.log('[首页] 后台设备列表：', d.total, '台');
+    const roomMap = { '客厅': 'living', living: 'living', '卧室': 'bedroom', bedroom: 'bedroom', '厨房': 'kitchen', kitchen: 'kitchen', '卫生间': 'bath', '浴室': 'bath', bath: 'bath' };
+    const typeMap = { ac: 'ac', tv: 'tv', fridge: 'fridge', washer: 'washer', heater: 'water', water: 'water' };
+    const backend = (d.list || []).map(v => ({
+      id: 'api' + v.id,
+      name: v.name,
+      type: typeMap[v.type] || 'ac',
+      room: roomMap[v.room] || 'other',
+      power: v.power === true || Number(v.power) > 0,
+      temp: 26, wind: 'auto', roomTemp: 26,
+      updown: false, leftright: false, antiDirect: false, light: true, sleep: false, turbo: false, mute: false, heat: false
+    }));
+    // 保留本地自建设备（非 api 前缀），后台设备以服务端为准整体刷新
+    const local = DeviceDB.getAll().filter(x => String(x.id).indexOf('api') !== 0);
+    DeviceDB.save(backend.concat(local));
+    renderGrid();
+  } catch (e) {
+    console.error('[首页] 后台设备同步失败，保留本地设备', e);
+  }
+}
+if (Auth.getUser()) dwbSyncBackendDevices();
 
 // 董文博 24002120307：Canvas 粒子背景（JS效果6：canvas 动画，requestAnimationFrame 驱动）
 (function() {
